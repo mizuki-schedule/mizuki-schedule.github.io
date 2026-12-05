@@ -270,6 +270,7 @@
   .sns-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
   .sns-panel .post-embed:last-child{margin-bottom:0;}
   .sns-date-sep{font-size:13px;font-weight:900;color:var(--ink-soft);letter-spacing:.05em;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line);}
+  .sns-panel .sns-date-sep:first-child{margin-top:0;padding-top:0;border-top:0;}
   .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
@@ -702,6 +703,16 @@
         { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2127704267700011262", text:"📺⌇メディア出演情報 いよいよ来週CDデビュー✨ #️⃣キテルヤツウィーク として、各番組でデビュー曲「KEY TERUYA2 〜キテルヤツ〜」を披露します🪭 朝も夜も！ぜひお見逃しなく🤝 #KEYTOLIT_キテルヤツ", date:"2026年12月1日" }
       ]
     },
+    "cd-debut-1209": {
+      date:"2026-12-09", dow:"水", time:"", cat:"", catLabel:"",
+      title:"CDデビュー『KEY TERUYA2 〜キテルヤツ〜』発売", sp:"",
+      place:"",
+      form:"",
+      status:"ok",
+      meta:"",
+      notes:[],
+      posts:[]
+    },
     "tvnavi-202701": {
       date:"2026-11-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVnavi』2027年1月号", sp:"",
@@ -756,7 +767,7 @@
     },
     "kiteretsu-zenya": {
       date:"2026-12-07", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
-      title:"『キテレツキテル！』", sp:"デビュー前夜SP",
+      title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
       status:"ok",
@@ -6899,7 +6910,7 @@
     { start:"2026-11-30", label:"11月30日（月）〜 12月6日（日）",
       days:[["2026-11-30","月",["pokapoka-1000","aera-1207","mc-kiteretsu-d2","kiteretsu-kiteru"]],["2026-12-01","火",["cheer-76","jmovie-137","hotpepper-cm","mc-kiteretsu-d3"]],["2026-12-02","水",["mc-kiteretsu-d4","tvlife"]],["2026-12-03","木",["starsong-s4-8","mc-kiteretsu-d5"]],["2026-12-04","金",["nikkei-ent","monopoly-cm","tt-wc-1204","mc-kiteretsu-d6"]],["2026-12-05","土",["bachibachi-1205","tt-wc-1205","mc-kiteretsu-d7"]],["2026-12-06","日",["tt-wc-1206","golden-sixtones","mc-kiteretsu-d8"]]] },
     { start:"2026-12-07", label:"12月7日（月）〜 12月13日（日）",
-      days:[["2026-12-07","月",["soda-se","andgirl-2027winter","battle-show","kiteretsu-zenya"]],["2026-12-08","火",["mezamashi-1208","event-apply"]],["2026-12-09","水",["anan-2523","tvguide-1218","mensnonno","fns-2nd"]],["2026-12-10","木",["ravit-1210","pokapoka-1210"]],["2026-12-11","金",["zip-1211"]],["2026-12-12","土",[]],["2026-12-13","日",["shuichi-1213"]]] },
+      days:[["2026-12-07","月",["soda-se","andgirl-2027winter","battle-show","kiteretsu-zenya"]],["2026-12-08","火",["mezamashi-1208","event-apply"]],["2026-12-09","水",["anan-2523","tvguide-1218","mensnonno","fns-2nd","cd-debut-1209"]],["2026-12-10","木",["ravit-1210","pokapoka-1210"]],["2026-12-11","金",["zip-1211"]],["2026-12-12","土",[]],["2026-12-13","日",["shuichi-1213"]]] },
     { start:"2026-12-14", label:"12月14日（月）〜 12月20日（日）",
       days:[["2026-12-14","月",["cdtv-xmas"]],["2026-12-15","火",[]],["2026-12-16","水",[]],["2026-12-17","木",["star-sp-1217"]],["2026-12-18","金",[]],["2026-12-19","土",[]],["2026-12-20","日",[]]] },
     { start:"2026-12-21", label:"12月21日（月）〜 12月27日（日）",
@@ -6914,7 +6925,7 @@
      postedAt は日本時間の ISO 8601（例 "2026-12-05T14:32:00+09:00"）。
      データは今日・昨日の2日分だけを保持し、表示側は postedAt の日付
      （Asia/Tokyo）が今日または昨日のポストを新しい順に出す
-     （昨日の分には日付見出しを付ける）。 */
+     （今日・昨日の分にそれぞれ日付見出しを付ける）。 */
   var TODAY_SNS = [
     { label:"テレ東卓球情報公式X", url:"https://x.com/tvtokyo_tt/status/2128872979174232270", text:"", date:"2026年12月5日", postedAt:"2026-12-05T00:24:05+09:00" },
     { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日", postedAt:"2026-12-05T15:00:00+09:00" },
@@ -6979,8 +6990,11 @@
     return /(SP(?![A-Za-z])|特番)/.test(t);
   }
   function tagHTML(e){
-    var ic = CAT_ICONS[e.cat] || "✨";
-    var s = '<span class="tag '+e.cat+'">'+ic+' '+esc(e.catLabel)+'</span>';
+    var s = "";
+    if (e.cat){
+      var ic = CAT_ICONS[e.cat] || "✨";
+      s = '<span class="tag '+e.cat+'">'+ic+' '+esc(e.catLabel)+'</span>';
+    }
     if (isSpecial(e)) s += '<span class="sp-ic" aria-hidden="true">✨</span>';
     return s;
   }
@@ -7322,11 +7336,17 @@
       }
       var snsToday = todayStr();
       var snsHtml = "";
-      var yHeadShown = false;
+      var tHeadShown = false, yHeadShown = false;
       snsItems.forEach(function(p){
-        if (jstDateOf(p.postedAt) !== snsToday && !yHeadShown){
+        var pDate = jstDateOf(p.postedAt);
+        if (pDate === snsToday){
+          if (!tHeadShown){
+            tHeadShown = true;
+            snsHtml += '<div class="sns-date-sep">今日・'+snsDateLabel(pDate)+'</div>';
+          }
+        } else if (!yHeadShown){
           yHeadShown = true;
-          snsHtml += '<div class="sns-date-sep">'+snsDateLabel(jstDateOf(p.postedAt))+'</div>';
+          snsHtml += '<div class="sns-date-sep">昨日・'+snsDateLabel(pDate)+'</div>';
         }
         snsHtml += postEmbedHTML(p);
       });
@@ -7388,7 +7408,8 @@
      各ポストのステータスIDから platform.twitter.com/embed/Tweet.html を
      読み込む。埋め込み側は描画後に postMessage で高さを通知してくるので、
      それに合わせて iframe の高さを調整し、描画できた時点でリンクだけの
-     フォールバックカードを隠す。高さ通知が4秒以内に届かない環境
+     フォールバックカードを隠す。iframe がビューポートに近づいて
+     読み込みが始まってから4秒以内に高さ通知が届かない環境
      （muse.ai 公開ページなど、埋め込みが弾かれる場合）では読み込めな
      かったとみなし、iframe を取り除いてリンクカードを表示する。 */
   function findEmbedHeight(data){
@@ -7459,7 +7480,21 @@
       + '</div>';
   }
   /* 埋め込みの高さ通知が4秒以内に来なければ、iframe を消して
-     リンクカード（フォールバック）を表示したままにする。 */
+     リンクカード（フォールバック）を表示したままにする。
+     ただし4秒の数え始めは「iframe がビューポートに近づいた時点」に
+     遅らせる。iframe は loading="lazy" のため画面外では読み込みが
+     始まらず、描画直後から一律に数えると、後半の iframe が読み込み
+     開始前にタイマーで消えてしまう。読み込み試行が始まっていない
+     iframe はタイマーの対象にしない。 */
+  var embedObserver = null;
+  function startEmbedTimer(f){
+    if (f._embedTimer || f.getAttribute("data-loaded")) return;
+    f._embedTimer = setTimeout(function(){
+      f._embedTimer = null;
+      if (f.getAttribute("data-loaded")) return;
+      if (f.parentNode) f.parentNode.removeChild(f);
+    }, 4000);
+  }
   function armEmbedTimers(scope){
     scope.querySelectorAll(".post-frame").forEach(function(f){
       if (f.getAttribute("data-ig") || f.getAttribute("data-tt") || f.getAttribute("data-yt")){
@@ -7469,11 +7504,20 @@
         });
         return;
       }
-      f._embedTimer = setTimeout(function(){
-        f._embedTimer = null;
-        if (f.getAttribute("data-loaded")) return;
-        if (f.parentNode) f.parentNode.removeChild(f);
-      }, 4000);
+      if ("IntersectionObserver" in window){
+        if (!embedObserver){
+          embedObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (!en.isIntersecting) return;
+              embedObserver.unobserve(en.target);
+              startEmbedTimer(en.target);
+            });
+          }, { rootMargin: "300px 0px" });
+        }
+        embedObserver.observe(f);
+      } else {
+        startEmbedTimer(f);
+      }
     });
   }
 
@@ -7625,7 +7669,8 @@
   /* ---------- 今日のSNS ----------
      TODAY_SNS のうち、投稿日（Asia/Tokyo）が今日または昨日のポストを
      新しい順（投稿時刻の降順）に返す。表示はフィルタで
-     「今日のSNS」を選んだときだけ、renderList() が行い、昨日の分には
+     「今日のSNS」を選んだときだけ、renderList() が行い、今日の分には
+     「今日・M月D日（曜）」、昨日の分には「昨日・M月D日（曜）」の
      日付見出しを付ける。今日・昨日のポストが無ければ空の一覧になる。 */
   function jstDateOf(isoStr){
     var d = new Date(isoStr);
