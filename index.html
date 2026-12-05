@@ -289,6 +289,49 @@
   .sns-panel .post-embed:last-child{margin-bottom:0;}
   .sns-date-sep{font-size:13px;font-weight:900;color:var(--ink-soft);letter-spacing:.05em;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line);}
   .sns-panel .sns-date-sep:first-child{margin-top:0;padding-top:0;border-top:0;}
+
+  /* ---------- SNS archive mini calendar ----------
+     「今日のSNS」表示中だけ出す専用カレンダー。スケジュール用
+     カレンダー（白＋赤＋金）と混ざらないよう、淡いラベンダー〜
+     ピンクベージュのグラデーション＋点線枠のふんわりカードにし、
+     ひと回りコンパクトにしている。 */
+  .sns-arch{
+    margin-top:14px;max-width:430px;margin-left:auto;margin-right:auto;
+    background:linear-gradient(155deg,#f4eefb 0%,#fdeef3 55%,#fdf6ec 100%);
+    border:1.5px dashed #d3a8c8;border-radius:18px;
+    box-shadow:0 3px 12px rgba(196,140,175,.20);
+    padding:14px 14px 10px;
+  }
+  .sns-arch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .sns-arch-head h3{font-family:var(--font-main);font-size:15.5px;margin:0;color:#8a4a72;letter-spacing:.03em;}
+  .sns-arch-nav{display:flex;align-items:center;gap:6px;}
+  .sns-arch-ym{font-weight:900;font-size:13.5px;color:#8a4a72;min-width:82px;text-align:center;font-variant-numeric:tabular-nums;}
+  .sns-arch-nav button{
+    width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+    border:1px solid #e2bcd6;background:#fff;color:#b0528a;
+    font-size:17px;font-weight:900;line-height:1;cursor:pointer;
+    box-shadow:0 1px 5px rgba(196,140,175,.25);
+  }
+  .sns-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .sns-cal .dow-h{text-align:center;font-size:10.5px;font-weight:900;color:#b08aa8;padding:3px 0;letter-spacing:.08em;}
+  .sns-cal .cell{
+    position:relative;height:40px;border-radius:11px;border:1px solid transparent;
+    background:transparent;color:var(--ink);font-size:13px;font-weight:500;padding:0;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;
+  }
+  .sns-cal .cell.blank{background:transparent;border:none;cursor:default;}
+  .sns-cal .cell.has{background:rgba(255,255,255,.7);border-color:#eed3e6;font-weight:900;}
+  .sns-cal .cell.has::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:#d6699e;}
+  .sns-cal .cell.today-cell{border-color:#d6699e;color:#c24b84;font-weight:900;}
+  .sns-cal .cell.sel{background:linear-gradient(160deg,#e58bb4,#d6699e);border-color:#d6699e;color:#fff;font-weight:900;box-shadow:0 2px 7px rgba(214,105,158,.4);}
+  .sns-cal .cell.sel::after{background:#fff;}
+  .sns-arch-note{font-size:11.5px;color:#a37697;margin:8px 2px 2px;line-height:1.6;}
+  .sns-back-row{text-align:center;margin:12px 0 2px;}
+  .sns-back-btn{
+    background:#fff;color:#b0528a;border:1.5px solid #e2a8cb;border-radius:999px;
+    padding:9px 22px;font-size:13.5px;font-weight:900;min-height:42px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(196,140,175,.25);font-family:inherit;
+  }
   .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
@@ -394,9 +437,11 @@
     </section>
     </div>
 
+    <div id="schedCal">
     <div class="section-head"><h2>月カレンダー</h2></div>
     <div id="calendars"></div>
     <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　✅ タスク<br />● 出演・発売あり</p>
+    </div>
 
     <footer>
       <p>非公式ファンサイト ／ 最新情報は公式で確認</p>
@@ -6941,9 +6986,9 @@
      公式ポストを投稿日時つきで保持する。巡回ジョブがここへ追記・
      更新する（形式は詳細ページの posts と同じ＋ postedAt）。
      postedAt は日本時間の ISO 8601（例 "2026-12-05T14:32:00+09:00"）。
-     データは今日・昨日の2日分だけを保持し、表示側は postedAt の日付
-     （Asia/Tokyo）が今日または昨日のポストを新しい順に出す
-     （今日・昨日の分にそれぞれ日付見出しを付ける）。 */
+     データは削除せず蓄積する（前日以前の投稿も保持したまま）。
+     表示側は postedAt の日付（Asia/Tokyo）が当日のポストだけを
+     新しい順に出す（当日分以外は画面に出さない）。 */
   var TODAY_SNS = [
     { label:"テレ東卓球情報公式X", url:"https://x.com/tvtokyo_tt/status/2128872979174232270", text:"", date:"2026年12月5日", postedAt:"2026-12-05T00:24:05+09:00" },
     { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日", postedAt:"2026-12-05T15:00:00+09:00" },
@@ -7251,7 +7296,11 @@
      stays at the top and older days continue downward, newest first
      (yesterday -> the day before -> ... -> the oldest day). */
   var taskSection = document.getElementById("taskSection");
+  var schedCal = document.getElementById("schedCal");
   function renderList(){
+    /* 「今日のSNS」表示中はスケジュール用カレンダーを隠し、
+       SNS専用ミニカレンダーだけが見える構成にする */
+    if (schedCal) schedCal.hidden = (filter === "todaysns" && !programFilter && !magFilter && !coverFilter && !cmFilter);
     if (programFilter){
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
@@ -7352,32 +7401,28 @@
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
-      var snsItems = todaySnsItems();
-      if (!snsItems.length){
-        dayList.innerHTML = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
-        return;
+      var sToday = todayStr();
+      if (!snsSelDate){ snsSelDate = sToday; snsCalYm = sToday.slice(0,7); }
+      var sel = snsSelDate;
+      var isTodaySel = (sel === sToday);
+      var snsItems = snsItemsForDate(sel);
+      var headLabel = isTodaySel ? "今日のSNS" : snsShortLabel(sel) + "のSNS";
+      var snsHtml = '<div class="section-head" id="snsHead"><h2>' + headLabel + '</h2></div>'
+        + '<section class="sns-panel" aria-label="SNS一覧">';
+      if (snsItems.length){
+        if (isTodaySel) snsHtml += '<div class="sns-date-sep">今日・'+snsDateLabel(sel)+'</div>';
+        snsItems.forEach(function(p){ snsHtml += postEmbedHTML(p); });
+      } else {
+        snsHtml += '<p class="empty">' + (isTodaySel ? "今日のSNSはまだありません" : "この日のSNSはありません") + '</p>';
       }
-      var snsToday = todayStr();
-      var snsHtml = "";
-      var tHeadShown = false, yHeadShown = false;
-      snsItems.forEach(function(p){
-        var pDate = jstDateOf(p.postedAt);
-        if (pDate === snsToday){
-          if (!tHeadShown){
-            tHeadShown = true;
-            snsHtml += '<div class="sns-date-sep">今日・'+snsDateLabel(pDate)+'</div>';
-          }
-        } else if (!yHeadShown){
-          yHeadShown = true;
-          snsHtml += '<div class="sns-date-sep">昨日・'+snsDateLabel(pDate)+'</div>';
-        }
-        snsHtml += postEmbedHTML(p);
-      });
-      dayList.innerHTML = '<div class="section-head"><h2>今日のSNS</h2></div>'
-        + '<section class="sns-panel" aria-label="今日のSNS">'
-        + snsHtml
-        + '</section>';
+      snsHtml += '</section>';
+      if (!isTodaySel){
+        snsHtml += '<div class="sns-back-row"><button type="button" class="sns-back-btn" id="snsBackToday">↩ 今日に戻る</button></div>';
+      }
+      snsHtml += snsCalHTML();
+      dayList.innerHTML = snsHtml;
       armEmbedTimers(dayList);
+      bindSnsArchive();
       return;
     }
     if (taskSection) taskSection.hidden = (filter !== "task");
@@ -7690,11 +7735,10 @@
   });
 
   /* ---------- 今日のSNS ----------
-     TODAY_SNS のうち、投稿日（Asia/Tokyo）が今日または昨日のポストを
-     新しい順（投稿時刻の降順）に返す。表示はフィルタで
-     「今日のSNS」を選んだときだけ、renderList() が行い、今日の分には
-     「今日・M月D日（曜）」、昨日の分には「昨日・M月D日（曜）」の
-     日付見出しを付ける。今日・昨日のポストが無ければ空の一覧になる。 */
+     TODAY_SNS は蓄積データ（削除しない）。表示はフィルタで
+     「今日のSNS」を選んだときだけ renderList() が行い、初期表示は
+     当日分（Asia/Tokyo）のみ。一覧下の SNSアーカイブ（ミニ
+     カレンダー）で過去日を選ぶと、その日の蓄積分を表示する。 */
   function jstDateOf(isoStr){
     var d = new Date(isoStr);
     if (isNaN(d.getTime())) return "";
@@ -7711,14 +7755,90 @@
     return "";
   }
   function todaySnsItems(){
-    var today = todayStr();
-    var yesterday = yesterdayStr();
+    return snsItemsForDate(todayStr());
+  }
+  /* 指定日（Asia/Tokyo）のポストを新しい順に返す */
+  function snsItemsForDate(iso){
     return TODAY_SNS.filter(function(p){
       if (!p || !p.url) return false;
-      var d = jstDateOf(p.postedAt);
-      return d === today || d === yesterday;
+      return jstDateOf(p.postedAt) === iso;
     }).sort(function(a, b){
       return new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime();
+    });
+  }
+  /* 蓄積データにポストがある日付の集合（カレンダーのドット用） */
+  function snsDateSet(){
+    var set = {};
+    TODAY_SNS.forEach(function(p){
+      if (!p || !p.url) return;
+      var d = jstDateOf(p.postedAt);
+      if (d) set[d] = true;
+    });
+    return set;
+  }
+  /* "YYYY-MM-DD" → 「M/D(曜)」の短いラベル（見出し用） */
+  function snsShortLabel(iso){
+    var p = iso.split("-");
+    var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
+    var dows = ["日","月","火","水","木","金","土"];
+    return parseInt(p[1],10)+"/"+parseInt(p[2],10)+"("+dows[d.getUTCDay()]+")";
+  }
+
+  /* ---------- SNSアーカイブ（ミニカレンダー） ----------
+     「今日のSNS」表示中、投稿一覧の下に出る専用カレンダー。
+     snsSelDate = 一覧に表示中の日付、snsCalYm = カレンダーの表示月。
+     初期表示は当日。当日以外を選ぶと「今日に戻る」ボタンを出す。 */
+  var snsSelDate = null;
+  var snsCalYm = null;
+  function shiftYm(ym, delta){
+    var y = parseInt(ym.slice(0,4),10), mo = parseInt(ym.slice(5,7),10) + delta;
+    while (mo < 1){ mo += 12; y--; }
+    while (mo > 12){ mo -= 12; y++; }
+    return y + "-" + ("0"+mo).slice(-2);
+  }
+  function snsCalHTML(){
+    var ym = snsCalYm || todayStr().slice(0,7);
+    var y = parseInt(ym.slice(0,4),10), mo = parseInt(ym.slice(5,7),10);
+    var firstDow = (new Date(Date.UTC(y, mo-1, 1)).getUTCDay() + 6) % 7; /* Mon=0 */
+    var daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    var dates = snsDateSet();
+    var today = todayStr();
+    var dows = ["月","火","水","木","金","土","日"];
+    var html = '<section class="sns-arch" aria-label="SNSアーカイブ">'
+      + '<div class="sns-arch-head"><h3>📱 SNSアーカイブ</h3>'
+      + '<div class="sns-arch-nav">'
+      + '<button type="button" id="snsPrevMonth" aria-label="前月">‹</button>'
+      + '<span class="sns-arch-ym">'+y+'年'+mo+'月</span>'
+      + '<button type="button" id="snsNextMonth" aria-label="翌月">›</button>'
+      + '</div></div>'
+      + '<div class="sns-cal">'
+      + dows.map(function(d){ return '<div class="dow-h">'+d+'</div>'; }).join("");
+    for (var b=0; b<firstDow; b++) html += '<div class="cell blank" aria-hidden="true"></div>';
+    for (var d=1; d<=daysInMonth; d++){
+      var iso = ym + "-" + ("0"+d).slice(-2);
+      var cls = "cell" + (dates[iso] ? " has" : "") + (iso===snsSelDate ? " sel" : "") + (iso===today ? " today-cell" : "");
+      html += '<button type="button" class="'+cls+'" data-sns-day="'+iso+'" aria-label="'+mo+'月'+d+'日のSNSを見る">'+d+'</button>';
+    }
+    html += '</div><p class="sns-arch-note">● 投稿がある日 ／ タップでその日のSNSを表示</p></section>';
+    return html;
+  }
+  function bindSnsArchive(){
+    var prev = document.getElementById("snsPrevMonth");
+    var next = document.getElementById("snsNextMonth");
+    if (prev) prev.addEventListener("click", function(){ snsCalYm = shiftYm(snsCalYm, -1); renderList(); });
+    if (next) next.addEventListener("click", function(){ snsCalYm = shiftYm(snsCalYm, 1); renderList(); });
+    var back = document.getElementById("snsBackToday");
+    if (back) back.addEventListener("click", function(){
+      snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); renderList();
+    });
+    var cells = dayList.querySelectorAll("[data-sns-day]");
+    cells.forEach(function(c){
+      c.addEventListener("click", function(){
+        snsSelDate = c.getAttribute("data-sns-day");
+        renderList();
+        var h = document.getElementById("snsHead");
+        if (h) h.scrollIntoView();
+      });
     });
   }
   /* "YYYY-MM-DD" → 「M月D日（曜）」の見出し用ラベル */
@@ -7739,6 +7859,7 @@
       coverFilter = false;
       cmFilter = false;
       filter = b.getAttribute("data-filter");
+      if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
       renderList();
     });
