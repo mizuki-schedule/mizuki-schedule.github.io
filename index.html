@@ -246,6 +246,8 @@
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
   .post-card p{margin:6px 0 8px;font-size:14px;line-height:1.8;}
   .post-card .post-date{font-size:12px;color:var(--ink-soft);}
+  .sns-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
+  .sns-panel .post-embed:last-child{margin-bottom:0;}
   .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
@@ -307,6 +309,11 @@
         <button type="button" data-filter="blog" aria-pressed="false">📝 ブログ</button>
         <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
       </div>
+    </div>
+
+    <div id="todaySns" hidden>
+      <div class="section-head"><h2>今日のSNS</h2></div>
+      <section class="sns-panel" id="todaySnsBody" aria-label="今日のSNS"></section>
     </div>
 
     <div id="pastBar" hidden>
@@ -6099,6 +6106,16 @@
       days:[["2026-12-28","月",[]],["2026-12-29","火",[]],["2026-12-30","水",[]],["2026-12-31","木",["countdown-2026"]],["2027-01-01","金",[]],["2027-01-02","土",[]],["2027-01-03","日",[]]] }
   ];
 
+  /* 「今日のSNS」専用データ：エントリとは独立に、井上瑞稀に関する
+     公式Xポストを投稿日時つきで保持する。巡回ジョブがここへ追記・
+     更新する（形式は詳細ページの posts と同じ＋ postedAt）。
+     postedAt は日本時間の ISO 8601（例 "2026-12-05T14:32:00+09:00"）。
+     表示側は postedAt の日付（Asia/Tokyo）が今日のものだけを新しい順に
+     出すので、前日のポストがデータに残っていても表示されない。 */
+  var TODAY_SNS = [
+    { label:"テレ東卓球情報公式X", url:"https://x.com/tvtokyo_tt/status/2128872979174232270", text:"", date:"2026年12月5日", postedAt:"2026-12-05T00:24:05+09:00" }
+  ];
+
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
      into the same date's block (never a duplicate day block). */
   var DAYS = [];
@@ -6315,7 +6332,7 @@
     if (ev.origin !== "https://platform.twitter.com") return;
     var data = ev.data;
     if (typeof data === "string"){ try { data = JSON.parse(data); } catch (err) { return; } }
-    var frames = detailCard.querySelectorAll(".post-frame");
+    var frames = document.querySelectorAll(".post-frame");
     frames.forEach(function(f){
       if (f.contentWindow !== ev.source) return;
       var h = findEmbedHeight(data);
@@ -6328,6 +6345,28 @@
     });
   });
 
+  /* 1件の公式ポストの埋め込みHTML（iframe＋フォールバックカード）。
+     詳細ページと「今日のSNS」で共通に使う。 */
+  function postEmbedHTML(p){
+    var mid = /status\/(\d+)/.exec(p.url || "");
+    var tid = mid ? mid[1] : "";
+    return '<div class="post-embed" data-tweet-id="'+tid+'">'
+      + (tid ? '<iframe class="post-frame" src="https://platform.twitter.com/embed/Tweet.html?id='+tid+'" title="公式ポスト" loading="lazy"></iframe>' : '')
+      + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+p.url+'" target="_blank" rel="noopener">Xで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
+      + '</div>';
+  }
+  /* 埋め込みの高さ通知が4秒以内に来なければ、iframe を消して
+     リンクカード（フォールバック）を表示したままにする。 */
+  function armEmbedTimers(scope){
+    scope.querySelectorAll(".post-frame").forEach(function(f){
+      f._embedTimer = setTimeout(function(){
+        f._embedTimer = null;
+        if (f.getAttribute("data-loaded")) return;
+        if (f.parentNode) f.parentNode.removeChild(f);
+      }, 4000);
+    });
+  }
+
   function openDetail(id){
     var e = ENTRIES[id]; if(!e) return;
     var fd = fmtDay(e.date);
@@ -6335,14 +6374,7 @@
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
     var postHtml = "";
     if (e.posts && e.posts.length){
-      postHtml = '<h3>公式ポスト</h3>' + e.posts.map(function(p){
-        var mid = /status\/(\d+)/.exec(p.url || "");
-        var tid = mid ? mid[1] : "";
-        return '<div class="post-embed" data-tweet-id="'+tid+'">'
-          + (tid ? '<iframe class="post-frame" src="https://platform.twitter.com/embed/Tweet.html?id='+tid+'" title="公式ポスト" loading="lazy"></iframe>' : '')
-          + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+p.url+'" target="_blank" rel="noopener">Xで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
-          + '</div>';
-      }).join("");
+      postHtml = '<h3>公式ポスト</h3>' + e.posts.map(postEmbedHTML).join("");
     }
     detailCard.innerHTML =
       '<div class="detail-hero">'
@@ -6361,15 +6393,7 @@
       + postHtml
       + videoHtml
       + '</div>';
-    /* 埋め込みの高さ通知が4秒以内に来なければ、iframe を消して
-       リンクカード（フォールバック）を表示したままにする。 */
-    detailCard.querySelectorAll(".post-frame").forEach(function(f){
-      f._embedTimer = setTimeout(function(){
-        f._embedTimer = null;
-        if (f.getAttribute("data-loaded")) return;
-        if (f.parentNode) f.parentNode.removeChild(f);
-      }, 4000);
-    });
+    armEmbedTimers(detailCard);
     listView.classList.add("hidden");
     detailView.classList.add("open");
     window.scrollTo(0,0);
@@ -6388,6 +6412,41 @@
   }
   document.getElementById("backToList").addEventListener("click", closeDetail);
   bindDetailButtons(document);
+
+  /* ---------- 今日のSNS ----------
+     TODAY_SNS のうち、投稿日（Asia/Tokyo）が今日のポストだけを
+     新しい順（投稿時刻の降順）に表示する。今日のポストが無ければ
+     欄ごと出さない。カテゴリ絞り込みや過去表示とは連動しない。 */
+  function jstDateOf(isoStr){
+    var d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "";
+    try {
+      var parts = new Intl.DateTimeFormat("en-US",{ timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(d);
+      var y = "", m = "", dd = "";
+      for (var i = 0; i < parts.length; i++){
+        if (parts[i].type === "year") y = parts[i].value;
+        else if (parts[i].type === "month") m = parts[i].value;
+        else if (parts[i].type === "day") dd = parts[i].value;
+      }
+      if (y && m && dd) return y + "-" + m + "-" + dd;
+    } catch (e) {}
+    return "";
+  }
+  function renderTodaySns(){
+    var wrap = document.getElementById("todaySns");
+    var bodyEl = document.getElementById("todaySnsBody");
+    if (!wrap || !bodyEl) return;
+    var today = todayStr();
+    var items = TODAY_SNS.filter(function(p){
+      return p && p.url && jstDateOf(p.postedAt) === today;
+    }).sort(function(a, b){
+      return new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime();
+    });
+    if (!items.length){ wrap.hidden = true; bodyEl.innerHTML = ""; return; }
+    bodyEl.innerHTML = items.map(postEmbedHTML).join("");
+    wrap.hidden = false;
+    armEmbedTimers(bodyEl);
+  }
 
   /* ---------- Past toggle & filters ---------- */
   document.getElementById("showPastBtn").addEventListener("click", function(){ showPast = !showPast; renderList(); window.scrollTo(0,0); });
@@ -6455,6 +6514,7 @@
     fill(pastCals, all.filter(function(ym){ return ym < curYm; }).reverse());
   })();
 
+  renderTodaySns();
   renderList();
 })();
 </script>
