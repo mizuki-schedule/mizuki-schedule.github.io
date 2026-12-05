@@ -246,6 +246,19 @@
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
   .post-card p{margin:6px 0 8px;font-size:14px;line-height:1.8;}
   .post-card .post-date{font-size:12px;color:var(--ink-soft);}
+  .ptag{
+    font-size:11.5px;font-weight:700;color:var(--red-bright);
+    background:#fdf1f3;border:1px solid #f3c3c9;border-radius:999px;
+    padding:2px 9px;white-space:nowrap;
+  }
+  .prog-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 2px 12px;}
+  .prog-bar h2{font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.03em;}
+  .prog-clear{
+    margin-left:auto;background:var(--paper);color:var(--ink);
+    border:1px solid var(--gold-dark);border-radius:999px;
+    padding:6px 14px;font-size:12.5px;font-weight:700;min-height:36px;
+    box-shadow:var(--shadow);
+  }
   .sns-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
   .sns-panel .post-embed:last-child{margin-bottom:0;}
   .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
@@ -308,12 +321,8 @@
         <button type="button" data-filter="sns" aria-pressed="false">📱 配信</button>
         <button type="button" data-filter="blog" aria-pressed="false">📝 ブログ</button>
         <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
+        <button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button>
       </div>
-    </div>
-
-    <div id="todaySns" hidden>
-      <div class="section-head"><h2>今日のSNS</h2></div>
-      <section class="sns-panel" id="todaySnsBody" aria-label="今日のSNS"></section>
     </div>
 
     <div id="pastBar" hidden>
@@ -2439,7 +2448,9 @@
       meta:"KEY TO LIT 最後の出演回・番組卒業ライブ",
       notes:[],
       posts:[
-        { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2128794749759115432", text:"", date:"" }
+        { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2128794749759115432", text:"", date:"" },
+        { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日" },
+        { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2129119446736547849", text:"", date:"2026年12月5日" }
       ]
     },
     "bestartist-1128": {
@@ -6113,7 +6124,9 @@
      表示側は postedAt の日付（Asia/Tokyo）が今日のものだけを新しい順に
      出すので、前日のポストがデータに残っていても表示されない。 */
   var TODAY_SNS = [
-    { label:"テレ東卓球情報公式X", url:"https://x.com/tvtokyo_tt/status/2128872979174232270", text:"", date:"2026年12月5日", postedAt:"2026-12-05T00:24:05+09:00" }
+    { label:"テレ東卓球情報公式X", url:"https://x.com/tvtokyo_tt/status/2128872979174232270", text:"", date:"2026年12月5日", postedAt:"2026-12-05T00:24:05+09:00" },
+    { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日", postedAt:"2026-12-05T15:00:00+09:00" },
+    { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2129119446736547849", text:"", date:"2026年12月5日", postedAt:"2026-12-05T16:43:00+09:00" }
   ];
 
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
@@ -6178,6 +6191,41 @@
     return s;
   }
 
+  /* レギュラー番組の判定：TVエントリの番組名（タイトル冒頭の『…』）
+     ごとに集計し、4回以上登場し、初回〜最終回が3週間以上にわたる
+     ものをレギュラー扱いにする。数日だけ連続する特番・大会中継や
+     単発のゲスト出演は対象外。 */
+  function programName(e){
+    var m = /^『([^』]+)』/.exec(e.title || "");
+    return m ? m[1] : (e.title || "");
+  }
+  var REGULAR_PROGRAMS = (function(){
+    var stats = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || e.cat !== "tv") return;
+      var name = programName(e);
+      var s = stats[name] || (stats[name] = { count:0, min:e.date, max:e.date });
+      s.count++;
+      if (e.date < s.min) s.min = e.date;
+      if (e.date > s.max) s.max = e.date;
+    });
+    var out = {};
+    Object.keys(stats).forEach(function(name){
+      var s = stats[name];
+      var span = (new Date(s.max+"T00:00:00Z") - new Date(s.min+"T00:00:00Z")) / 86400000;
+      if (s.count >= 4 && span >= 21) out[name] = true;
+    });
+    return out;
+  })();
+  function programTagHTML(e){
+    if (!e || e.cat !== "tv") return "";
+    var name = programName(e);
+    if (!REGULAR_PROGRAMS[name]) return "";
+    return '<span class="ptag" data-program="'+esc(name)+'" title="'+esc(name)+' の一覧を見る">#'+esc(name)+'</span>';
+  }
+  var programFilter = null;
+
   function entryHTML(id){
     var e = ENTRIES[id]; if(!e) return "";
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
@@ -6187,6 +6235,7 @@
       + '<span class="e-main">'
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
+      +   programTagHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+esc(metaLine)+'</span>' : '')
@@ -6263,6 +6312,46 @@
      (yesterday -> the day before -> ... -> the oldest day). */
   var taskSection = document.getElementById("taskSection");
   function renderList(){
+    if (programFilter){
+      if (taskSection) taskSection.hidden = true;
+      if (pastBar) pastBar.hidden = true;
+      if (pastCals) pastCals.hidden = true;
+      var pToday = todayStr();
+      var pHtml = '<div class="prog-bar"><h2>#'+esc(programFilter)+'</h2>'
+        + '<button type="button" class="prog-clear" id="clearProgramBtn">✕ 解除</button></div>';
+      var pCount = 0;
+      DAYS.forEach(function(day){
+        var shown = sortDayIds(day.ids.filter(function(id){
+          var e = ENTRIES[id];
+          return e && e.cat === "tv" && programName(e) === programFilter;
+        }));
+        if (!shown.length) return;
+        pCount++;
+        pHtml += dayHTML(day, shown, pToday);
+      });
+      if (!pCount) pHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
+      dayList.innerHTML = pHtml;
+      bindDetailButtons(dayList);
+      var clearBtn = document.getElementById("clearProgramBtn");
+      if (clearBtn) clearBtn.addEventListener("click", function(){ setProgramFilter(null); });
+      return;
+    }
+    if (filter === "todaysns"){
+      if (taskSection) taskSection.hidden = true;
+      if (pastBar) pastBar.hidden = true;
+      if (pastCals) pastCals.hidden = true;
+      var snsItems = todaySnsItems();
+      if (!snsItems.length){
+        dayList.innerHTML = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
+        return;
+      }
+      dayList.innerHTML = '<div class="section-head"><h2>今日のSNS</h2></div>'
+        + '<section class="sns-panel" aria-label="今日のSNS">'
+        + snsItems.map(postEmbedHTML).join("")
+        + '</section>';
+      armEmbedTimers(dayList);
+      return;
+    }
     if (taskSection) taskSection.hidden = (filter !== "task");
     var today = todayStr();
     var startDate = today;
@@ -6380,6 +6469,7 @@
       '<div class="detail-hero">'
       + '<div class="e-top"><span class="e-time">'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</span>'
       + tagHTML(e)
+      + programTagHTML(e)
       + '</div>'
       + '<h2>'+esc(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
@@ -6407,16 +6497,43 @@
   function bindDetailButtons(scope){
     var btns = scope.querySelectorAll("[data-open-detail]");
     for (var i=0;i<btns.length;i++){
-      btns[i].addEventListener("click", function(){ openDetail(this.getAttribute("data-open-detail")); });
+      btns[i].addEventListener("click", function(ev){
+        var p = ev.target && ev.target.closest ? ev.target.closest("[data-program]") : null;
+        if (p){ ev.stopPropagation(); setProgramFilter(p.getAttribute("data-program")); return; }
+        openDetail(this.getAttribute("data-open-detail"));
+      });
     }
   }
   document.getElementById("backToList").addEventListener("click", closeDetail);
   bindDetailButtons(document);
 
+  /* 番組ハッシュタグの切り替え：タグを選ぶとその番組だけを
+     全期間・日付順で表示し、解除で通常表示に戻る。
+     カテゴリチップを選んだときも解除される。 */
+  function setProgramFilter(name){
+    programFilter = name || null;
+    if (programFilter){
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    } else {
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+    }
+    if (detailView.classList.contains("open")) closeDetail();
+    renderList();
+    window.scrollTo(0,0);
+  }
+  /* 詳細ページ内のハッシュタグ用（エントリボタンの外にあるチップ） */
+  document.addEventListener("click", function(ev){
+    var p = ev.target && ev.target.closest ? ev.target.closest("[data-program]") : null;
+    if (!p) return;
+    if (ev.target.closest("[data-open-detail]")) return;
+    setProgramFilter(p.getAttribute("data-program"));
+  });
+
   /* ---------- 今日のSNS ----------
      TODAY_SNS のうち、投稿日（Asia/Tokyo）が今日のポストだけを
-     新しい順（投稿時刻の降順）に表示する。今日のポストが無ければ
-     欄ごと出さない。カテゴリ絞り込みや過去表示とは連動しない。 */
+     新しい順（投稿時刻の降順）に返す。表示はフィルタで
+     「今日のSNS」を選んだときだけ、renderList() が行う。
+     今日のポストが無ければ空の一覧になる。 */
   function jstDateOf(isoStr){
     var d = new Date(isoStr);
     if (isNaN(d.getTime())) return "";
@@ -6432,20 +6549,13 @@
     } catch (e) {}
     return "";
   }
-  function renderTodaySns(){
-    var wrap = document.getElementById("todaySns");
-    var bodyEl = document.getElementById("todaySnsBody");
-    if (!wrap || !bodyEl) return;
+  function todaySnsItems(){
     var today = todayStr();
-    var items = TODAY_SNS.filter(function(p){
+    return TODAY_SNS.filter(function(p){
       return p && p.url && jstDateOf(p.postedAt) === today;
     }).sort(function(a, b){
       return new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime();
     });
-    if (!items.length){ wrap.hidden = true; bodyEl.innerHTML = ""; return; }
-    bodyEl.innerHTML = items.map(postEmbedHTML).join("");
-    wrap.hidden = false;
-    armEmbedTimers(bodyEl);
   }
 
   /* ---------- Past toggle & filters ---------- */
@@ -6453,6 +6563,7 @@
   var filterBtns = document.querySelectorAll(".filters button");
   filterBtns.forEach(function(b){
     b.addEventListener("click", function(){
+      programFilter = null;
       filter = b.getAttribute("data-filter");
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
       renderList();
@@ -6514,7 +6625,6 @@
     fill(pastCals, all.filter(function(ym){ return ym < curYm; }).reverse());
   })();
 
-  renderTodaySns();
   renderList();
 })();
 </script>
