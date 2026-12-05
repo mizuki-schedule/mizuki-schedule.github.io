@@ -242,6 +242,7 @@
   .deadline-big .when{overflow-wrap:break-word;}
   .post-embed{margin:0 0 14px;}
   .post-frame{display:block;width:100%;max-width:550px;height:560px;margin:0 auto 10px;border:0;}
+  .post-frame-ig{max-width:400px;height:680px;}
   .post-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;}
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
   .post-card p{margin:6px 0 8px;font-size:14px;line-height:1.8;}
@@ -2305,7 +2306,10 @@
       form:"表紙：KEY TO LIT",
       status:"ok",
       meta:"表紙：KEY TO LIT",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"美ST公式X", url:"https://x.com/be_story_mag/status/2120471681823310323", text:"", date:"" }
+      ]
     },
     "chidorikama-1118": {
       date:"2026-11-18", dow:"水", time:"19:00 – 21:00", cat:"tv", catLabel:"TV",
@@ -2681,7 +2685,10 @@
       form:"KEY TO LIT",
       status:"ok",
       meta:"",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/reel/DgBycWuxfbw/", text:"", date:"" }
+      ]
     },
     "hanako-202702": {
       date:"2026-12-25", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -2690,7 +2697,10 @@
       form:"表紙：KEY TO LIT",
       status:"ok",
       meta:"表紙：KEY TO LIT",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"Hanako公式X", url:"https://x.com/Hanako_magazine/status/2123588362284024118", text:"", date:"" }
+      ]
     },
     "nippon-0803": {
       date:"2026-08-03", dow:"月", time:"20:00 –", cat:"tv", catLabel:"TV",
@@ -6012,7 +6022,10 @@
       place:"",
       form:"掲載：KEY TO LIT",
       meta:"",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"ザテレビジョン公式X", url:"https://x.com/thetvjp/status/2123325411996438624", text:"", date:"" }
+      ]
     },
     "thetv-202702": {
       date:"2026-12-16", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6020,7 +6033,10 @@
       place:"",
       form:"",
       meta:"",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"ザテレビジョン公式X", url:"https://x.com/thetvjp/status/2123325414525567035", text:"", date:"" }
+      ]
     },
     "scawaii-202702": {
       date:"2026-12-17", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6028,7 +6044,10 @@
       place:"",
       form:"表紙：KEY TO LIT",
       meta:"表紙：KEY TO LIT",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"S Cawaii!公式X", url:"https://x.com/mag_scawaii/status/2123325425073996194", text:"", date:"" }
+      ]
     },
     "asadesu-1110": {
       date:"2026-11-10", dow:"火", time:"6:00 –", cat:"tv", catLabel:"TV",
@@ -6540,17 +6559,34 @@
   /* 1件の公式ポストの埋め込みHTML（iframe＋フォールバックカード）。
      詳細ページと「今日のSNS」で共通に使う。 */
   function postEmbedHTML(p){
-    var mid = /status\/(\d+)/.exec(p.url || "");
+    var url = p.url || "";
+    /* Instagram の投稿は /embed の iframe で埋め込む（高さ通知が来ないため
+       4秒タイマーの対象外にし、読み込み完了でフォールバックカードを隠す）。 */
+    if (url.indexOf("instagram.com/") !== -1){
+      var igSrc = url.replace(/\/+$/, "") + "/embed";
+      return '<div class="post-embed">'
+        + '<iframe class="post-frame post-frame-ig" data-ig="1" src="'+igSrc+'" title="公式Instagram" loading="lazy"></iframe>'
+        + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+url+'" target="_blank" rel="noopener">Instagramで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
+        + '</div>';
+    }
+    var mid = /status\/(\d+)/.exec(url);
     var tid = mid ? mid[1] : "";
     return '<div class="post-embed" data-tweet-id="'+tid+'">'
       + (tid ? '<iframe class="post-frame" src="https://platform.twitter.com/embed/Tweet.html?id='+tid+'" title="公式ポスト" loading="lazy"></iframe>' : '')
-      + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+p.url+'" target="_blank" rel="noopener">Xで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
+      + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+url+'" target="_blank" rel="noopener">Xで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
       + '</div>';
   }
   /* 埋め込みの高さ通知が4秒以内に来なければ、iframe を消して
      リンクカード（フォールバック）を表示したままにする。 */
   function armEmbedTimers(scope){
     scope.querySelectorAll(".post-frame").forEach(function(f){
+      if (f.getAttribute("data-ig")){
+        f.addEventListener("load", function(){
+          var card = f.parentNode ? f.parentNode.querySelector(".post-card") : null;
+          if (card) card.style.display = "none";
+        });
+        return;
+      }
       f._embedTimer = setTimeout(function(){
         f._embedTimer = null;
         if (f.getAttribute("data-loaded")) return;
