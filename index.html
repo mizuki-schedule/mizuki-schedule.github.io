@@ -4384,11 +4384,19 @@
     },
     "zessei-02": {
       date:"2026-06-26", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
-      title:"『Zessei』Vol.02", sp:"",
+      title:"『絶世』Vol.02", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
+      status:"ok",
       meta:"",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/reel/DeRLiwYJmR1/", text:"", date:"" },
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/reel/DcS9f3qxEB8/", text:"", date:"" },
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/p/Dat4HY5BrUE/", text:"", date:"" },
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/p/Dam0wrtRpNF/", text:"", date:"" },
+        { label:"絶世 公式Instagram", url:"https://www.instagram.com/reel/Dam0Xu5R4Rk/", text:"", date:"" }
+      ]
     },
     "horenso-0627": {
       date:"2026-06-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ",
@@ -6348,6 +6356,36 @@
   }
   var programFilter = null;
 
+  /* 雑誌タグ：雑誌エントリの誌名（タイトル冒頭の『…』。号数・年月・
+     特別版などの版表記は含めない）ごとに集計し、同じ誌名が2件以上
+     ある雑誌だけにタグを付ける。誌名が異なれば（週刊TVガイドと
+     月刊TVガイド、ザテレビジョンと月刊ザテレビジョンなど）別タグ。 */
+  function magName(e){
+    var m = /^『([^』]+)』/.exec(e.title || "");
+    return m ? m[1] : "";
+  }
+  var MAG_TAGS = (function(){
+    var counts = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || e.cat !== "mag") return;
+      var name = magName(e);
+      if (name) counts[name] = (counts[name] || 0) + 1;
+    });
+    var out = {};
+    Object.keys(counts).forEach(function(name){
+      if (counts[name] >= 2) out[name] = true;
+    });
+    return out;
+  })();
+  function magTagHTML(e){
+    if (!e || e.cat !== "mag") return "";
+    var name = magName(e);
+    if (!name || !MAG_TAGS[name]) return "";
+    return '<span class="ptag" data-mag="'+esc(name)+'" title="'+esc(name)+' の一覧を見る">#'+esc(name)+'</span>';
+  }
+  var magFilter = null;
+
   function entryHTML(id){
     var e = ENTRIES[id]; if(!e) return "";
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
@@ -6358,6 +6396,7 @@
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
       +   programTagHTML(e)
+      +   magTagHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+esc(metaLine)+'</span>' : '')
@@ -6456,6 +6495,30 @@
       bindDetailButtons(dayList);
       var clearBtn = document.getElementById("clearProgramBtn");
       if (clearBtn) clearBtn.addEventListener("click", function(){ setProgramFilter(null); });
+      return;
+    }
+    if (magFilter){
+      if (taskSection) taskSection.hidden = true;
+      if (pastBar) pastBar.hidden = true;
+      if (pastCals) pastCals.hidden = true;
+      var mToday = todayStr();
+      var mHtml = '<div class="prog-bar"><h2>#'+esc(magFilter)+'</h2>'
+        + '<button type="button" class="prog-clear" id="clearMagBtn">✕ 解除</button></div>';
+      var mCount = 0;
+      DAYS.forEach(function(day){
+        var shown = sortDayIds(day.ids.filter(function(id){
+          var e = ENTRIES[id];
+          return e && e.cat === "mag" && magName(e) === magFilter;
+        }));
+        if (!shown.length) return;
+        mCount++;
+        mHtml += dayHTML(day, shown, mToday);
+      });
+      if (!mCount) mHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
+      dayList.innerHTML = mHtml;
+      bindDetailButtons(dayList);
+      var clearMagBtn = document.getElementById("clearMagBtn");
+      if (clearMagBtn) clearMagBtn.addEventListener("click", function(){ setMagFilter(null); });
       return;
     }
     if (filter === "todaysns"){
@@ -6609,6 +6672,7 @@
       + '<div class="e-top"><span class="e-time">'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</span>'
       + tagHTML(e)
       + programTagHTML(e)
+      + magTagHTML(e)
       + '</div>'
       + '<h2>'+esc(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
@@ -6639,6 +6703,8 @@
       btns[i].addEventListener("click", function(ev){
         var p = ev.target && ev.target.closest ? ev.target.closest("[data-program]") : null;
         if (p){ ev.stopPropagation(); setProgramFilter(p.getAttribute("data-program")); return; }
+        var mg = ev.target && ev.target.closest ? ev.target.closest("[data-mag]") : null;
+        if (mg){ ev.stopPropagation(); setMagFilter(mg.getAttribute("data-mag")); return; }
         openDetail(this.getAttribute("data-open-detail"));
       });
     }
@@ -6651,7 +6717,22 @@
      カテゴリチップを選んだときも解除される。 */
   function setProgramFilter(name){
     programFilter = name || null;
+    if (programFilter) magFilter = null;
     if (programFilter){
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    } else {
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+    }
+    if (detailView.classList.contains("open")) closeDetail();
+    renderList();
+    window.scrollTo(0,0);
+  }
+  /* 雑誌ハッシュタグの切り替え：番組タグと同じ挙動（全期間・日付順、
+     解除ボタンまたはカテゴリチップで解除）。番組タグとは相互排他。 */
+  function setMagFilter(name){
+    magFilter = name || null;
+    if (magFilter) programFilter = null;
+    if (magFilter){
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
     } else {
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
@@ -6663,9 +6744,15 @@
   /* 詳細ページ内のハッシュタグ用（エントリボタンの外にあるチップ） */
   document.addEventListener("click", function(ev){
     var p = ev.target && ev.target.closest ? ev.target.closest("[data-program]") : null;
-    if (!p) return;
+    if (p){
+      if (ev.target.closest("[data-open-detail]")) return;
+      setProgramFilter(p.getAttribute("data-program"));
+      return;
+    }
+    var mg = ev.target && ev.target.closest ? ev.target.closest("[data-mag]") : null;
+    if (!mg) return;
     if (ev.target.closest("[data-open-detail]")) return;
-    setProgramFilter(p.getAttribute("data-program"));
+    setMagFilter(mg.getAttribute("data-mag"));
   });
 
   /* ---------- 今日のSNS ----------
@@ -6703,6 +6790,7 @@
   filterBtns.forEach(function(b){
     b.addEventListener("click", function(){
       programFilter = null;
+      magFilter = null;
       filter = b.getAttribute("data-filter");
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
       renderList();
