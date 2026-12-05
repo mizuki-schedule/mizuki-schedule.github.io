@@ -171,6 +171,18 @@
   .status.check{background:#fdf3d7;color:#7a5a00;border:1px solid #e0c26a;}
   .e-title{font-size:16px;font-weight:700;line-height:1.5;margin-top:4px;overflow-wrap:break-word;}
   .e-title .sp{color:var(--red-bright);font-weight:900;}
+
+  /* ---------- CDデビュー特別表示（2026-12-09 のみ） ---------- */
+  .entry.debut{
+    background:linear-gradient(135deg,#fdf3d0 0%,#fdeef2 55%,#fbdfe8 100%);
+    border:2px solid var(--gold);
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(195,154,69,.35);
+    margin:2px 0 6px;
+  }
+  .entry.debut .sash{background:linear-gradient(180deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));}
+  .entry.debut .e-title{font-size:17.5px;font-weight:900;}
+  .entry.debut .debut-mark{font-size:.95em;}
   .e-meta{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.6;overflow-wrap:break-word;}
   .e-arrow{align-self:center;padding:0 8px;color:var(--gold-dark);font-size:18px;flex:0 0 auto;}
 
@@ -226,6 +238,12 @@
   .detail-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red-bright);}
   .detail-hero .e-top .e-time{color:var(--ink);}
   .detail-hero h2{font-family:var(--font-main);font-size:23px;margin:8px 0 6px;line-height:1.4;color:#40262b;overflow-wrap:break-word;}
+  /* CDデビュー詳細：お祝い配色（金枠＋淡い金〜ピンク） */
+  .detail-hero.debut-hero{
+    background:linear-gradient(135deg,#fdf3d0 0%,#fdeef2 55%,#fbdfe8 100%);
+    border-bottom:2px solid var(--gold);
+  }
+  .detail-hero.debut-hero::before{background:linear-gradient(180deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));}
   .detail-hero .place{font-size:13.5px;color:var(--ink-soft);}
   .detail-body{padding:18px 20px 22px;}
   .detail-body h3{
@@ -7147,14 +7165,15 @@
     var e = ENTRIES[id]; if(!e) return "";
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
     var metaLine = listMetaLine(e);
-    return '<button type="button" class="entry" data-open-detail="'+id+'" aria-label="'+esc(e.title)+' の詳細を開く">'
+    var debut = id === DEBUT_ID;
+    return '<button type="button" class="entry'+(debut ? ' debut' : '')+'" data-open-detail="'+id+'" aria-label="'+esc(e.title)+' の詳細を開く">'
       + '<span class="sash" aria-hidden="true"></span>'
       + '<span class="e-main">'
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
       +   coverLabelHTML(e)
       +   '</span>'
-      +   '<span class="e-title" style="display:block;">'+esc(e.title)+sp+'</span>'
+      +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+esc(metaLine)+'</span>' : '')
       + '</span>'
       + '<span class="e-arrow" aria-hidden="true">›</span>'
@@ -7199,9 +7218,13 @@
     if (mins !== null) return 1;
     return 2;
   }
+  /* CDデビュー（2026-12-09）は同日の一番上に固定表示する */
+  var DEBUT_ID = "cd-debut-1209";
   function sortDayIds(ids){
     return ids.map(function(id, i){ return { id:id, i:i }; })
       .sort(function(a, b){
+        if (a.id === DEBUT_ID && b.id !== DEBUT_ID) return -1;
+        if (b.id === DEBUT_ID && a.id !== DEBUT_ID) return 1;
         var ea = ENTRIES[a.id], eb = ENTRIES[b.id];
         var ma = startMinutes(ea), mb = startMinutes(eb);
         var ga = dayGroup(ea, ma), gb = dayGroup(eb, mb);
@@ -7531,7 +7554,7 @@
       postHtml = '<h3>公式ポスト</h3>' + e.posts.map(postEmbedHTML).join("");
     }
     detailCard.innerHTML =
-      '<div class="detail-hero">'
+      '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+'">'
       + '<div class="e-top"><span class="e-time">'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</span>'
       + tagHTML(e)
       + programTagHTML(e)
@@ -7539,7 +7562,7 @@
       + coverTagHTML(e)
       + cmTagHTML(e)
       + '</div>'
-      + '<h2>'+esc(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
+      + '<h2>'+(id === DEBUT_ID ? '<span aria-hidden="true">🎉 </span>' : '')+esc(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
       + '</div>'
       + '<div class="detail-body">'
