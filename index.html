@@ -134,7 +134,7 @@
   }
   .filters button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
 
-  /* ---------- Magazine sub-filters （表紙✨／ソロ／ライブレポのみ） ---------- */
+  /* ---------- Magazine sub-filters （表紙✨／ソロ／レポのみ） ---------- */
   .mag-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
   .mag-sub[hidden]{display:none;}
   .mag-sub button{
@@ -142,7 +142,7 @@
     background:var(--paper);color:var(--ink-soft);padding:4px 12px;font-size:11.5px;font-weight:700;min-height:32px;
   }
   .mag-sub button[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);}
-  /* 項目ごとの色：ソロ＝ローズピンク／ライブレポのみ＝ラベンダー紫（表紙✨は金のまま） */
+  /* 項目ごとの色：ソロ＝ローズピンク／レポのみ＝ラベンダー紫（表紙✨は金のまま） */
   .mag-sub button[data-mfeature="solo"][aria-pressed="true"]{background:#c2255c;color:#fff;border-color:#c2255c;}
   .mag-sub button[data-mfeature="live"][aria-pressed="true"]{background:#6f4fa3;color:#fff;border-color:#6f4fa3;}
 
@@ -387,7 +387,7 @@
     background:#fdeef1;border:1px solid #e8a7b2;border-radius:999px;
     padding:2px 9px;white-space:nowrap;
   }
-  /* 一覧カードの項目タグ：ソロ＝ローズピンク／ライブレポのみ＝ラベンダー紫 */
+  /* 一覧カードの項目タグ：ソロ＝ローズピンク／レポのみ＝ラベンダー紫 */
   .feature-label.solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
   .feature-label.live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
   /* 詳細ページの項目チップ：一覧カードと同じ項目色に統一 */
@@ -556,7 +556,7 @@
       <div class="mag-sub" id="magSubFilters" role="group" aria-label="雑誌の項目で絞り込み" hidden>
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
         <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
-        <button type="button" data-mfeature="live" aria-pressed="false">ライブレポのみ</button>
+        <button type="button" data-mfeature="live" aria-pressed="false">レポのみ</button>
       </div>
     </div>
 
@@ -7807,13 +7807,13 @@
   var magFilter = null;
 
   /* 雑誌の項目タグ：エントリの任意フィールド features（配列。
-     "solo"＝ソロ／"live"＝ライブレポのみ）を複数同時に付けられる。
+     "solo"＝ソロ／"live"＝レポのみ）を複数同時に付けられる。
      features が無い／空のエントリは「項目なし」で、タグも出ず、
      項目での絞り込み時にも表示しない。既存エントリには付けない
      （新規登録・手動指定でのみ付与）。
      「表紙✨」は features には入れず、既存の表紙判定 isCover() を
      そのまま条件に使う（登録済みの表紙号すべてに即座に効く）。 */
-  var FEATURE_LABELS = { solo:"ソロ", live:"ライブレポのみ" };
+  var FEATURE_LABELS = { solo:"ソロ", live:"レポのみ" };
   function entryFeatures(e){
     return (e && Array.isArray(e.features)) ? e.features : [];
   }
@@ -7830,7 +7830,7 @@
     }).join("");
   }
   /* 一覧カード用：タグ並びの先頭に「表紙✨」バッジ（金系）を出し、
-     続けてソロ／ライブレポのみの項目ラベルをこの順で並べる。
+     続けてソロ／レポのみの項目ラベルをこの順で並べる。
      付いているものだけ表示する。 */
   function featureLabelsHTML(e){
     if (!e || e.cat !== "mag") return "";
@@ -7900,7 +7900,7 @@
      詳細ページでのみ表示する。一覧カードには「表紙✨」バッジを
      タグ並びの先頭に出し（featureLabelsHTML）、あわせて雑誌カード
      1行目の「表紙：〜」表記でも示す（下記）。
-     ソロ／ライブレポのみの項目チップも一覧に出す。 */
+     ソロ／レポのみの項目チップも一覧に出す。 */
 
   /* 雑誌カードの表記（1行構成）：
      出演者（form）と概要（meta）を「{出演者}　／　{概要}」と
@@ -8066,7 +8066,7 @@
       /* タスクは「タスク」フィルターを選んだときだけ出す */
       if(filter === "all") return e.cat !== "task";
       if (e.cat !== filter) return false;
-      /* 雑誌の項目（表紙✨／ソロ／ライブレポのみ）で絞り込み中は、
+      /* 雑誌の項目（表紙✨／ソロ／レポのみ）で絞り込み中は、
          ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
       if (filter === "mag" && magFeatureActive()) return magFeatureMatch(e);
       return true;
@@ -8084,7 +8084,7 @@
   var schedCal = document.getElementById("schedCal");
   var magSub = document.getElementById("magSubFilters");
   var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
-  /* 雑誌サブチップ（表紙✨／ソロ／ライブレポのみ）は、雑誌フィルタ
+  /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
      絞り込みの解除はチップの再タップ（トグルOFF）で行う。 */
@@ -8598,7 +8598,7 @@
     renderList();
     window.scrollTo(0,0);
   }
-  /* 雑誌の項目タグ（ソロ／ライブレポのみ）の切り替え：詳細ページの
+  /* 雑誌の項目タグ（ソロ／レポのみ）の切り替え：詳細ページの
      タグをタップすると、雑誌フィルタ＋その項目だけをONにした
      絞り込み表示になる。他のタグ絞り込みとは相互排他。 */
   function setFeatureFilter(v){
