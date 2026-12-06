@@ -265,6 +265,12 @@
   .post-frame-ig{max-width:400px;height:680px;}
   .post-frame-tt{max-width:400px;height:680px;}
   .post-frame-yt{max-width:550px;height:auto;aspect-ratio:16/9;}
+  /* 詳細ページ「動画」セクションの YouTube 埋め込みプレーヤー。
+     通常動画は 16:9、Shorts は縦長 9:16（最大幅340px・中央寄せ）で
+     スマホ幅でも見切れないようにする。 */
+  .video-frame{display:block;width:100%;max-width:550px;height:auto;aspect-ratio:16/9;margin:0 auto;border:0;}
+  .video-frame-shorts{max-width:340px;aspect-ratio:9/16;}
+  .video-open{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:4px 0 14px;}
   .post-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;}
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
   .post-card p{margin:6px 0 8px;font-size:14px;line-height:1.8;}
@@ -7612,7 +7618,7 @@
     var ym = /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(url);
     if (ym){
       return '<div class="post-embed">'
-        + '<iframe class="post-frame post-frame-yt" data-yt="1" src="https://www.youtube.com/embed/'+ym[1]+'" title="公式YouTube" loading="lazy" allowfullscreen></iframe>'
+        + '<iframe class="post-frame post-frame-yt" data-yt="1" src="https://www.youtube.com/embed/'+ym[1]+'" title="公式YouTube" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         + '<div class="post-card"><span class="post-label">'+esc(p.label)+'</span><p>'+esc(p.text)+'</p><a href="'+url+'" target="_blank" rel="noopener">YouTubeで見る</a> <span class="post-date">'+esc(p.date)+'</span></div>'
         + '</div>';
     }
@@ -7668,7 +7674,23 @@
   function openDetail(id){
     var e = ENTRIES[id]; if(!e) return;
     var fd = fmtDay(e.date);
-    var videoHtml = e.video ? '<p class="src-note">動画：<a href="'+e.video+'" target="_blank" rel="noopener">YouTubeで見る</a></p>' : "";
+    /* 「動画」セクション：video フィールドの YouTube URL から動画IDを
+       取り出せれば埋め込みプレーヤーで表示する（公式ポストとは排他に
+       せず両方出す）。youtu.be / watch?v= / shorts/ / live/ /
+       m.youtube.com のどの形式でも対応し、IDが取れない場合（チャンネル
+       URL・タイトル未定枠など）だけ従来のリンク表示にフォールバック。 */
+    var videoHtml = "";
+    if (e.video){
+      var vym = /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(e.video);
+      if (vym){
+        var isShorts = e.video.indexOf("/shorts/") !== -1;
+        videoHtml = '<h3>動画</h3>'
+          + '<iframe class="video-frame'+(isShorts ? ' video-frame-shorts' : '')+'" src="https://www.youtube.com/embed/'+vym[1]+'" title="YouTube動画" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+          + '<p class="video-open"><a href="'+e.video+'" target="_blank" rel="noopener">YouTubeで開く</a></p>';
+      } else {
+        videoHtml = '<p class="src-note">動画：<a href="'+e.video+'" target="_blank" rel="noopener">YouTubeで見る</a></p>';
+      }
+    }
     var pageHtml = e.pageUrl ? '<p class="src-note">公式ページ：<a href="'+e.pageUrl+'" target="_blank" rel="noopener">'+esc(e.pageLabel || "公式ページ")+'</a></p>' : "";
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
