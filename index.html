@@ -116,7 +116,7 @@
   }
   .filters button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
 
-  /* ---------- Magazine sub-filters （表紙✨／ソロ／ライブレポート） ---------- */
+  /* ---------- Magazine sub-filters （表紙✨／ソロ／ライブレポのみ） ---------- */
   .mag-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
   .mag-sub[hidden]{display:none;}
   .mag-sub button{
@@ -124,6 +124,9 @@
     background:var(--paper);color:var(--ink-soft);padding:4px 12px;font-size:11.5px;font-weight:700;min-height:32px;
   }
   .mag-sub button[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);}
+  /* 項目ごとの色：ソロ＝ローズピンク／ライブレポのみ＝ラベンダー紫（表紙✨は金のまま） */
+  .mag-sub button[data-mfeature="solo"][aria-pressed="true"]{background:#c2255c;color:#fff;border-color:#c2255c;}
+  .mag-sub button[data-mfeature="live"][aria-pressed="true"]{background:#6f4fa3;color:#fff;border-color:#6f4fa3;}
 
   /* ---------- Day blocks ---------- */
   .day{
@@ -299,6 +302,12 @@
     background:#fdeef1;border:1px solid #e8a7b2;border-radius:999px;
     padding:2px 9px;white-space:nowrap;
   }
+  /* 一覧カードの項目タグ：ソロ＝ローズピンク／ライブレポのみ＝ラベンダー紫 */
+  .feature-label.solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
+  .feature-label.live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
+  /* 詳細ページの項目チップ：一覧カードと同じ項目色に統一 */
+  .ptag.feat-solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
+  .ptag.feat-live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
   .prog-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 2px 12px;}
   .prog-bar h2{font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.03em;}
   .prog-clear{
@@ -420,7 +429,7 @@
       <div class="mag-sub" id="magSubFilters" role="group" aria-label="雑誌の項目で絞り込み" hidden>
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
         <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
-        <button type="button" data-mfeature="live" aria-pressed="false">ライブレポート</button>
+        <button type="button" data-mfeature="live" aria-pressed="false">ライブレポのみ</button>
       </div>
     </div>
 
@@ -507,7 +516,7 @@
       date:"2026-11-30", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『AERA』12月7日号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["ロングインタビュー","撮影：蜷川実花"],
@@ -546,7 +555,7 @@
       date:"2026-12-01", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『CHEER Vol.76』", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["巻頭12ページ"],
@@ -617,7 +626,7 @@
       date:"2026-12-02", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV LIFE』2026年12月18日号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT",
       notes:[],
@@ -643,7 +652,7 @@
       date:"2026-12-04", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『日経エンタテインメント!』2027年1月号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（通常版）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（通常版）",
       notes:["編集部公式Instagramで表紙公開済み"],
@@ -744,7 +753,7 @@
       date:"2026-12-01", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『J Movie Magazine Vol.137』", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["巻頭12ページ"],
@@ -769,7 +778,7 @@
       date:"2026-12-09", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『anan』2523号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["スペシャルグラビア2パターン","絆トーク＋ラブレター"],
@@ -782,7 +791,7 @@
       date:"2026-12-09", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』2026年12月18日号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"check",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["関東版：キテレツサンタがキテル！","表紙5種すべてKEY TO LIT"],
@@ -817,10 +826,10 @@
       date:"2026-11-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVnavi』2027年1月号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（首都圏版）",
+      form:"表紙：KEY TO LIT",
       status:"check",
       meta:"表紙：KEY TO LIT",
-      notes:["Close Up：KEY TO LIT","バックカバーもKEY TO LIT"],
+      notes:["Close Up：KEY TO LIT","バックカバーもKEY TO LIT","表紙は首都圏版"],
       ebook:"電子版",
       posts:[
         { label:"TVnavi公式X", url:"https://x.com/TVnavi_PR/status/2124754038411407545", text:"TVnavi 1月号 11／24(火)から順次発売 #KEYTOLIT DEBUT Special & #キテレツキテル！ 首都圏版／関西版／九州版／北海道版のバックカバーにも登場", date:"2026年11月23日" }
@@ -1043,7 +1052,7 @@
       date:"2026-12-07", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『andGIRL』2027年冬号 特別版", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT（4人）",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT（4人）",
       notes:["雑誌公式Instagramで表紙公開済み"],
@@ -1081,10 +1090,10 @@
       date:"2026-12-22", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』2027年2月号", sp:"",
       place:"",
-      form:"ステッカー付録：KEY TO LIT",
+      form:"KEY TO LIT",
       status:"check",
       meta:"ステッカー付録：KEY TO LIT",
-      notes:["表紙：Snow Man（KEY TO LITは表紙ではない）"],
+      notes:["表紙：Snow Man（KEY TO LITは表紙ではない）","ステッカー付録：KEY TO LIT"],
       ebook:"電子版",
       posts:[
         { label:"Myojo公式X", url:"https://x.com/Myojo_henshu/status/2123616130564858252", text:"⋱MYOJO 2月号も予約受付開始！💟⋰ ラインナップはこちら🔽 ✔ 表紙＆裏表紙＆厚紙＆巻頭12P！ Snow Man⛄️ ✔ 厚紙カード Snow Man / SixTONESライブカード ✔ ステッカー Aぇ! group / KEY TO LIT ✔ グラビア特集 16P LOVE BOOK 📖 ✔ 10000字インタビュー SixTONES💎森本慎太郎 and more！ 12月22日(火)発売です🎄ˊˎ˗ #KEYTOLIT #myojo2月号", date:"2026年11月20日" }
@@ -2591,18 +2600,6 @@
       meta:"",
       notes:[]
     },
-    "act-202612": {
-      date:"2026-11-12", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
-      title:"『+act.』12月号", sp:"",
-      place:"",
-      form:"作間龍斗・井上瑞稀",
-      status:"ok",
-      meta:"作間龍斗・井上瑞稀",
-      notes:[],
-      posts:[
-        { label:"+act.公式X", url:"https://x.com/wani_act/status/2119006958799683791", text:"", date:"" }
-      ]
-    },
     "anan-award-2026": {
       date:"2026-11-14", dow:"土", time:"", cat:"sns", catLabel:"配信",
       title:"『anan AWARD 2026』", sp:"",
@@ -3121,7 +3118,7 @@
       date:"2026-12-02", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVstation』No.26", sp:"",
       place:"",
-      form:"KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"",
       notes:[],
@@ -3350,7 +3347,7 @@
       date:"2026-01-07", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV LIFE』新春特大号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3407,7 +3404,7 @@
       date:"2026-01-14", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVfan CROSS』Vol.49", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3464,7 +3461,7 @@
       date:"2026-01-21", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVガイドPLUS』ライブスペシャル2026", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3497,7 +3494,7 @@
       date:"2026-01-22", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』3月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3509,7 +3506,7 @@
       date:"2026-01-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVfan』3月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3521,7 +3518,7 @@
       date:"2026-01-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVガイド』3月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3587,7 +3584,7 @@
       date:"2026-01-28", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』2/6号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3600,8 +3597,9 @@
       date:"2026-01-29", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『FINEBOYS+plus FACE』vol.4", sp:"",
       place:"",
-      form:"表紙：井上瑞稀",
+      form:"井上瑞稀",
       meta:"表紙：井上瑞稀",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3621,7 +3619,7 @@
       date:"2026-01-29", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ザテレビジョンCOLORS』Vol.61 PINK", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -3703,8 +3701,9 @@
       date:"2026-02-03", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性自身』3151号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3739,8 +3738,9 @@
       date:"2026-02-05", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性セブン』2/26号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3808,8 +3808,9 @@
       date:"2026-02-10", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『anan』2483号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
-      meta:"",
+      form:"井上瑞稀",
+      meta:"STAR to FESTIVALレポ",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3821,8 +3822,8 @@
       date:"2026-02-10", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』2/20号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"レポあり",
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3833,8 +3834,9 @@
       date:"2026-02-10", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV station』2/14号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3890,8 +3892,8 @@
       date:"2026-02-20", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』4月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"裏表紙、レポあり",
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3910,8 +3912,9 @@
       date:"2026-02-21", dow:"土", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV LIFE』2026年3月6日号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3953,8 +3956,9 @@
       date:"2026-02-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊ザテレビジョン』4月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3965,8 +3969,9 @@
       date:"2026-02-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVfan』4月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3977,8 +3982,9 @@
       date:"2026-02-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVガイド』4月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"STAR to FESTIVALレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -3989,7 +3995,7 @@
       date:"2026-02-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVnavi』4月号", sp:"",
       place:"",
-      form:"",
+      form:"井上瑞稀、檜山光成",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -4001,8 +4007,9 @@
       date:"2026-02-27", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『BEST STAGE』4月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"Musical『GYPSY』",
+      features:["solo"],
       notes:[],
       posts:[
         { label:"BEST STAGE公式X", url:"https://x.com/Best_Stage/status/2025762181208535443", text:"", date:"" }
@@ -4049,8 +4056,9 @@
       date:"2026-03-02", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『CHEER』Vol.67", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"Musical『GYPSY』",
+      features:["solo"],
       notes:[],
       posts:[
         { label:"CHEER公式X", url:"https://x.com/cheer_tkj/status/2024710605328789676", text:"", date:"" }
@@ -4060,7 +4068,7 @@
       date:"2026-03-02", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Eye-Ai』4月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       posts:[
@@ -4071,7 +4079,7 @@
       date:"2026-03-02", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『J Movie Magazine』", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"STAR to FESTIVAL 2026 レポート",
       notes:[],
       posts:[
@@ -4179,7 +4187,7 @@
       date:"2026-03-21", dow:"土", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』5月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -4228,7 +4236,7 @@
       date:"2026-03-27", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『STAGE navi』vol.110", sp:"",
       place:"",
-      form:"",
+      form:"井上瑞稀、檜山光成",
       meta:"",
       notes:[],
       posts:[
@@ -4364,7 +4372,7 @@
       date:"2026-04-11", dow:"土", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『mini』5月号", sp:"",
       place:"",
-      form:"井上瑞稀・中村嶺亜",
+      form:"井上瑞稀、中村嶺亜",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -4472,8 +4480,9 @@
       date:"2026-04-20", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『BARFOUT!』5月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"",
+      features:["solo"],
       notes:[],
       posts:[
         { label:"BARFOUT!公式X", url:"https://x.com/barfout_editors/status/2046027636292669670", text:"", date:"2026年04月20日" }
@@ -4491,7 +4500,7 @@
       date:"2026-04-22", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』6月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -4504,8 +4513,9 @@
       date:"2026-04-24", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVガイド』6月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4561,8 +4571,9 @@
       date:"2026-04-28", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『BAILA』6月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4574,8 +4585,9 @@
       date:"2026-04-28", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性自身』5/12・5/19合併号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4587,8 +4599,9 @@
       date:"2026-04-28", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』5/8号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4601,8 +4614,9 @@
       date:"2026-05-01", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ESSE』6月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
+      form:"井上瑞稀",
       meta:"インタビュー",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4616,7 +4630,7 @@
       date:"2026-05-01", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ニコラ』7月号", sp:"",
       place:"",
-      form:"",
+      form:"井上瑞稀、中村嶺亜",
       meta:"",
       notes:[],
       posts:[
@@ -4628,8 +4642,9 @@
       date:"2026-05-01", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Men's PREPPY』6月号", sp:"",
       place:"",
-      form:"井上瑞稀（ソロ）",
-      meta:"インタビュー",
+      form:"井上瑞稀",
+      meta:"TGCレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4775,8 +4790,9 @@
       date:"2026-05-20", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』5/29号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"GYPSYレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4787,7 +4803,7 @@
       date:"2026-05-21", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』7月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -4808,8 +4824,8 @@
       date:"2026-05-22", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVガイド』7月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"GYPSYレポ",
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4865,8 +4881,9 @@
       date:"2026-05-28", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『CLASSY.』7月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -4979,7 +4996,7 @@
       date:"2026-06-12", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ベツコミ』7月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5037,8 +5054,9 @@
       date:"2026-06-18", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性セブン』7/2号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
+      features:["solo"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5086,7 +5104,7 @@
       date:"2026-06-22", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』8月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5106,7 +5124,7 @@
       date:"2026-06-24", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊ザテレビジョン』2026年8月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5118,7 +5136,7 @@
       date:"2026-06-24", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVfan』8月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5130,7 +5148,7 @@
       date:"2026-06-24", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVnavi』8月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5252,8 +5270,9 @@
       date:"2026-07-05", dow:"日", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ミュージカル』2026年7月・8月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"GYPSYレポ",
+      features:["live"],
       notes:[],
       posts:[
         { label:"ミュージカル公式X", url:"https://x.com/msclmgzn/status/2074796498706170061", text:"", date:"2026年07月08日" }
@@ -5271,7 +5290,7 @@
       date:"2026-07-08", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『STAGE navi』vol.113", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       posts:[
@@ -5283,7 +5302,7 @@
       date:"2026-07-08", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』2026年7月17日号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5413,7 +5432,7 @@
       date:"2026-07-22", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』9月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5624,8 +5643,9 @@
       date:"2026-08-20", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性セブン』9/3号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5636,7 +5656,7 @@
       date:"2026-08-21", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』10月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5701,8 +5721,9 @@
       date:"2026-08-25", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性自身』3172合併号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5713,8 +5734,9 @@
       date:"2026-08-25", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊女性』2026年9月8・15日合併号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5725,8 +5747,9 @@
       date:"2026-08-26", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』9/4号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5737,8 +5760,9 @@
       date:"2026-08-26", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV station』19号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5841,8 +5865,9 @@
       date:"2026-09-02", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』9/11号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5853,8 +5878,9 @@
       date:"2026-09-02", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV LIFE』9/18号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5865,8 +5891,9 @@
       date:"2026-09-03", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『女性セブン』9/17号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
     },
@@ -5919,8 +5946,9 @@
       date:"2026-09-09", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV station』9/12号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -5931,7 +5959,7 @@
       date:"2026-09-10", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『STAGE navi』vol.115", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       posts:[
@@ -5942,7 +5970,7 @@
       date:"2026-09-11", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『MG』NO.34", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -5955,8 +5983,9 @@
       date:"2026-09-11", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『+act.』10月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       posts:[
         { label:"+act.公式X", url:"https://x.com/wani_act/status/2095814879647347069", text:"", date:"2026年09月04日" }
@@ -6003,8 +6032,9 @@
       date:"2026-09-14", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『AERA』2026年9/21-28合併号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -6068,7 +6098,7 @@
       date:"2026-09-24", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』11月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6081,8 +6111,9 @@
       date:"2026-09-24", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊ザテレビジョン』11月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -6093,8 +6124,9 @@
       date:"2026-09-24", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊TVガイド』11月号", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ、NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -6113,7 +6145,7 @@
       date:"2026-09-26", dow:"土", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ON VOICE』Vol.5", sp:"",
       place:"",
-      form:"",
+      form:"井上瑞稀、中村嶺亜",
       meta:"",
       notes:[],
       posts:[
@@ -6126,8 +6158,9 @@
       date:"2026-09-26", dow:"土", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVガイドPLUS』vol.60", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ、NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -6175,8 +6208,9 @@
       date:"2026-10-01", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『CHEER』Vol.74", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       posts:[
         { label:"CHEER公式X", url:"https://x.com/cheer_tkj/status/2102986385414066434", text:"", date:"2026年09月24日" }
@@ -6186,8 +6220,9 @@
       date:"2026-10-01", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『J Movie Magazine』vol.135", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ、NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       posts:[
         { label:"J Movie Magazine公式X", url:"https://x.com/jmoviemagazine/status/2108872167001866372", text:"", date:"2026年10月10日" }
@@ -6311,7 +6346,7 @@
       date:"2026-10-15", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Stage fan』vol.58", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6323,8 +6358,9 @@
       date:"2026-10-15", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『STAGE navi』vol.116", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       posts:[
         { label:"TVnavi公式X", url:"https://x.com/tvnavi_pr/status/2110566347247943781", text:"", date:"2026年10月15日" }
@@ -6393,7 +6429,7 @@
       date:"2026-10-21", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV LIFE』11/6号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6405,7 +6441,7 @@
       date:"2026-10-21", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TV station』10/24号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6417,7 +6453,7 @@
       date:"2026-10-22", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Myojo』12月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6429,7 +6465,7 @@
       date:"2026-10-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊ザテレビジョン』12月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6441,7 +6477,7 @@
       date:"2026-10-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『TVfan』12月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6523,7 +6559,7 @@
       date:"2026-10-26", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ダンススクエア』Winter Special'26", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6546,7 +6582,7 @@
       date:"2026-10-28", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『装苑』12月号", sp:"",
       place:"",
-      form:"",
+      form:"井上瑞稀、中村嶺亜",
       meta:"",
       notes:[],
       posts:[
@@ -6558,7 +6594,7 @@
       date:"2026-10-28", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『週刊TVガイド』11/6号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -6571,8 +6607,9 @@
       date:"2026-10-30", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Men's PREPPY』2026年12月号", sp:"",
       place:"",
-      form:"",
-      meta:"表紙",
+      form:"KEY TO LIT",
+      meta:"NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -7047,7 +7084,7 @@
       date:"2026-12-11", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ベツコミ』1月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -7056,7 +7093,7 @@
       date:"2026-12-14", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『ザテレビジョン』お正月超特大号2027", sp:"",
       place:"",
-      form:"掲載：KEY TO LIT",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -7068,7 +7105,7 @@
       date:"2026-12-16", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『月刊ザテレビジョン』2027年2月号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -7114,7 +7151,7 @@
       date:"2026-04-17", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Eye-Ai＋』Vol.16", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       posts:[
@@ -7125,8 +7162,9 @@
       date:"2026-09-15", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Stage fan』Vol.57", sp:"",
       place:"",
-      form:"",
-      meta:"",
+      form:"KEY TO LIT",
+      meta:"増上寺デビューレポ、NEO CLASSICSレポ",
+      features:["live"],
       notes:[],
       ebook:"電子版",
       posts:[
@@ -7137,7 +7175,7 @@
       date:"2026-12-23", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『anan』2525号", sp:"",
       place:"",
-      form:"",
+      form:"KEY TO LIT",
       meta:"",
       notes:[],
       ebook:"電子版",
@@ -7486,13 +7524,13 @@
   var magFilter = null;
 
   /* 雑誌の項目タグ：エントリの任意フィールド features（配列。
-     "solo"＝ソロ／"live"＝ライブレポート）を複数同時に付けられる。
+     "solo"＝ソロ／"live"＝ライブレポのみ）を複数同時に付けられる。
      features が無い／空のエントリは「項目なし」で、タグも出ず、
      項目での絞り込み時にも表示しない。既存エントリには付けない
      （新規登録・手動指定でのみ付与）。
      「表紙✨」は features には入れず、既存の表紙判定 isCover() を
      そのまま条件に使う（登録済みの表紙号すべてに即座に効く）。 */
-  var FEATURE_LABELS = { solo:"ソロ", live:"ライブレポート" };
+  var FEATURE_LABELS = { solo:"ソロ", live:"ライブレポのみ" };
   function entryFeatures(e){
     return (e && Array.isArray(e.features)) ? e.features : [];
   }
@@ -7505,17 +7543,21 @@
     return entryFeatures(e).map(function(v){
       var label = FEATURE_LABELS[v];
       if (!label) return "";
-      return '<span class="ptag" data-feature="'+esc(v)+'" title="'+esc(label)+' の雑誌だけを見る">'+esc(label)+'</span>';
+      return '<span class="ptag feat-'+esc(v)+'" data-feature="'+esc(v)+'" title="'+esc(label)+' の雑誌だけを見る">'+esc(label)+'</span>';
     }).join("");
   }
-  /* 一覧カード用：「表紙✨」バッジと同じ並びに出す項目ラベル */
+  /* 一覧カード用：タグ並びの先頭に「表紙✨」バッジ（金系）を出し、
+     続けてソロ／ライブレポのみの項目ラベルをこの順で並べる。
+     付いているものだけ表示する。 */
   function featureLabelsHTML(e){
     if (!e || e.cat !== "mag") return "";
-    return entryFeatures(e).map(function(v){
-      var label = FEATURE_LABELS[v];
-      if (!label) return "";
-      return '<span class="feature-label">'+esc(label)+'</span>';
-    }).join("");
+    var html = "";
+    if (isCover(e)) html += '<span class="cover-label">表紙✨</span>';
+    ["solo", "live"].forEach(function(v){
+      if (!hasFeature(e, v)) return;
+      html += '<span class="feature-label '+esc(v)+'">'+esc(FEATURE_LABELS[v])+'</span>';
+    });
+    return html;
   }
   /* 雑誌サブチップのON/OFF状態（キー："cover"／"solo"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
@@ -7572,18 +7614,59 @@
   var cmFilter = false;
 
   /* ハッシュタグチップ（番組タグ・誌名タグ・#表紙タグ）は一覧には出さず、
-     詳細ページでのみ表示する。表紙の雑誌だけは「表紙✨」ラベルを
-     一覧にも出す（タグではなく印）。 */
-  function coverLabelHTML(e){
-    if (!isCover(e)) return "";
-    return '<span class="cover-label">表紙✨</span>';
+     詳細ページでのみ表示する。一覧カードには「表紙✨」バッジを
+     タグ並びの先頭に出し（featureLabelsHTML）、あわせて雑誌カード
+     1行目の「表紙：〜」表記でも示す（下記）。
+     ソロ／ライブレポのみの項目チップも一覧に出す。 */
+
+  /* 雑誌カードの表記（1行構成）：
+     出演者（form）と概要（meta）を「{出演者}　／　{概要}」と
+     1行にまとめて表示する（区切りは全角スペース＋／＋全角スペース）。
+     表紙の号（isCover）は「表紙：{form}　／　{meta}」。
+       form 自体に「表紙：」等の接頭辞が付いている既存データは
+       接頭辞を取り除いてから付け直し、二重表記にしない。
+     meta が空の号は出演者のみ（「／」も付けない）。
+       meta が出演・表紙情報そのもの（form と同内容、または
+       「表紙：〜」という表紙表記のみ）の場合は紙面の概要では
+       ないので出さない。
+     form が空の号は概要のみになる。 */
+  function magPerson(e){
+    return (e.form || "")
+      .replace(/^表紙＆巻頭：/, "")
+      .replace(/^表紙・巻頭：/, "")
+      .replace(/^表紙：/, "");
+  }
+  function magLine1(e){
+    var p = magPerson(e);
+    if (!p) return "";
+    return isCover(e) ? "表紙：" + p : p;
+  }
+  function magSummary(e){
+    var m = e.meta || "";
+    if (!m) return "";
+    if (m === (e.form || "")) return "";
+    if (m === "表紙") return "";
+    if (/^表紙/.test(m)) return "";
+    return m;
+  }
+  /* 一覧カード下部のHTML。雑誌は上記の1行表記、それ以外は
+     listMetaLine の1行（従来どおり）。 */
+  function listMetaHTML(e){
+    if (e.cat === "mag"){
+      var parts = [];
+      var l1 = magLine1(e);
+      if (l1) parts.push(esc(l1));
+      var s = magSummary(e);
+      if (s) parts.push(esc(s));
+      return parts.join("　／　");
+    }
+    var t = listMetaLine(e);
+    return t ? esc(t) : "";
   }
 
-  /* 一覧の補足行：
+  /* 一覧の補足行（雑誌以外）：
      TV＝放送局　出演者（form）の順に並べる。meta は form と重複しない
      追加情報のときだけ後ろに足す。
-     雑誌＝出演形態（form：KEY TO LIT での掲載か井上瑞稀ソロか等）を出し、
-     meta が追加情報のときだけ後ろに足す。
      グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
      その他のカテゴリは従来どおり place ／ meta。 */
   function listMetaLine(e){
@@ -7615,18 +7698,17 @@
   function entryHTML(id){
     var e = ENTRIES[id]; if(!e) return "";
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
-    var metaLine = listMetaLine(e);
+    var metaLine = listMetaHTML(e);
     var debut = id === DEBUT_ID;
     return '<button type="button" class="entry'+(debut ? ' debut' : '')+'" data-open-detail="'+id+'" aria-label="'+esc(e.title)+' の詳細を開く">'
       + '<span class="sash" aria-hidden="true"></span>'
       + '<span class="e-main">'
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
-      +   coverLabelHTML(e)
       +   featureLabelsHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+esc(e.title)+sp+'</span>'
-      +   (metaLine ? '<span class="e-meta" style="display:block;">'+esc(metaLine)+'</span>' : '')
+      +   (metaLine ? '<span class="e-meta" style="display:block;">'+metaLine+'</span>' : '')
       + '</span>'
       + '<span class="e-arrow" aria-hidden="true">›</span>'
       + '</button>';
@@ -7693,7 +7775,7 @@
       /* タスクは「タスク」フィルターを選んだときだけ出す */
       if(filter === "all") return e.cat !== "task";
       if (e.cat !== filter) return false;
-      /* 雑誌の項目（表紙✨／ソロ／ライブレポート）で絞り込み中は、
+      /* 雑誌の項目（表紙✨／ソロ／ライブレポのみ）で絞り込み中は、
          ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
       if (filter === "mag" && magFeatureActive()) return magFeatureMatch(e);
       return true;
@@ -7710,9 +7792,10 @@
   var schedCal = document.getElementById("schedCal");
   var magSub = document.getElementById("magSubFilters");
   var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
-  /* 雑誌サブチップ（表紙✨／ソロ／ライブレポート）は、雑誌フィルタ
+  /* 雑誌サブチップ（表紙✨／ソロ／ライブレポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
-     トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する */
+     トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
+     絞り込みの解除はチップの再タップ（トグルOFF）で行う。 */
   function syncMagSub(){
     if (!magSub) return;
     var show = (filter === "mag" && !programFilter && !magFilter && !coverFilter && !cmFilter);
@@ -8123,7 +8206,7 @@
     renderList();
     window.scrollTo(0,0);
   }
-  /* 雑誌の項目タグ（ソロ／ライブレポート）の切り替え：詳細ページの
+  /* 雑誌の項目タグ（ソロ／ライブレポのみ）の切り替え：詳細ページの
      タグをタップすると、雑誌フィルタ＋その項目だけをONにした
      絞り込み表示になる。他のタグ絞り込みとは相互排他。 */
   function setFeatureFilter(v){
@@ -8340,7 +8423,6 @@
       renderList();
     });
   });
-
   /* ---------- Month calendars: one grid per month that has entries (Mon-start) ----------
      Bottom of the page: current month and next month only (Asia/Tokyo today).
      Months before the current month are not shown at the bottom; they are
