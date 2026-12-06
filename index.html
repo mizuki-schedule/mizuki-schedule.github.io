@@ -8297,7 +8297,7 @@
     if (shownCount === 0) html = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
-    pastBtn.textContent = showPast ? "戻る" : "<<<";
+    pastBtn.textContent = showPast ? "今日に戻る" : "<<<";
     /* 通常一覧の操作行は「<<<」ボタンだけ。過去があるとき
        （または過去表示中）だけ行ごと表示する */
     pastBar.hidden = !(hasPast || showPast);
