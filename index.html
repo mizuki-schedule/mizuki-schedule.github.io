@@ -103,11 +103,28 @@
   .section-head h2{
     font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.05em;
   }
+  /* 上部操作行（通常一覧のみ）：左端に控えめな「<<<」ボタンだけを置く。
+     SNSビューではこの行自体を出さない（<<<はSNS欄に不要）。 */
+  #pastBar{margin:0 0 12px;}
+  #pastBar[hidden]{display:none;}
   .past-btn{
-    width:100%;border:none;background:transparent;color:var(--ink-soft);
-    font-size:13px;font-weight:700;padding:8px;min-height:40px;
+    border:1px solid var(--gold-dark);background:var(--paper);color:var(--red-deep);
+    font-size:11.5px;font-weight:800;padding:3px 9px;min-height:28px;
+    border-radius:8px;box-shadow:0 1px 3px rgba(23,10,12,.07);letter-spacing:.02em;
   }
-  .past-btn:hover{text-decoration:underline;text-underline-offset:3px;}
+  .past-btn:hover{border-color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+  /* SNSビュー内の切替タブ行：<<<の行とは混ぜず、SNSビュー専用の行に出す */
+  #snsTabsBar{margin:0 0 12px;display:flex;align-items:center;}
+  #snsTabsBar[hidden]{display:none;}
+
+  /* ---------- さらに先（30日より先の折りたたみ） ---------- */
+  .far-toggle{margin:2px 0 14px;text-align:center;}
+  .far-btn{
+    background:var(--paper);border:1px solid var(--gold-dark);color:var(--ink);
+    border-radius:999px;padding:10px 28px;font-size:14px;font-weight:800;
+    box-shadow:var(--shadow);min-height:44px;
+  }
+  .far-btn:hover{border-color:var(--gold);}
 
   /* ---------- Filters ---------- */
   .filters{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px;}
@@ -218,28 +235,94 @@
 
   /* ---------- Month calendar ---------- */
   .month{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 12px;}
-  .month h3{font-family:var(--font-main);margin:0 0 12px;font-size:17px;}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .cal-ym{font-family:var(--font-main);margin:0;font-size:17px;font-weight:800;white-space:nowrap;}
+  .cal-nav-btn{
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;min-height:36px;white-space:nowrap;
+  }
+  .cal-nav-btn:hover:not(:disabled){border-color:var(--gold);}
+  .cal-nav-btn:disabled{opacity:.35;cursor:default;}
+  /* 年月タップで開く月ジャンプピッカー：カレンダーの配色に合わせた控えめなパネル */
+  button.cal-ym{
+    border:1px solid transparent;background:transparent;color:var(--ink);
+    border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  button.cal-ym:hover{border-color:var(--gold);background:var(--paper-dim);}
+  button.cal-ym .cal-ym-caret{font-size:10px;color:var(--gold-dark);line-height:1;}
+  .cal-picker{
+    border:1px solid var(--line);background:var(--paper-dim);border-radius:10px;
+    padding:10px;margin:-2px 0 12px;
+  }
+  .cal-picker-note{font-size:11px;font-weight:700;color:var(--ink-soft);margin:0 2px 8px;letter-spacing:.03em;}
+  .cal-picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .cal-pick-btn{
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:999px;padding:6px 4px;font-size:12.5px;font-weight:700;min-height:34px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .cal-pick-btn:hover{border-color:var(--gold);}
+  .cal-pick-btn.is-current{background:var(--gold);border-color:var(--gold);color:#241a05;}
+  @media (min-width:641px){ .cal-picker-grid{grid-template-columns:repeat(4,1fr);} }
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
   .cal .dow-h{text-align:center;font-size:11px;font-weight:900;color:var(--ink-soft);padding:4px 0;letter-spacing:.1em;}
   .cal .cell{
-    position:relative;aspect-ratio:1/1;min-height:44px;border-radius:8px;border:1px solid transparent;
-    background:transparent;color:var(--ink);font-size:14px;font-weight:500;padding:0;
-    display:flex;align-items:center;justify-content:center;
+    position:relative;min-height:54px;border-radius:8px;border:1px solid transparent;
+    background:transparent;color:var(--ink);font-size:14px;font-weight:500;padding:4px 1px 3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
   }
   .cal .cell.blank{background:transparent;border:none;cursor:default;}
-  .cal .cell.has{border-color:var(--line);background:var(--paper-dim);font-weight:900;cursor:pointer;}
+  .cal .cell.has{border-color:var(--line);background:var(--paper-dim);cursor:pointer;}
   .cal .cell.has:hover{border-color:var(--gold);}
-  .cal .cell.has::after{content:"";position:absolute;bottom:6px;width:6px;height:6px;border-radius:50%;background:var(--red-bright);}
+  .cal .cal-num{font-size:14px;font-weight:500;line-height:1.2;}
+  .cal .cell.has .cal-num{font-weight:900;}
+  .cal .cal-icons{
+    display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;
+    gap:0 1px;font-size:9px;line-height:1.25;max-width:100%;overflow:hidden;
+  }
   .cal .cell.today-cell{border-color:var(--red);color:var(--red-bright);}
-  .cal-legend{font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.7;}
+  /* 現場（genba）のある日：シンプルな金色（単色寄り）の背景にする。
+     期間エントリ（dateEnd）は期間中の全日がこの背景になる */
+  .cal .cell.genba-day{
+    background:linear-gradient(180deg,#f7e19a 0%,#f0d67c 100%);
+    border-color:var(--gold-dark);
+  }
+  .cal .cell.genba-day:hover{border-color:var(--gold-dark);filter:brightness(1.04);}
+  .cal .cell.genba-day.today-cell{border-color:var(--red);}
+  /* 凡例＋フッターはチェック柄に直置きせず、白い角丸カードにまとめる */
+  .cal-foot-card{
+    background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;margin-top:12px;
+  }
+  .cal-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--ink-soft);margin:0;line-height:1.7;}
+  .cal-legend .lg-item{white-space:nowrap;}
 
-  footer{color:var(--ink-soft);font-size:12.5px;line-height:1.8;margin-top:28px;border-top:1px solid var(--line);padding-top:16px;}
+  footer{color:var(--ink-soft);font-size:12.5px;line-height:1.8;margin-top:10px;}
   footer p{margin:0;}
 
-  /* ---------- Detail view ---------- */
+  /* ---------- Detail modal ----------
+     詳細は別画面へ切り替えず、一覧の上に重ねるポップアップで出す。
+     背面の一覧は body を固定してスクロールを止め（JS側で制御）、
+     ポップアップの中だけがスクロールする。白ベース＋角丸は
+     サイト全体のカードに合わせる。 */
   #detailView{display:none;}
-  #detailView.open{display:block;}
-  #listView.hidden{display:none;}
+  #detailView.open{display:block;position:fixed;inset:0;z-index:80;}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(36,20,24,.48);}
+  .modal-sheet{
+    position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:max(16px,env(safe-area-inset-top)) 12px max(28px,env(safe-area-inset-bottom));
+  }
+  .modal-inner{position:relative;max-width:760px;margin:0 auto;}
+  .modal-close{
+    position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:3;
+    width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;
+    background:var(--paper);border:1px solid var(--gold-dark);color:var(--ink);
+    font-size:20px;font-weight:900;line-height:1;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal-close:hover{border-color:var(--gold);}
+  body.modal-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden;}
   .back-btn{
     display:inline-flex;align-items:center;gap:8px;margin:18px 0 12px;
     background:var(--paper);color:var(--ink);border:1px solid var(--gold-dark);
@@ -385,7 +468,8 @@
   /* ---------- 今週のTVer（「今日のSNS」ビュー内のタブ切替） ----------
      見出し下の小さなタブ［今日のSNS］［今週のTVer］で選んだ方だけを
      表示する。TVer欄は選択時に全幅で出す。 */
-  .sns-tabs{display:flex;gap:2px;flex-wrap:wrap;margin:-4px 2px 12px;}
+  .sns-tabs{display:flex;gap:2px;flex-wrap:wrap;margin:0;}
+  .sns-tabs[hidden]{display:none;}
   .sns-tabs button{
     border-radius:999px;border:none;cursor:pointer;font-family:inherit;
     background:transparent;color:var(--ink);padding:6px 13px;font-size:12.5px;font-weight:700;min-height:36px;
@@ -403,14 +487,17 @@
     display:inline-block;margin-top:5px;font-size:12px;font-weight:900;color:#fff;
     background:var(--tag-tver);border-radius:999px;padding:5px 12px;text-decoration:none;line-height:1.5;
   }
+  /* 複数パート（tverUrls）の小さなリンク群 */
+  .tver-parts{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+  .tver-parts .tver-watch{margin-top:0;font-size:11.5px;padding:4px 10px;}
   .tver-none{font-size:12px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.6;}
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
   /* Tablet & desktop: calendar cells keep a fixed, phone-like height
      instead of growing into oversized squares with the column width. */
   @media (min-width:641px){
-    .cal .cell{aspect-ratio:auto;height:68px;min-height:68px;}
-    .cal .cell.has::after{bottom:8px;}
+    .cal .cell{height:68px;min-height:68px;}
+    .cal .cal-icons{font-size:10px;}
   }
   /* Small phones: same fonts and colors, only spacing tightens. */
   @media (max-width:480px){
@@ -474,7 +561,14 @@
     </div>
 
     <div id="pastBar" hidden>
-      <button type="button" id="showPastBtn" class="past-btn">‹ もっと前を見る</button>
+      <button type="button" id="showPastBtn" class="past-btn">&lt;&lt;&lt;</button>
+    </div>
+
+    <div id="snsTabsBar" hidden>
+      <div class="sns-tabs" id="snsTabsSlot" role="group" aria-label="表示切替" hidden>
+        <button type="button" data-sns-tab="sns" aria-pressed="true">今日のSNS</button>
+        <button type="button" data-sns-tab="tver" aria-pressed="false">今週のTVer</button>
+      </div>
     </div>
 
     <main id="dayList" aria-live="polite"></main>
@@ -517,18 +611,25 @@
     <div id="schedCal">
     <div class="section-head"><h2>月カレンダー</h2></div>
     <div id="calendars"></div>
-    <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　🛍️ グッズ　✅ タスク<br />● 出演・発売あり</p>
     </div>
 
-    <footer>
-      <p>非公式ファンサイト ／ 最新情報は公式で確認</p>
-    </footer>
+    <div class="cal-foot-card">
+      <p class="cal-legend"><span class="lg-item">📺 TV</span><span class="lg-item">📕 雑誌</span><span class="lg-item">📍 現場</span><span class="lg-item">📱 配信</span><span class="lg-item">📝 ブログ</span><span class="lg-item">🛍️ グッズ</span><span class="lg-item">✅ タスク</span></p>
+      <footer>
+        <p>非公式ファンサイト ／ 最新情報は公式で確認</p>
+      </footer>
+    </div>
   </div>
 
-  <!-- ======= DETAIL VIEW ======= -->
-  <div id="detailView" aria-live="polite">
-    <button type="button" class="back-btn" id="backToList">‹ 戻る</button>
-    <article class="detail-card" id="detailCard"></article>
+  <!-- ======= DETAIL MODAL ======= -->
+  <div id="detailView" role="dialog" aria-modal="true" aria-label="詳細">
+    <div class="modal-backdrop" id="detailBackdrop"></div>
+    <div class="modal-sheet" id="detailSheet">
+      <div class="modal-inner">
+        <article class="detail-card" id="detailCard"></article>
+      </div>
+    </div>
+    <button type="button" class="modal-close" id="detailClose" aria-label="閉じる">×</button>
   </div>
 
 </div>
@@ -546,6 +647,13 @@
       status:"ok",
       meta:"KEY TO LIT（岩﨑・井上・中村・猪狩）",
       notes:["木曜レギュラーチームで出演","佐々木大光：怪我療養のため欠席"],
+      tverUrl:"https://tver.jp/episodes/ep09oqaaou",
+      tverUrls:[
+        { label:"（1）", url:"https://tver.jp/episodes/ep09oqaaou" },
+        { label:"（2）", url:"https://tver.jp/episodes/epci93y922" },
+        { label:"（3）", url:"https://tver.jp/episodes/epxlz3tgx6" }
+      ],
+      tverEnd:"2026-12-07 11:46",
       posts:[
         { label:"ぽかぽか公式X", url:"https://x.com/lets_pokapoka/status/2126907306122396148", text:"＼📢#ぽかぽか 1000回放送／ ＼🌸いよいよ明日‼️🌸／ 📺 11/30(月) 11:47〜放送 初❣️曜日レギュラー大集結🙌 出演者 ハライチ 神田愛花…", date:"2026年11月29日" },
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2127266419566137618", text:"", date:"" },
@@ -586,6 +694,8 @@
       status:"ok",
       meta:"ゲスト：水谷隼",
       notes:["いつもより10分遅い"],
+      tverUrl:"https://tver.jp/episodes/epcjyef3r6",
+      tverEnd:"2026-12-08 00:59",
       posts:[
         { label:"キテレツキテル！公式X", url:"https://x.com/tx_ktl/status/2127247570686869868", text:"#キテレツキテル！今夜24:40〜放送 ※放送時間変更の可能性あり 🌟🏓KEY TO LITが卓球三番勝負 🥇ゲスト：#水谷隼さん 『KEY 2 LIGHT』特別パフォーマンスも", date:"2026年11月30日" },
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2127394859711672675", text:"", date:"" }
@@ -1556,7 +1666,7 @@
       ]
     },
     "gypsy-tokyo": {
-      date:"2026-05-06", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場",
+      date:"2026-05-06", dateEnd:"2026-05-24", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場",
       title:"Musical『GYPSY』東京公演", sp:"",
       place:"日本青年館ホール",
       form:"井上瑞稀（タルサ役）",
@@ -1627,7 +1737,7 @@
       ]
     },
     "gypsy-aichi": {
-      date:"2026-06-05", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場",
+      date:"2026-06-05", dateEnd:"2026-06-07", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場",
       title:"Musical『GYPSY』愛知公演", sp:"",
       place:"刈谷市総合文化センターアイリス 大ホール",
       form:"井上瑞稀（タルサ役）",
@@ -1640,7 +1750,7 @@
       ]
     },
     "gypsy-fukuoka": {
-      date:"2026-06-12", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場",
+      date:"2026-06-12", dateEnd:"2026-06-14", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場",
       title:"Musical『GYPSY』福岡公演", sp:"",
       place:"キャナルシティ劇場",
       form:"井上瑞稀（タルサ役）",
@@ -1666,7 +1776,7 @@
       ]
     },
     "gypsy-osaka": {
-      date:"2026-06-19", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場",
+      date:"2026-06-19", dateEnd:"2026-06-23", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場",
       title:"Musical『GYPSY』大阪公演", sp:"",
       place:"森ノ宮ピロティホール",
       form:"井上瑞稀（タルサ役）",
@@ -7463,8 +7573,11 @@
 
   var filter = "all";
   var showPast = false;
+  var showFar = false;
   var dayList = document.getElementById("dayList");
   var pastBar = document.getElementById("pastBar");
+  var snsTabsBar = document.getElementById("snsTabsBar");
+  var snsTabsSlot = document.getElementById("snsTabsSlot");
   var pastCals = document.getElementById("pastCalendars");
 
   /* 「今日」は端末のタイムゾーン設定に左右されず、日本時間で判定する */
@@ -7487,11 +7600,25 @@
     var p = iso.split("-");
     return { m: parseInt(p[1],10), d: parseInt(p[2],10) };
   }
+  /* 期間エントリ（dateEnd あり）用：「M月D日（曜）〜M月D日（曜）」 */
+  function dowOfIso(iso){
+    var p = iso.split("-");
+    var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
+    return ["日","月","火","水","木","金","土"][d.getUTCDay()];
+  }
+  function periodLabel(e){
+    if (!e.dateEnd) return "";
+    var a = fmtDay(e.date), b = fmtDay(e.dateEnd);
+    return a.m+"月"+a.d+"日（"+e.dow+"）〜"+b.m+"月"+b.d+"日（"+dowOfIso(e.dateEnd)+"）";
+  }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
   /* ---------- TVer ----------
      TVエントリの任意フィールド tverUrl（エピソードURL）と
      tverEnd（公開終了日時 "YYYY-MM-DD HH:MM"）で表示を判定する。
+     1エントリが複数パートに分かれる場合は tverUrls（{label,url} の
+     配列）を持たせ、詳細・一覧・「今週のTVer」の全てでパート別
+     リンクを出す。tverUrls が無い場合は tverUrl 単体として扱う。
      判定は閲覧時刻（Asia/Tokyo）ベース：tverEnd を過ぎたエントリは
      タグ・視聴リンク・「今週のTVer」欄のすべてから自動で消える
      （エントリ自体のデータは残る）。tverEnd が未設定の場合は
@@ -7514,8 +7641,15 @@
     d.setUTCDate(d.getUTCDate() + 14);
     return isoOfUTC(d) + " 23:59";
   }
+  /* エントリのTVerパート一覧：tverUrls があればそれを、無ければ
+     tverUrl 単体を1パートとして返す（既存エントリとの互換）。 */
+  function tverParts(e){
+    if (e.tverUrls && e.tverUrls.length) return e.tverUrls;
+    if (e.tverUrl) return [{ label:"", url:e.tverUrl }];
+    return [];
+  }
   function tverActive(e){
-    if (!e || e.cat !== "tv" || !e.tverUrl) return false;
+    if (!e || e.cat !== "tv" || !tverParts(e).length) return false;
     return nowJstMinutes() < tverEndOf(e);
   }
   /* "2026-12-12 16:29" → 「12月12日16:29まで」 */
@@ -7533,8 +7667,30 @@
      別タブで開く（詳細は開かない）。 */
   function tverLineHTML(e){
     if (!tverActive(e)) return "";
-    return '<span class="tver-line"><span class="tver-link" data-tver="'+esc(e.tverUrl)+'">TVerで見る</span>'
+    var parts = tverParts(e);
+    var inner;
+    if (parts.length > 1){
+      inner = '<span style="font-weight:900;color:var(--tag-tver);">TVer</span>'
+        + parts.map(function(p){
+            return '<span class="tver-link" data-tver="'+esc(p.url)+'">'+esc(p.label)+'</span>';
+          }).join("");
+    } else {
+      inner = '<span class="tver-link" data-tver="'+esc(parts[0].url)+'">TVerで見る</span>';
+    }
+    return '<span class="tver-line">'+inner
       + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></span>';
+  }
+  /* 「今週のTVer」欄用：パートが複数あれば小さなボタンを並べる */
+  function tverWatchLinks(e){
+    var parts = tverParts(e);
+    if (parts.length > 1){
+      return '<span class="tver-parts">'
+        + parts.map(function(p){
+            return '<a class="tver-watch" href="'+p.url+'" target="_blank" rel="noopener">TVer '+esc(p.label)+' ›</a>';
+          }).join("")
+        + '</span>';
+    }
+    return '<a class="tver-watch" href="'+parts[0].url+'" target="_blank" rel="noopener">TVerで見る ›</a>';
   }
   /* 「今週のTVer」欄：現在公開期間内のTVエントリを放送日の新しい順に。
      「今日のSNS」ビュー内のタブで選んだときだけ全幅で出す。 */
@@ -7558,7 +7714,7 @@
           + '<div class="tver-name">'+esc(e.title)+'</div>'
           + '<div class="tver-meta">'+fd.m+'月'+fd.d+'日（'+e.dow+'）放送</div>'
           + '<div class="tver-meta">'+esc(tverEndLabel(e))+'</div>'
-          + '<a class="tver-watch" href="'+e.tverUrl+'" target="_blank" rel="noopener">TVerで見る ›</a>'
+          + tverWatchLinks(e)
           + '</div>';
       });
     }
@@ -7851,6 +8007,13 @@
     d.setUTCDate(d.getUTCDate()-1);
     return isoOfUTC(d);
   }
+  /* "YYYY-MM-DD" の n 日後（30日表示の境界計算用） */
+  function addDaysStr(iso, n){
+    var p = iso.split("-");
+    var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
+    d.setUTCDate(d.getUTCDate() + n);
+    return isoOfUTC(d);
+  }
 
   function dayHTML(day, shown, today){
     var iso = day.date, dow = day.dow;
@@ -7908,9 +8071,10 @@
     }));
   }
 
-  /* Continuous list: starts at today (Asia/Tokyo), runs forward to the
-     last entry. Days with no (matching) entries are skipped; earlier days
-     sit behind the "もっと前を見る" button.
+  /* Continuous list: starts at today (Asia/Tokyo) and shows 30 days;
+     days beyond that sit behind a "さらに先を確認" toggle. Days with
+     no (matching) entries are skipped; earlier days sit behind the
+     "<<<" past button.
      With the past expanded, the list switches to a past view: yesterday
      stays at the top and older days continue downward, newest first
      (yesterday -> the day before -> ... -> the oldest day). */
@@ -7928,8 +8092,21 @@
     magSub.hidden = !show;
     magSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", magFeatures[x.getAttribute("data-mfeature")] ? "true" : "false"); });
   }
+  /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
+     ときは先の予定の上下に出して再折りたたみできるようにする） */
+  function farToggleHTML(){
+    return '<div class="far-toggle"><button type="button" class="far-btn js-far-toggle" aria-expanded="'+(showFar ? "true" : "false")+'">'
+      + (showFar ? "さらに先を閉じる" : "さらに先を確認") + '</button></div>';
+  }
   function renderList(){
     syncMagSub();
+    /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
+       専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
+       それ以外では両方とも隠しておく */
+    if (snsTabsBar) snsTabsBar.hidden = true;
+    if (snsTabsSlot) snsTabsSlot.hidden = true;
+    var topPastBtn = document.getElementById("showPastBtn");
+    if (topPastBtn) topPastBtn.style.display = "";
     /* 「今日のSNS」表示中はスケジュール用カレンダーを隠し、
        SNS専用ミニカレンダーだけが見える構成にする */
     if (schedCal) schedCal.hidden = (filter === "todaysns" && !programFilter && !magFilter && !coverFilter && !cmFilter);
@@ -8031,7 +8208,12 @@
     }
     if (filter === "todaysns"){
       if (taskSection) taskSection.hidden = true;
+      /* SNSビューでは「<<<」の行（#pastBar）は出さない。
+         今日のSNS／今週のTVerの切替タブは、SNSビュー内の専用行
+         （#snsTabsBar）にだけ出す */
       if (pastBar) pastBar.hidden = true;
+      if (snsTabsBar) snsTabsBar.hidden = false;
+      if (snsTabsSlot){ snsTabsSlot.hidden = false; syncSnsTabBtns(); }
       if (pastCals) pastCals.hidden = true;
       var sToday = todayStr();
       if (!snsSelDate){ snsSelDate = sToday; snsCalYm = sToday.slice(0,7); }
@@ -8039,11 +8221,7 @@
       var isTodaySel = (sel === sToday);
       var snsItems = snsItemsForDate(sel);
       var headLabel = snsTab === "tver" ? "今週のTVer" : (isTodaySel ? "今日のSNS" : snsShortLabel(sel) + "のSNS");
-      var snsHtml = '<div class="section-head" id="snsHead"><h2>' + headLabel + '</h2></div>'
-        + '<div class="sns-tabs" role="group" aria-label="表示切替">'
-        + '<button type="button" data-sns-tab="sns" aria-pressed="' + (snsTab === "sns") + '">今日のSNS</button>'
-        + '<button type="button" data-sns-tab="tver" aria-pressed="' + (snsTab === "tver") + '">今週のTVer</button>'
-        + '</div>';
+      var snsHtml = '<div class="section-head" id="snsHead"><h2>' + headLabel + '</h2></div>';
       if (snsTab === "tver"){
         snsHtml += tverPanelHTML();
       } else {
@@ -8063,7 +8241,6 @@
       dayList.innerHTML = snsHtml;
       armEmbedTimers(dayList);
       bindSnsArchive();
-      bindSnsTabs();
       return;
     }
     if (taskSection) taskSection.hidden = (filter !== "task");
@@ -8085,6 +8262,11 @@
         html += dayHTML(day, shown, today);
       });
     } else {
+      /* 初期表示は今日から30日分（今日＋29日）まで。31日目以降は
+         「さらに先を確認」ボタンで開閉できる折りたたみに分ける
+         （期間テキストは出さない）。過去ビューは従来どおり全件。 */
+      var farLimit = addDaysStr(today, 29);
+      var nearHtml = "", farHtml = "", farCount = 0;
       DAYS.forEach(function(day){
         var shown = matchingIds(day);
         if (day.date < startDate){
@@ -8095,17 +8277,33 @@
              nothing matches, so TODAY never drops off the top. */
           if (filter === "all" || day.date > today) return;
         }
+        if (day.date > farLimit){
+          farCount++;
+          farHtml += dayHTML(day, shown, today);
+          return;
+        }
         shownCount++;
-        html += dayHTML(day, shown, today);
+        nearHtml += dayHTML(day, shown, today);
       });
+      html = nearHtml;
+      if (farCount > 0){
+        shownCount += farCount;
+        html += farToggleHTML();
+        if (showFar) html += farHtml + farToggleHTML();
+      }
     }
     if (shownCount === 0) html = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
-    pastBtn.textContent = showPast ? "‹ 戻る" : "‹ もっと前を見る";
+    pastBtn.textContent = showPast ? "戻る" : "<<<";
+    /* 通常一覧の操作行は「<<<」ボタンだけ。過去があるとき
+       （または過去表示中）だけ行ごと表示する */
     pastBar.hidden = !(hasPast || showPast);
     if (pastCals) pastCals.hidden = !showPast;
     bindDetailButtons(dayList);
+    dayList.querySelectorAll(".js-far-toggle").forEach(function(b){
+      b.addEventListener("click", function(){ showFar = !showFar; renderList(); });
+    });
   }
 
   /* ---------- Detail view ---------- */
@@ -8233,6 +8431,8 @@
   function openDetail(id){
     var e = ENTRIES[id]; if(!e) return;
     var fd = fmtDay(e.date);
+    /* 期間エントリは開始日＋時刻ではなく期間そのものを日時表示にする */
+    var dtLabel = e.dateEnd ? periodLabel(e) : fd.m+'月'+fd.d+'日（'+e.dow+'） '+e.time;
     /* 「動画」セクション：video フィールドの YouTube URL から動画IDを
        取り出せれば埋め込みプレーヤーで表示する（公式ポストとは排他に
        せず両方出す）。youtu.be / watch?v= / shorts/ / live/ /
@@ -8251,10 +8451,19 @@
       }
     }
     var pageHtml = e.pageUrl ? '<p class="src-note">公式ページ：<a href="'+e.pageUrl+'" target="_blank" rel="noopener">'+esc(e.pageLabel || "公式ページ")+'</a></p>' : "";
-    /* TVer：公開中のみ視聴リンク＋終了日時を表示（終了後は自動で消える） */
-    var tverHtml = tverActive(e)
-      ? '<p class="tver-box"><span class="tag tver">TVer</span><a href="'+e.tverUrl+'" target="_blank" rel="noopener">TVerで見る</a><span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>'
-      : "";
+    /* TVer：公開中のみ視聴リンク＋終了日時を表示（終了後は自動で消える）。
+       複数パート（tverUrls）の場合は全パートのリンクを並べる。 */
+    var tverHtml = "";
+    if (tverActive(e)){
+      var tparts = tverParts(e);
+      var tlinks = tparts.length > 1
+        ? tparts.map(function(p){
+            return '<a href="'+p.url+'" target="_blank" rel="noopener">TVerで見る'+esc(p.label)+'</a>';
+          }).join("")
+        : '<a href="'+tparts[0].url+'" target="_blank" rel="noopener">TVerで見る</a>';
+      tverHtml = '<p class="tver-box"><span class="tag tver">TVer</span>'+tlinks
+        + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>';
+    }
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
@@ -8264,7 +8473,7 @@
     }
     detailCard.innerHTML =
       '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+'">'
-      + '<div class="e-top"><span class="e-time">'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</span>'
+      + '<div class="e-top"><span class="e-time">'+esc(dtLabel)+'</span>'
       + tagHTML(e)
       + programTagHTML(e)
       + magTagHTML(e)
@@ -8277,7 +8486,7 @@
       + '</div>'
       + '<div class="detail-body">'
       + '<dl class="kv">'
-      + '<dt>日時</dt><dd>'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</dd>'
+      + '<dt>日時</dt><dd>'+esc(dtLabel)+'</dd>'
       + '<dt>内容</dt><dd>'+esc(e.form)+'</dd>'
       + metaHtml
       + '</dl>'
@@ -8288,16 +8497,51 @@
       + pageHtml
       + '</div>';
     armEmbedTimers(detailCard);
-    listView.classList.add("hidden");
+    openModal();
+  }
+  /* ---------- 詳細モーダルの開閉 ----------
+     開くときは背面の一覧のスクロール位置を覚えて body を固定し、
+     閉じたら元の位置へ戻す（一覧の表示・タブ・絞り込み状態には
+     一切触らないので、そのまま残る）。
+     開くたびに履歴を1つ積み、ブラウザの戻る操作でも閉じられる
+     ようにする（既存の画面遷移はハッシュ等を使っていないため
+     競合しない）。pushState が使えない環境では ×／背景タップ／
+     Esc で閉じる。 */
+  var savedScrollY = 0;
+  var detailPushed = false;
+  function openModal(){
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
     detailView.classList.add("open");
-    window.scrollTo(0,0);
-    document.getElementById("backToList").focus();
+    var sheet = document.getElementById("detailSheet");
+    if (sheet) sheet.scrollTop = 0;
+    document.body.style.top = (-savedScrollY) + "px";
+    document.body.classList.add("modal-locked");
+    try {
+      history.pushState({ mizukiDetail: 1 }, "");
+      detailPushed = true;
+    } catch (err) { detailPushed = false; }
+    var closeBtn = document.getElementById("detailClose");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDetailUI(){
+    if (!detailView.classList.contains("open")) return;
+    detailView.classList.remove("open");
+    detailCard.innerHTML = "";
+    document.body.classList.remove("modal-locked");
+    document.body.style.top = "";
+    window.scrollTo(0, savedScrollY);
   }
   function closeDetail(){
-    detailView.classList.remove("open");
-    listView.classList.remove("hidden");
-    window.scrollTo(0,0);
+    closeDetailUI();
+    if (detailPushed){
+      detailPushed = false;
+      try { history.back(); } catch (err) {}
+    }
   }
+  window.addEventListener("popstate", function(){
+    detailPushed = false;
+    closeDetailUI();
+  });
   function bindDetailButtons(scope){
     var btns = scope.querySelectorAll("[data-open-detail]");
     for (var i=0;i<btns.length;i++){
@@ -8316,7 +8560,11 @@
       });
     }
   }
-  document.getElementById("backToList").addEventListener("click", closeDetail);
+  document.getElementById("detailClose").addEventListener("click", closeDetail);
+  document.getElementById("detailBackdrop").addEventListener("click", closeDetail);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") closeDetail();
+  });
   bindDetailButtons(document);
 
   /* 番組ハッシュタグの切り替え：タグを選ぶとその番組だけを
@@ -8516,13 +8764,22 @@
   /* 「今日のSNS」ビュー内のタブ選択："sns"（初期値）か "tver"。
      ページ内変数で保持し、リロードで初期値に戻る。 */
   var snsTab = "sns";
+  /* 切替タブはSNSビュー内の専用行に固定配置した静的ボタンなので、
+     リスナーは初期化時に1回だけ付ける */
   function bindSnsTabs(){
-    var tabs = dayList.querySelectorAll("[data-sns-tab]");
+    if (!snsTabsSlot) return;
+    var tabs = snsTabsSlot.querySelectorAll("[data-sns-tab]");
     tabs.forEach(function(b){
       b.addEventListener("click", function(){
         snsTab = b.getAttribute("data-sns-tab");
         renderList();
       });
+    });
+  }
+  function syncSnsTabBtns(){
+    if (!snsTabsSlot) return;
+    snsTabsSlot.querySelectorAll("[data-sns-tab]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-sns-tab") === snsTab ? "true" : "false");
     });
   }
   function bindSnsArchive(){
@@ -8554,6 +8811,7 @@
 
   /* ---------- Past toggle & filters ---------- */
   document.getElementById("showPastBtn").addEventListener("click", function(){ showPast = !showPast; renderList(); window.scrollTo(0,0); });
+  bindSnsTabs();
   var filterBtns = document.querySelectorAll(".filters button");
   filterBtns.forEach(function(b){
     b.addEventListener("click", function(){
@@ -8562,6 +8820,7 @@
       coverFilter = false;
       cmFilter = false;
       magFeatures = {};
+      showFar = false;
       filter = b.getAttribute("data-filter");
       if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
@@ -8577,59 +8836,171 @@
       renderList();
     });
   });
-  /* ---------- Month calendars: one grid per month that has entries (Mon-start) ----------
-     Bottom of the page: current month and next month only (Asia/Tokyo today).
-     Months before the current month are not shown at the bottom; they are
-     attached to the past view instead, newest month first.
-     Months beyond next month get no calendar grid — their entries remain
-     reachable in the forward list. */
+  /* ---------- Month calendar: 1ヶ月表示＋前月／後月切り替え（Mon-start） ----------
+     画面下部は今月（Asia/Tokyo）を初期表示にし、データのある月の範囲で
+     前月／後月へ自由に移動できる。日タップでその日の先頭エントリの
+     詳細を開く挙動は従来どおり。「<<<」（過去表示）側の過去月
+     カレンダーも同じ1ヶ月切替形式で、今月より前のデータ月だけを辿る。
+     セルの赤い点は廃止し、その日のカテゴリアイコン（重複なし）を
+     日付の下に小さく並べる。カテゴリなしのCDデビューだけは 🎉。 */
   (function buildCalendars(){
     var bottom = document.getElementById("calendars");
     if(!bottom) return;
     var byDate = {};
     Object.keys(ENTRIES).forEach(function(id){ if(ENTRIES[id]) (byDate[ENTRIES[id].date] = byDate[ENTRIES[id].date] || []).push(id); });
+    /* dateEnd のあるエントリ（公演期間など）は、期間中の全ての日にも
+       そのエントリがあるものとして展開する（アイコン表示・現場日の
+       金色背景・タップで詳細を開く挙動が期間全日に効く） */
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || !e.dateEnd || e.dateEnd <= e.date) return;
+      var sp = e.date.split("-"), ep = e.dateEnd.split("-");
+      var cur = new Date(Date.UTC(parseInt(sp[0],10), parseInt(sp[1],10)-1, parseInt(sp[2],10)));
+      var end = new Date(Date.UTC(parseInt(ep[0],10), parseInt(ep[1],10)-1, parseInt(ep[2],10)));
+      while (cur < end){
+        cur.setUTCDate(cur.getUTCDate() + 1);
+        var iso = isoOfUTC(cur);
+        (byDate[iso] = byDate[iso] || []).push(id);
+      }
+    });
     /* カレンダーから開く先もリストと同じ並び（雑誌→時刻順→その他）にする */
     Object.keys(byDate).forEach(function(iso){ byDate[iso] = sortDayIds(byDate[iso]); });
     var months = {};
     Object.keys(byDate).forEach(function(iso){ months[iso.slice(0,7)] = true; });
+    var allMonths = Object.keys(months).sort();
+    if (!allMonths.length) return;
     var today = todayStr();
     var curYm = today.slice(0,7);
-    var cy = parseInt(curYm.slice(0,4),10), cm = parseInt(curYm.slice(5,7),10);
-    var nextYm = cm === 12 ? (cy+1)+"-01" : cy+"-"+("0"+(cm+1)).slice(-2);
     var dows = ["月","火","水","木","金","土","日"];
-    function monthHTML(ym, withMargin){
+    var CAT_ORDER = ["tv","mag","genba","sns","blog","goods","task"];
+    /* その日のアイコン列：カテゴリごとに1個だけ（重複なし）。
+       カテゴリなしエントリ（CDデビュー）がある日は 🎉 を1つ付ける */
+    function dayIcons(iso){
+      var ids = byDate[iso];
+      if (!ids) return "";
+      var seen = {}, debut = false;
+      ids.forEach(function(id){
+        var c = ENTRIES[id].cat;
+        if (c && CAT_ICONS[c]) seen[c] = true;
+        else if (!c) debut = true;
+      });
+      var s = "";
+      CAT_ORDER.forEach(function(c){ if (seen[c]) s += CAT_ICONS[c]; });
+      if (debut) s += "🎉";
+      return s;
+    }
+    function shiftYm(ym, delta){
+      var y = parseInt(ym.slice(0,4),10), m = parseInt(ym.slice(5,7),10) + delta;
+      while (m < 1){ m += 12; y--; }
+      while (m > 12){ m -= 12; y++; }
+      return y + "-" + ("0"+m).slice(-2);
+    }
+    function gridHTML(ym){
       var y = parseInt(ym.slice(0,4),10), mo = parseInt(ym.slice(5,7),10);
       var firstDow = (new Date(Date.UTC(y, mo-1, 1)).getUTCDay() + 6) % 7; /* Mon=0 */
       var daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-      var html = '<section class="month" aria-label="'+y+'年'+mo+'月のカレンダー"'+(withMargin?' style="margin-top:12px;"':'')+'>'
-        + '<h3>'+y+'年'+mo+'月</h3><div class="cal">'
+      var html = '<div class="cal">'
         + dows.map(function(d){ return '<div class="dow-h">'+d+'</div>'; }).join("");
       for (var b=0; b<firstDow; b++) html += '<div class="cell blank" aria-hidden="true"></div>';
       for (var d=1; d<=daysInMonth; d++){
         var iso = ym + "-" + ("0"+d).slice(-2);
         var ids = byDate[iso];
         if (ids){
-          html += '<button type="button" class="cell has'+(iso===today?" today-cell":"")+'" data-cal-day="'+iso+'" aria-label="'+mo+'月'+d+'日：'+esc(ENTRIES[ids[0]].title)+' の詳細を開く">'+d+'</button>';
+          var hasGenba = ids.some(function(id){ return ENTRIES[id] && ENTRIES[id].cat === "genba"; });
+          html += '<button type="button" class="cell has'+(hasGenba?" genba-day":"")+(iso===today?" today-cell":"")+'" data-cal-day="'+iso+'" aria-label="'+mo+'月'+d+'日：'+esc(ENTRIES[ids[0]].title)+' の詳細を開く">'
+            + '<span class="cal-num">'+d+'</span>'
+            + '<span class="cal-icons" aria-hidden="true">'+dayIcons(iso)+'</span></button>';
         } else {
-          html += '<div class="cell'+(iso===today?" today-cell":"")+'">'+d+'</div>';
+          html += '<div class="cell'+(iso===today?" today-cell":"")+'"><span class="cal-num">'+d+'</span></div>';
         }
       }
-      return html + '</div></section>';
+      return html + '</div>';
     }
-    function fill(wrap, yms){
-      if(!wrap) return;
-      wrap.innerHTML = yms.map(function(ym, idx){ return monthHTML(ym, idx>0); }).join("");
-      var cells = wrap.querySelectorAll("[data-cal-day]");
-      cells.forEach(function(c){
-        c.addEventListener("click", function(){
-          var ids = byDate[c.getAttribute("data-cal-day")];
-          if (ids && ids.length) openDetail(ids[0]);
+    /* 1ヶ月ウィジェット：初期月と移動可能範囲（min〜max）を受け取り、
+       前月／後月ボタンで再描画する。年月の見出しはボタンになっていて、
+       タップするとデータのある月のピッカーが開き、選んだ月へ直接
+       ジャンプできる（選んだらピッカーは閉じる）。ピッカーに出す月は
+       monthList（このウィジェットで移動できる月だけ）に限る */
+    function widget(wrap, initialYm, minYm, maxYm, monthList){
+      if (!wrap) return;
+      var pickerId = "cal-picker-" + (wrap.id || "cal");
+      var list = (monthList && monthList.length) ? monthList.slice() : allMonths.filter(function(ym){ return ym >= minYm && ym <= maxYm; });
+      var state = { ym: initialYm, pickerOpen: false };
+      function pickerHTML(){
+        if (!state.pickerOpen) return "";
+        var btns = list.map(function(ym){
+          var yy = parseInt(ym.slice(0,4),10), mm = parseInt(ym.slice(5,7),10);
+          return '<button type="button" class="cal-pick-btn'+(ym===state.ym ? ' is-current' : '')+'" data-cal-jump="'+ym+'"'+(ym===state.ym ? ' aria-current="true"' : '')+'>'+yy+'年'+mm+'月</button>';
+        }).join("");
+        return '<div class="cal-picker" id="'+pickerId+'" role="group" aria-label="月を選んでジャンプ">'
+          + '<p class="cal-picker-note">月を選んでジャンプ</p>'
+          + '<div class="cal-picker-grid">'+btns+'</div>'
+          + '</div>';
+      }
+      function render(){
+        var y = parseInt(state.ym.slice(0,4),10), mo = parseInt(state.ym.slice(5,7),10);
+        wrap.innerHTML = '<section class="month" aria-label="'+y+'年'+mo+'月のカレンダー">'
+          + '<div class="cal-nav">'
+          + '<button type="button" class="cal-nav-btn" data-cal-nav="-1"'+(state.ym <= minYm ? ' disabled' : '')+'>‹ 前月</button>'
+          + '<button type="button" class="cal-ym" data-cal-ym aria-expanded="'+(state.pickerOpen ? 'true' : 'false')+'" aria-controls="'+pickerId+'" aria-label="'+y+'年'+mo+'月、タップで月を選んでジャンプ">🗓️ '+y+'年'+mo+'月<span class="cal-ym-caret" aria-hidden="true">'+(state.pickerOpen ? '▲' : '▼')+'</span></button>'
+          + '<button type="button" class="cal-nav-btn" data-cal-nav="1"'+(state.ym >= maxYm ? ' disabled' : '')+'>後月 ›</button>'
+          + '</div>'
+          + pickerHTML()
+          + gridHTML(state.ym)
+          + '</section>';
+        wrap.querySelectorAll("[data-cal-nav]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var next = shiftYm(state.ym, parseInt(b.getAttribute("data-cal-nav"),10));
+            if (next < minYm || next > maxYm) return;
+            state.ym = next;
+            state.pickerOpen = false;
+            render();
+          });
         });
-      });
+        var ymBtn = wrap.querySelector("[data-cal-ym]");
+        if (ymBtn){
+          ymBtn.addEventListener("click", function(){
+            state.pickerOpen = !state.pickerOpen;
+            render();
+            var nb = wrap.querySelector("[data-cal-ym]");
+            if (nb) nb.focus();
+            if (state.pickerOpen){
+              var cur = wrap.querySelector(".cal-pick-btn.is-current");
+              if (cur) cur.scrollIntoView({ block: "nearest" });
+            }
+          });
+        }
+        wrap.querySelectorAll("[data-cal-jump]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var target = b.getAttribute("data-cal-jump");
+            if (target < minYm || target > maxYm) return;
+            state.ym = target;
+            state.pickerOpen = false;
+            render();
+            var nb = wrap.querySelector("[data-cal-ym]");
+            if (nb) nb.focus();
+          });
+        });
+        wrap.querySelectorAll("[data-cal-day]").forEach(function(c){
+          c.addEventListener("click", function(){
+            var ids = byDate[c.getAttribute("data-cal-day")];
+            if (ids && ids.length) openDetail(ids[0]);
+          });
+        });
+      }
+      render();
     }
-    var all = Object.keys(months).sort();
-    fill(bottom, [curYm, nextYm].sort());
-    fill(pastCals, all.filter(function(ym){ return ym < curYm; }).reverse());
+    var minYm = allMonths[0], maxYm = allMonths[allMonths.length-1];
+    var startYm = curYm < minYm ? minYm : (curYm > maxYm ? maxYm : curYm);
+    widget(bottom, startYm, minYm, maxYm, allMonths);
+    var pastMonths = allMonths.filter(function(ym){ return ym < curYm; });
+    if (pastCals){
+      if (pastMonths.length){
+        widget(pastCals, pastMonths[pastMonths.length-1], pastMonths[0], pastMonths[pastMonths.length-1], pastMonths);
+      } else {
+        pastCals.innerHTML = "";
+      }
+    }
   })();
 
   renderList();
