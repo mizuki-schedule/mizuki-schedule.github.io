@@ -36,6 +36,7 @@
     --tag-blog:#6e447e;
     --tag-task:#2f5b33;
     --tag-goods:#9c5f9e;
+    --tag-tver:#0f4c5c;
     --shadow:0 2px 6px rgba(23,10,12,.10),0 10px 24px rgba(23,10,12,.08);
     --radius:14px;
     --font-main:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
@@ -178,6 +179,7 @@
   .tag.blog{background:var(--tag-blog);}
   .tag.task{background:var(--tag-task);}
   .tag.goods{background:var(--tag-goods);}
+  .tag.tver{background:var(--tag-tver);}
   .status{
     font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;letter-spacing:.05em;
   }
@@ -364,6 +366,44 @@
     box-shadow:0 2px 8px rgba(196,140,175,.25);font-family:inherit;
   }
   .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
+
+  /* ---------- TVer ----------
+     公開中（tverEnd 未経過）のTVエントリだけに出る。
+     一覧カード：タグ＋「TVerで見る」リンク＋終了日時。
+     詳細ページ：視聴リンクのボックス。 */
+  .tver-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;}
+  .tver-link{font-weight:900;color:var(--tag-tver);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  .tver-end{color:var(--ink-soft);font-size:11.5px;font-weight:700;}
+  .tver-box{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#eef6f7;border:1px solid #bcd8dc;border-radius:10px;
+    padding:10px 14px;margin-top:14px;font-size:14px;
+  }
+  .tver-box a{font-weight:900;color:var(--tag-tver);}
+  .tver-box .tver-end{font-size:12.5px;}
+
+  /* ---------- 今週のTVer（「今日のSNS」ビュー内のタブ切替） ----------
+     見出し下の小さなタブ［今日のSNS］［今週のTVer］で選んだ方だけを
+     表示する。TVer欄は選択時に全幅で出す。 */
+  .sns-tabs{display:flex;gap:2px;flex-wrap:wrap;margin:-4px 2px 12px;}
+  .sns-tabs button{
+    border-radius:999px;border:none;cursor:pointer;font-family:inherit;
+    background:transparent;color:var(--ink);padding:6px 13px;font-size:12.5px;font-weight:700;min-height:36px;
+  }
+  .sns-tabs button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
+  .tver-panel{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 8px;margin-bottom:12px;
+  }
+  .tver-panel h3{font-family:var(--font-main);font-size:15px;margin:0 0 4px;color:var(--head-ink);letter-spacing:.03em;}
+  .tver-row{padding:8px 0;border-top:1px dashed var(--line);}
+  .tver-name{font-size:13.5px;font-weight:700;line-height:1.5;overflow-wrap:break-word;}
+  .tver-meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.55;}
+  .tver-watch{
+    display:inline-block;margin-top:5px;font-size:12px;font-weight:900;color:#fff;
+    background:var(--tag-tver);border-radius:999px;padding:5px 12px;text-decoration:none;line-height:1.5;
+  }
+  .tver-none{font-size:12px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.6;}
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
   /* Tablet & desktop: calendar cells keep a fixed, phone-like height
@@ -583,6 +623,8 @@
       status:"ok",
       meta:"MC：KEY TO LIT（4人）",
       notes:[],
+      tverUrl:"https://tver.jp/episodes/epifo6wa4x",
+      tverEnd:"2026-12-10 23:59",
       posts:[
         { label:"テレ東配信おすすめ公式X", url:"https://x.com/TVTOKYO_DOUGA/status/2128475747203584508", text:"【卓球混合団体ワールドカップ ハイライト】MCキテレツ！混合団体W杯ハイライト卓球キテル？DAY4 MCキテレツ！最新試合の速報＆翌日の注目ポイントまで混合団体W杯の魅力を連日放送", date:"2026年12月3日" },
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2128119562390671558", text:"", date:"" }
@@ -596,6 +638,8 @@
       status:"ok",
       meta:"MC：KEY TO LIT（4人）",
       notes:[],
+      tverUrl:"https://tver.jp/episodes/epckok24lc",
+      tverEnd:"2026-12-11 23:59",
       posts:[
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2128481931419623726", text:"", date:"" }
       ],
@@ -608,6 +652,8 @@
       status:"ok",
       meta:"MC：KEY TO LIT（4人）",
       notes:[],
+      tverUrl:"https://tver.jp/episodes/eplq04noy1",
+      tverEnd:"2026-12-12 23:59",
       posts:[
         { label:"テレ東配信おすすめ公式X", url:"https://x.com/TVTOKYO_DOUGA/status/2128838109572046911", text:"", date:"" },
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2128859470835101806", text:"", date:"" }
@@ -3037,6 +3083,8 @@
       status:"ok",
       meta:"KEY TO LIT 最後の出演回・番組卒業ライブ",
       notes:[],
+      tverUrl:"https://tver.jp/episodes/epcx0kwwpa",
+      tverEnd:"2026-12-12 16:29",
       posts:[
         { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2128794749759115432", text:"", date:"" },
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日" },
@@ -7441,6 +7489,82 @@
   }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
+  /* ---------- TVer ----------
+     TVエントリの任意フィールド tverUrl（エピソードURL）と
+     tverEnd（公開終了日時 "YYYY-MM-DD HH:MM"）で表示を判定する。
+     判定は閲覧時刻（Asia/Tokyo）ベース：tverEnd を過ぎたエントリは
+     タグ・視聴リンク・「今週のTVer」欄のすべてから自動で消える
+     （エントリ自体のデータは残る）。tverEnd が未設定の場合は
+     放送日から14日後（2週間後）を終了日時として扱う。 */
+  function nowJstMinutes(){
+    try {
+      var parts = new Intl.DateTimeFormat("en-US",{ timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).formatToParts(new Date());
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      if (o.year && o.month && o.day && o.hour && o.minute) return o.year+"-"+o.month+"-"+o.day+" "+o.hour+":"+o.minute;
+    } catch (e) {}
+    var now = new Date();
+    return now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+("0"+now.getDate()).slice(-2)
+      +" "+("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  }
+  function tverEndOf(e){
+    if (e.tverEnd) return e.tverEnd;
+    var p = e.date.split("-");
+    var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
+    d.setUTCDate(d.getUTCDate() + 14);
+    return isoOfUTC(d) + " 23:59";
+  }
+  function tverActive(e){
+    if (!e || e.cat !== "tv" || !e.tverUrl) return false;
+    return nowJstMinutes() < tverEndOf(e);
+  }
+  /* "2026-12-12 16:29" → 「12月12日16:29まで」 */
+  function tverEndLabel(e){
+    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(tverEndOf(e));
+    if (!m) return "";
+    return parseInt(m[2],10)+"月"+parseInt(m[3],10)+"日"+m[4]+"まで";
+  }
+  function tverTagHTML(e){
+    if (!tverActive(e)) return "";
+    return '<span class="tag tver">TVer</span>';
+  }
+  /* 一覧カード用：視聴リンク＋終了日時。カード全体がボタンなので
+     リンクは span で出し、クリックは bindDetailButtons 側で拾って
+     別タブで開く（詳細は開かない）。 */
+  function tverLineHTML(e){
+    if (!tverActive(e)) return "";
+    return '<span class="tver-line"><span class="tver-link" data-tver="'+esc(e.tverUrl)+'">TVerで見る</span>'
+      + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></span>';
+  }
+  /* 「今週のTVer」欄：現在公開期間内のTVエントリを放送日の新しい順に。
+     「今日のSNS」ビュー内のタブで選んだときだけ全幅で出す。 */
+  function tverPanelHTML(){
+    var items = [];
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (tverActive(e)) items.push(e);
+    });
+    items.sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (startMinutes(b) || 0) - (startMinutes(a) || 0);
+    });
+    var html = '<section class="tver-panel" aria-label="今週のTVer"><h3>今週のTVer</h3>';
+    if (!items.length){
+      html += '<p class="tver-none">配信中の番組はありません</p>';
+    } else {
+      items.forEach(function(e){
+        var fd = fmtDay(e.date);
+        html += '<div class="tver-row">'
+          + '<div class="tver-name">'+esc(e.title)+'</div>'
+          + '<div class="tver-meta">'+fd.m+'月'+fd.d+'日（'+e.dow+'）放送</div>'
+          + '<div class="tver-meta">'+esc(tverEndLabel(e))+'</div>'
+          + '<a class="tver-watch" href="'+e.tverUrl+'" target="_blank" rel="noopener">TVerで見る ›</a>'
+          + '</div>';
+      });
+    }
+    return html + '</section>';
+  }
+
   var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", goods:"🛍️", task:"✅" };
   function isSpecial(e){
     var t = e.title + " " + (e.sp || "") + " " + e.notes.join(" ");
@@ -7453,6 +7577,7 @@
       s = '<span class="tag '+e.cat+'">'+ic+' '+esc(e.catLabel)+'</span>';
     }
     if (isSpecial(e)) s += '<span class="sp-ic" aria-hidden="true">✨</span>';
+    s += tverTagHTML(e);
     return s;
   }
 
@@ -7709,6 +7834,7 @@
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+metaLine+'</span>' : '')
+      +   tverLineHTML(e)
       + '</span>'
       + '<span class="e-arrow" aria-hidden="true">›</span>'
       + '</button>';
@@ -7912,23 +8038,32 @@
       var sel = snsSelDate;
       var isTodaySel = (sel === sToday);
       var snsItems = snsItemsForDate(sel);
-      var headLabel = isTodaySel ? "今日のSNS" : snsShortLabel(sel) + "のSNS";
+      var headLabel = snsTab === "tver" ? "今週のTVer" : (isTodaySel ? "今日のSNS" : snsShortLabel(sel) + "のSNS");
       var snsHtml = '<div class="section-head" id="snsHead"><h2>' + headLabel + '</h2></div>'
-        + '<section class="sns-panel" aria-label="SNS一覧">';
-      if (snsItems.length){
-        if (isTodaySel) snsHtml += '<div class="sns-date-sep">今日・'+snsDateLabel(sel)+'</div>';
-        snsItems.forEach(function(p){ snsHtml += postEmbedHTML(p); });
+        + '<div class="sns-tabs" role="group" aria-label="表示切替">'
+        + '<button type="button" data-sns-tab="sns" aria-pressed="' + (snsTab === "sns") + '">今日のSNS</button>'
+        + '<button type="button" data-sns-tab="tver" aria-pressed="' + (snsTab === "tver") + '">今週のTVer</button>'
+        + '</div>';
+      if (snsTab === "tver"){
+        snsHtml += tverPanelHTML();
       } else {
-        snsHtml += '<p class="empty">' + (isTodaySel ? "今日のSNSはまだありません" : "この日のSNSはありません") + '</p>';
+        snsHtml += '<section class="sns-panel" aria-label="SNS一覧">';
+        if (snsItems.length){
+          if (isTodaySel) snsHtml += '<div class="sns-date-sep">今日・'+snsDateLabel(sel)+'</div>';
+          snsItems.forEach(function(p){ snsHtml += postEmbedHTML(p); });
+        } else {
+          snsHtml += '<p class="empty">' + (isTodaySel ? "今日のSNSはまだありません" : "この日のSNSはありません") + '</p>';
+        }
+        snsHtml += '</section>';
+        if (!isTodaySel){
+          snsHtml += '<div class="sns-back-row"><button type="button" class="sns-back-btn" id="snsBackToday">↩ 今日に戻る</button></div>';
+        }
+        snsHtml += snsCalHTML();
       }
-      snsHtml += '</section>';
-      if (!isTodaySel){
-        snsHtml += '<div class="sns-back-row"><button type="button" class="sns-back-btn" id="snsBackToday">↩ 今日に戻る</button></div>';
-      }
-      snsHtml += snsCalHTML();
       dayList.innerHTML = snsHtml;
       armEmbedTimers(dayList);
       bindSnsArchive();
+      bindSnsTabs();
       return;
     }
     if (taskSection) taskSection.hidden = (filter !== "task");
@@ -8116,6 +8251,10 @@
       }
     }
     var pageHtml = e.pageUrl ? '<p class="src-note">公式ページ：<a href="'+e.pageUrl+'" target="_blank" rel="noopener">'+esc(e.pageLabel || "公式ページ")+'</a></p>' : "";
+    /* TVer：公開中のみ視聴リンク＋終了日時を表示（終了後は自動で消える） */
+    var tverHtml = tverActive(e)
+      ? '<p class="tver-box"><span class="tag tver">TVer</span><a href="'+e.tverUrl+'" target="_blank" rel="noopener">TVerで見る</a><span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>'
+      : "";
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
@@ -8143,6 +8282,7 @@
       + metaHtml
       + '</dl>'
       + ebookHtml
+      + tverHtml
       + postHtml
       + videoHtml
       + pageHtml
@@ -8162,6 +8302,8 @@
     var btns = scope.querySelectorAll("[data-open-detail]");
     for (var i=0;i<btns.length;i++){
       btns[i].addEventListener("click", function(ev){
+        var tw = ev.target && ev.target.closest ? ev.target.closest("[data-tver]") : null;
+        if (tw){ ev.stopPropagation(); window.open(tw.getAttribute("data-tver"), "_blank", "noopener"); return; }
         var p = ev.target && ev.target.closest ? ev.target.closest("[data-program]") : null;
         if (p){ ev.stopPropagation(); setProgramFilter(p.getAttribute("data-program")); return; }
         var mg = ev.target && ev.target.closest ? ev.target.closest("[data-mag]") : null;
@@ -8370,6 +8512,18 @@
     }
     html += '</div><p class="sns-arch-note">● 投稿がある日 ／ タップでその日のSNSを表示</p></section>';
     return html;
+  }
+  /* 「今日のSNS」ビュー内のタブ選択："sns"（初期値）か "tver"。
+     ページ内変数で保持し、リロードで初期値に戻る。 */
+  var snsTab = "sns";
+  function bindSnsTabs(){
+    var tabs = dayList.querySelectorAll("[data-sns-tab]");
+    tabs.forEach(function(b){
+      b.addEventListener("click", function(){
+        snsTab = b.getAttribute("data-sns-tab");
+        renderList();
+      });
+    });
   }
   function bindSnsArchive(){
     var prev = document.getElementById("snsPrevMonth");
