@@ -116,6 +116,15 @@
   }
   .filters button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
 
+  /* ---------- Magazine sub-filters （表紙✨／ソロ／ライブレポート） ---------- */
+  .mag-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+  .mag-sub[hidden]{display:none;}
+  .mag-sub button{
+    border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink-soft);padding:4px 12px;font-size:11.5px;font-weight:700;min-height:32px;
+  }
+  .mag-sub button[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);}
+
   /* ---------- Day blocks ---------- */
   .day{
     background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
@@ -285,6 +294,11 @@
     background:#fdf3d7;border:1px solid #e0c26a;border-radius:999px;
     padding:2px 9px;white-space:nowrap;
   }
+  .feature-label{
+    font-size:11.5px;font-weight:900;color:#8c2f3e;
+    background:#fdeef1;border:1px solid #e8a7b2;border-radius:999px;
+    padding:2px 9px;white-space:nowrap;
+  }
   .prog-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 2px 12px;}
   .prog-bar h2{font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.03em;}
   .prog-clear{
@@ -399,9 +413,14 @@
         <button type="button" data-filter="genba" aria-pressed="false">📍 現場</button>
         <button type="button" data-filter="sns" aria-pressed="false">📱 配信</button>
         <button type="button" data-filter="blog" aria-pressed="false">📝 ブログ</button>
-        <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
         <button type="button" data-filter="goods" aria-pressed="false">🛍️ グッズ</button>
+        <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
         <button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button>
+      </div>
+      <div class="mag-sub" id="magSubFilters" role="group" aria-label="雑誌の項目で絞り込み" hidden>
+        <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
+        <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
+        <button type="button" data-mfeature="live" aria-pressed="false">ライブレポート</button>
       </div>
     </div>
 
@@ -449,7 +468,7 @@
     <div id="schedCal">
     <div class="section-head"><h2>月カレンダー</h2></div>
     <div id="calendars"></div>
-    <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　✅ タスク　🛍️ グッズ<br />● 出演・発売あり</p>
+    <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　🛍️ グッズ　✅ タスク<br />● 出演・発売あり</p>
     </div>
 
     <footer>
@@ -3449,6 +3468,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2013857888218042753", text:"", date:"2026年01月21日" }
+      ]
     },
     "starsong-s2-9": {
       date:"2026-01-22", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
@@ -3491,6 +3513,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"TVfan公式X", url:"https://x.com/tvfan_tw/status/2013583763155128366", text:"", date:"2026年01月20日" }
+      ]
     },
     "tvguide-202603": {
       date:"2026-01-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -3500,6 +3525,10 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"月刊TVガイド公式X", url:"https://x.com/gekkan_tvguide/status/2014534583963025526", text:"", date:"2026年01月23日" },
+        { label:"月刊TVガイド公式X", url:"https://x.com/gekkan_tvguide/status/2014534999010377981", text:"", date:"2026年01月23日" }
+      ]
     },
     "horenso-0124": {
       date:"2026-01-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ",
@@ -3563,7 +3592,8 @@
       notes:[],
       ebook:"電子版",
       posts:[
-        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2017070727971950611", text:"", date:"2026年01月30日" }
+        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2017070727971950611", text:"", date:"2026年01月30日" },
+        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2017870373824672251", text:"", date:"2026年02月01日" }
       ]
     },
     "fineboys-face-4": {
@@ -3677,6 +3707,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"女性自身公式X", url:"https://x.com/jisinjp/status/2018338619136803302", text:"", date:"2026年02月03日" }
+      ]
     },
     "eventgo-0204": {
       date:"2026-02-04", dow:"水", time:"26:08 –", cat:"tv", catLabel:"TV",
@@ -3710,6 +3743,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"女性セブン公式X", url:"https://x.com/joseiseven/status/2026422138014675049", text:"", date:"2026年02月25日" }
+      ]
     },
     "eventgoplus-0206": {
       date:"2026-02-06", dow:"金", time:"26:33 –", cat:"tv", catLabel:"TV",
@@ -4026,7 +4062,10 @@
       place:"",
       form:"",
       meta:"",
-      notes:[]
+      notes:[],
+      posts:[
+        { label:"Eye-Ai公式X", url:"https://x.com/eye_ai_official/status/2026153673185980576", text:"", date:"2026年02月24日" }
+      ]
     },
     "jmovie-202603": {
       date:"2026-03-02", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -5690,6 +5729,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2092212926606389574", text:"", date:"2026年08月25日" }
+      ]
     },
     "tvstation-19": {
       date:"2026-08-26", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -5803,6 +5845,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"週刊TVガイド公式X", url:"https://x.com/weekly_tvguide/status/2094749659084579003", text:"", date:"2026年09月01日" }
+      ]
     },
     "tvlife-0918": {
       date:"2026-09-02", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -5812,6 +5857,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"TV LIFE公式X", url:"https://x.com/tv_life/status/2094183127371432233", text:"", date:"2026年08月31日" }
+      ]
     },
     "joseiseven-0917": {
       date:"2026-09-03", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -5875,6 +5923,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"Fujisan公式X", url:"https://x.com/fujisan/status/2097512817700253747", text:"", date:"2026年09月09日" }
+      ]
     },
     "stagenavi-115": {
       date:"2026-09-10", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6034,6 +6085,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"ザテレビジョン公式X", url:"https://x.com/thetvjp/status/2104485555228790794", text:"", date:"2026年09月28日" }
+      ]
     },
     "tvguide-202611": {
       date:"2026-09-24", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6043,6 +6097,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"月刊TVガイド公式X", url:"https://x.com/gekkan_tvguide/status/2102956741562708397", text:"", date:"2026年09月24日" }
+      ]
     },
     "horenso-0926": {
       date:"2026-09-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ",
@@ -6340,6 +6397,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"TV LIFE公式X", url:"https://x.com/tv_life/status/2112665162222022791", text:"", date:"2026年10月21日" }
+      ]
     },
     "tvstation-1024": {
       date:"2026-10-21", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6349,6 +6409,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"東京ニュース通信社公式X", url:"https://x.com/tokyonews_pr/status/2112710601655062838", text:"", date:"2026年10月21日" }
+      ]
     },
     "myojo-202612": {
       date:"2026-10-22", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -6370,6 +6433,9 @@
       meta:"",
       notes:[],
       ebook:"電子版",
+      posts:[
+        { label:"ザテレビジョン公式X", url:"https://x.com/thetvjp/status/2113557952141664735", text:"", date:"2026年10月23日" }
+      ]
     },
     "tvfan-202612": {
       date:"2026-10-23", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -7067,15 +7133,6 @@
         { label:"Stage fan公式X", url:"https://x.com/fan_stage/status/2098388725722210554", text:"", date:"2026年09月11日" }
       ]
     },
-    "tvguide-w-1002": {
-      date:"2026-09-23", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
-      title:"『週刊TVガイド』10/2号", sp:"",
-      place:"",
-      form:"",
-      meta:"",
-      notes:[],
-      ebook:"電子版",
-    },
     "anan-2525": {
       date:"2026-12-23", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『anan』2525号", sp:"",
@@ -7346,7 +7403,7 @@
   }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
-  var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", task:"✅", goods:"🛍️" };
+  var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", goods:"🛍️", task:"✅" };
   function isSpecial(e){
     var t = e.title + " " + (e.sp || "") + " " + e.notes.join(" ");
     return /(SP(?![A-Za-z])|特番)/.test(t);
@@ -7427,6 +7484,52 @@
     return '<span class="ptag" data-mag="'+esc(name)+'" title="'+esc(name)+' の一覧を見る">#'+esc(name)+'</span>';
   }
   var magFilter = null;
+
+  /* 雑誌の項目タグ：エントリの任意フィールド features（配列。
+     "solo"＝ソロ／"live"＝ライブレポート）を複数同時に付けられる。
+     features が無い／空のエントリは「項目なし」で、タグも出ず、
+     項目での絞り込み時にも表示しない。既存エントリには付けない
+     （新規登録・手動指定でのみ付与）。
+     「表紙✨」は features には入れず、既存の表紙判定 isCover() を
+     そのまま条件に使う（登録済みの表紙号すべてに即座に効く）。 */
+  var FEATURE_LABELS = { solo:"ソロ", live:"ライブレポート" };
+  function entryFeatures(e){
+    return (e && Array.isArray(e.features)) ? e.features : [];
+  }
+  function hasFeature(e, v){
+    return entryFeatures(e).indexOf(v) !== -1;
+  }
+  /* 詳細ページ用：features の各値をチップ表示（複数あれば並べる） */
+  function featureTagHTML(e){
+    if (!e || e.cat !== "mag") return "";
+    return entryFeatures(e).map(function(v){
+      var label = FEATURE_LABELS[v];
+      if (!label) return "";
+      return '<span class="ptag" data-feature="'+esc(v)+'" title="'+esc(label)+' の雑誌だけを見る">'+esc(label)+'</span>';
+    }).join("");
+  }
+  /* 一覧カード用：「表紙✨」バッジと同じ並びに出す項目ラベル */
+  function featureLabelsHTML(e){
+    if (!e || e.cat !== "mag") return "";
+    return entryFeatures(e).map(function(v){
+      var label = FEATURE_LABELS[v];
+      if (!label) return "";
+      return '<span class="feature-label">'+esc(label)+'</span>';
+    }).join("");
+  }
+  /* 雑誌サブチップのON/OFF状態（キー："cover"／"solo"／"live"）。
+     各チップは独立トグルで、複数ONのときはAND絞り込み、
+     全部OFFのときは雑誌全件表示。 */
+  var magFeatures = {};
+  function magFeatureActive(){
+    return !!(magFeatures.cover || magFeatures.solo || magFeatures.live);
+  }
+  function magFeatureMatch(e){
+    if (magFeatures.cover && !isCover(e)) return false;
+    if (magFeatures.solo && !hasFeature(e, "solo")) return false;
+    if (magFeatures.live && !hasFeature(e, "live")) return false;
+    return true;
+  }
 
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
@@ -7520,6 +7623,7 @@
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
       +   coverLabelHTML(e)
+      +   featureLabelsHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+esc(metaLine)+'</span>' : '')
@@ -7588,7 +7692,11 @@
       var e = ENTRIES[id]; if(!e) return false;
       /* タスクは「タスク」フィルターを選んだときだけ出す */
       if(filter === "all") return e.cat !== "task";
-      return e.cat === filter;
+      if (e.cat !== filter) return false;
+      /* 雑誌の項目（表紙✨／ソロ／ライブレポート）で絞り込み中は、
+         ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
+      if (filter === "mag" && magFeatureActive()) return magFeatureMatch(e);
+      return true;
     }));
   }
 
@@ -7600,7 +7708,19 @@
      (yesterday -> the day before -> ... -> the oldest day). */
   var taskSection = document.getElementById("taskSection");
   var schedCal = document.getElementById("schedCal");
+  var magSub = document.getElementById("magSubFilters");
+  var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
+  /* 雑誌サブチップ（表紙✨／ソロ／ライブレポート）は、雑誌フィルタ
+     選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
+     トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する */
+  function syncMagSub(){
+    if (!magSub) return;
+    var show = (filter === "mag" && !programFilter && !magFilter && !coverFilter && !cmFilter);
+    magSub.hidden = !show;
+    magSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", magFeatures[x.getAttribute("data-mfeature")] ? "true" : "false"); });
+  }
   function renderList(){
+    syncMagSub();
     /* 「今日のSNS」表示中はスケジュール用カレンダーを隠し、
        SNS専用ミニカレンダーだけが見える構成にする */
     if (schedCal) schedCal.hidden = (filter === "todaysns" && !programFilter && !magFilter && !coverFilter && !cmFilter);
@@ -7926,6 +8046,7 @@
       + tagHTML(e)
       + programTagHTML(e)
       + magTagHTML(e)
+      + featureTagHTML(e)
       + coverTagHTML(e)
       + cmTagHTML(e)
       + '</div>'
@@ -8002,6 +8123,21 @@
     renderList();
     window.scrollTo(0,0);
   }
+  /* 雑誌の項目タグ（ソロ／ライブレポート）の切り替え：詳細ページの
+     タグをタップすると、雑誌フィルタ＋その項目だけをONにした
+     絞り込み表示になる。他のタグ絞り込みとは相互排他。 */
+  function setFeatureFilter(v){
+    magFeatures = {};
+    if (v) magFeatures[v] = true;
+    if (v){
+      programFilter = null; magFilter = null; coverFilter = false; cmFilter = false;
+      filter = "mag";
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "mag" ? "true" : "false"); });
+    }
+    if (detailView.classList.contains("open")) closeDetail();
+    renderList();
+    window.scrollTo(0,0);
+  }
   /* 表紙ハッシュタグの切り替え：番組タグ・雑誌タグと同じ挙動
      （全期間・日付順、解除ボタンまたはカテゴリチップで解除）。
      他のタグとは相互排他。 */
@@ -8044,6 +8180,12 @@
     if (mg){
       if (ev.target.closest("[data-open-detail]")) return;
       setMagFilter(mg.getAttribute("data-mag"));
+      return;
+    }
+    var ft = ev.target && ev.target.closest ? ev.target.closest("[data-feature]") : null;
+    if (ft){
+      if (ev.target.closest("[data-open-detail]")) return;
+      setFeatureFilter(ft.getAttribute("data-feature"));
       return;
     }
     var cm = ev.target && ev.target.closest ? ev.target.closest("[data-cm]") : null;
@@ -8182,9 +8324,19 @@
       magFilter = null;
       coverFilter = false;
       cmFilter = false;
+      magFeatures = {};
       filter = b.getAttribute("data-filter");
       if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      renderList();
+    });
+  });
+  /* 雑誌サブチップ：各チップ独立トグル（複数ON可）。ONの条件は
+     すべてANDで絞り込み、全部OFFなら雑誌全件表示に戻る */
+  magSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-mfeature");
+      magFeatures[v] = !magFeatures[v];
       renderList();
     });
   });
