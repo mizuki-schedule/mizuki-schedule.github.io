@@ -35,6 +35,7 @@
     --tag-sns:#2e6b8f;
     --tag-blog:#6e447e;
     --tag-task:#2f5b33;
+    --tag-goods:#9c5f9e;
     --shadow:0 2px 6px rgba(23,10,12,.10),0 10px 24px rgba(23,10,12,.08);
     --radius:14px;
     --font-main:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
@@ -164,6 +165,7 @@
   .tag.genba{background:var(--tag-genba);} .tag.sns{background:var(--tag-sns);}
   .tag.blog{background:var(--tag-blog);}
   .tag.task{background:var(--tag-task);}
+  .tag.goods{background:var(--tag-goods);}
   .status{
     font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;letter-spacing:.05em;
   }
@@ -392,6 +394,7 @@
         <button type="button" data-filter="sns" aria-pressed="false">📱 配信</button>
         <button type="button" data-filter="blog" aria-pressed="false">📝 ブログ</button>
         <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
+        <button type="button" data-filter="goods" aria-pressed="false">🛍️ グッズ</button>
         <button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button>
       </div>
     </div>
@@ -440,7 +443,7 @@
     <div id="schedCal">
     <div class="section-head"><h2>月カレンダー</h2></div>
     <div id="calendars"></div>
-    <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　✅ タスク<br />● 出演・発売あり</p>
+    <p class="cal-legend" style="margin-top:10px;">📺 TV　📕 雑誌　📍 現場　📱 配信　📝 ブログ　✅ タスク　🛍️ グッズ<br />● 出演・発売あり</p>
     </div>
 
     <footer>
@@ -643,7 +646,7 @@
       date:"2026-12-07", dow:"月", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『SODA SPECIAL EDITION』2027号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"check",
       meta:"表紙：KEY TO LIT",
       notes:[],
@@ -674,12 +677,21 @@
     },
     "countdown-touraku": {
       date:"2026-12-18", dow:"金", time:"当落発表", cat:"task", catLabel:"タスク",
-      title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』当落発表", sp:"",
+      title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』当落発表・お支払い手続き開始", sp:"",
       place:"",
-      form:"FC会員先行申込の当落発表",
+      form:"FC会員チケット 当落発表・お支払い手続き開始",
       status:"ok",
-      meta:"会員サイト「申込確認」で確認",
+      meta:"支払方法：クレジットカード／PayPay／Pay-easy／コンビニ決済（会員サイト「申込確認」で確認）",
       notes:[]
+    },
+    "countdown-pay-deadline": {
+      date:"2026-12-21", dow:"月", time:"23:59 締切", cat:"task", catLabel:"タスク",
+      title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』お支払い手続き締切（23:59まで）", sp:"",
+      place:"",
+      form:"お支払い手続き締切（全決済共通）",
+      status:"ok",
+      meta:"Pay-easy／コンビニ決済は12/22（火）までに入金が必要",
+      notes:["クレカ／PayPayは手続き完了後即時決済", "Pay-easy／コンビニ決済は12/21（月）23:59までに手続きし、翌日12/22（火）までに入金が必要"]
     },
     "fc-join": {
       date:"2026-12-02", dow:"水", time:"12:00 受付開始", cat:"task", catLabel:"タスク",
@@ -694,7 +706,7 @@
       date:"2026-12-09", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『MEN'S NON-NO』2027年1・2月合併号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT",
       notes:["瑞稀くんは4年ぶりの登場"],
@@ -868,7 +880,7 @@
       date:"2026-12-10", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
-      form:"井上瑞稀（木曜レギュラー）",
+      form:"KEY TO LIT（全員）",
       status:"ok",
       meta:"",
       notes:[],
@@ -984,9 +996,9 @@
       date:"2026-12-06", dow:"日", time:"20:00 –", cat:"tv", catLabel:"TV",
       title:"『卓球 混合団体ワールドカップ』決勝・3位決定戦", sp:"",
       place:"テレビ東京系",
-      form:"現地リポート：井上瑞稀・中村嶺亜",
+      form:"現地リポート：岩﨑大昇・井上瑞稀・中村嶺亜・猪狩蒼弥",
       status:"ok",
-      meta:"現地リポート：井上瑞稀・中村嶺亜",
+      meta:"現地リポート：岩﨑大昇・井上瑞稀・中村嶺亜・猪狩蒼弥",
       notes:[],
       sourceName:"ジュニア公式スケジュール",
       sourceUrl:"",
@@ -1031,7 +1043,7 @@
       date:"2026-12-23", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『CanCam』2027年2月号 特別版", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"check",
       meta:"表紙：KEY TO LIT",
       notes:[],
@@ -3118,7 +3130,7 @@
       date:"2026-12-09", dow:"水", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Eye-Ai 愛逢』2027年1月号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT",
       notes:[],
@@ -3155,7 +3167,7 @@
       date:"2026-12-25", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『Hanako』2027年2月号", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"表紙：KEY TO LIT",
       notes:[],
@@ -3524,7 +3536,7 @@
 
     },
     "starfes-goods-0129": {
-      date:"2026-01-29", dow:"木", time:"発売日", cat:"task", catLabel:"タスク",
+      date:"2026-01-29", dow:"木", time:"発売日", cat:"goods", catLabel:"グッズ",
       title:"『ジュニア STAR to FESTIVAL 2026』グッズオフショット発売", sp:"",
       place:"",
       form:"ファミクラストア（店舗・オンライン）",
@@ -6624,6 +6636,14 @@
       ],
       video:"https://www.youtube.com/watch?v=3yFbJjGDxDI"
     },
+    "ktls-1206": {
+      date:"2026-12-06", dow:"日", time:"12:00", cat:"sns", catLabel:"配信",
+      title:"KEY TO LIT（タイトル未定）", sp:"",
+      place:"YouTube（KEY TO LIT公式チャンネル）",
+      form:"KEY TO LIT",
+      meta:"ショート動画",
+      notes:[]
+    },
     "ktl-ch-1206": {
       date:"2026-12-06", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
       title:"KEY TO LIT（タイトル未定）", sp:"",
@@ -6777,7 +6797,7 @@
       date:"2026-12-17", dow:"木", time:"発売日", cat:"mag", catLabel:"雑誌",
       title:"『S Cawaii!』2027年2月号 通常版", sp:"",
       place:"",
-      form:"表紙：KEY TO LIT",
+      form:"KEY TO LIT（4人）",
       meta:"表紙：KEY TO LIT",
       notes:[],
       ebook:"電子版",
@@ -6882,7 +6902,7 @@
       notes:[]
     },
     "tour-goods-offshot-0711": {
-      date:"2026-07-11", dow:"土", time:"販売開始", cat:"task", catLabel:"タスク",
+      date:"2026-07-11", dow:"土", time:"販売開始", cat:"goods", catLabel:"グッズ",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』グッズオフショット販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -6890,7 +6910,7 @@
       notes:[]
     },
     "profile-offshot-0727": {
-      date:"2026-07-27", dow:"月", time:"販売開始", cat:"task", catLabel:"タスク",
+      date:"2026-07-27", dow:"月", time:"販売開始", cat:"goods", catLabel:"グッズ",
       title:"プロフィール写真撮影オフショット2026夏 販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -6898,7 +6918,7 @@
       notes:[]
     },
     "tour-goods-1010": {
-      date:"2026-10-10", dow:"土", time:"19:00 販売開始", cat:"task", catLabel:"タスク",
+      date:"2026-10-10", dow:"土", time:"19:00 販売開始", cat:"goods", catLabel:"グッズ",
       title:"ツアーグッズ販売開始", sp:"",
       place:"",
       form:"MERCH MARKET",
@@ -6906,7 +6926,7 @@
       notes:[]
     },
     "tour-goods-1016": {
-      date:"2026-10-16", dow:"金", time:"販売最終日", cat:"task", catLabel:"タスク",
+      date:"2026-10-16", dow:"金", time:"販売最終日", cat:"goods", catLabel:"グッズ",
       title:"ツアーグッズ販売最終日", sp:"",
       place:"",
       form:"MERCH MARKET",
@@ -6914,7 +6934,7 @@
       notes:[]
     },
     "famiclub-goods-1126": {
-      date:"2026-11-26", dow:"木", time:"販売開始", cat:"task", catLabel:"タスク",
+      date:"2026-11-26", dow:"木", time:"販売開始", cat:"goods", catLabel:"グッズ",
       title:"ジュニア ファミクラストアオリジナルグッズ販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -6922,14 +6942,20 @@
       notes:[]
     },
     "calendar-2027-1201": {
-      date:"2026-12-01", dow:"火", time:"予約開始", cat:"task", catLabel:"タスク",
+      date:"2026-12-01", dow:"火", time:"予約開始", cat:"goods", catLabel:"グッズ",
       title:"『KEY TO LITカレンダー2027-2028』予約開始", sp:"",
       place:"",
       form:"",
       meta:"",
+      pageUrl:"https://ananweb.jp/categories/people/119271", pageLabel:"ananweb",
       notes:[],
       posts:[
-        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127236443596640445", text:"", date:"" }
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127236443596640445", text:"", date:"" },
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2124337363908190566", text:"", date:"2026年11月22日" },
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2123250897509875860", text:"", date:"2026年11月19日" },
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127417938042933705", text:"", date:"2026年12月01日" },
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127422679691194506", text:"", date:"2026年12月01日" },
+        { label:"ザテレビジョン公式X", url:"https://x.com/thetvjp/status/2129320406062624936", text:"", date:"2026年12月06日" }
       ]
     },
     "gypsy-senko-0208": {
@@ -6949,7 +6975,7 @@
       notes:[]
     },
     "offshot-end-1015": {
-      date:"2026-10-15", dow:"木", time:"販売終了", cat:"task", catLabel:"タスク",
+      date:"2026-10-15", dow:"木", time:"販売終了", cat:"goods", catLabel:"グッズ",
       title:"オフショット販売終了", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -6957,12 +6983,57 @@
       notes:[]
     },
     "famiclub-goods-end-1130": {
-      date:"2026-11-30", dow:"月", time:"販売終了", cat:"task", catLabel:"タスク",
+      date:"2026-11-30", dow:"月", time:"販売終了", cat:"goods", catLabel:"グッズ",
       title:"ジュニア ファミクラストアオリジナルグッズ販売終了", sp:"",
       place:"",
       form:"ファミクラストア",
       meta:"",
       notes:[]
+    },
+    "kitekare-deadline": {
+      date:"2027-01-25", dow:"月", time:"予約締切", cat:"goods", catLabel:"グッズ",
+      title:"『KEY TO LIT calendar 2027.4→2028.3『KEY2YOU』』予約締切", sp:"",
+      place:"",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"anan制作・3,990円（税込）／一部ネット書店で締切・キャンセル期限が異なる場合あり",
+      pageUrl:"https://ananweb.jp/categories/people/119271", pageLabel:"ananweb",
+      notes:[],
+      posts:[
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127236443596640445", text:"", date:"" }
+      ]
+    },
+    "kitekare-release": {
+      date:"2027-03-19", dow:"金", time:"発売日", cat:"goods", catLabel:"グッズ",
+      title:"『KEY TO LIT calendar 2027.4→2028.3『KEY2YOU』』発売", sp:"",
+      place:"",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"anan制作・3,990円（税込）",
+      pageUrl:"https://ananweb.jp/categories/people/119271", pageLabel:"ananweb",
+      notes:[],
+      posts:[
+        { label:"anan公式X", url:"https://x.com/anan_mag/status/2127236443596640445", text:"", date:"" }
+      ]
+    },
+    "famikura-photo-1209": {
+      date:"2026-12-09", dow:"水", time:"販売開始", cat:"goods", catLabel:"グッズ",
+      title:"ファミクラストア 新写真（『KEY TERUYA2 ～キテルヤツ〜』MV＆ジャケ写オフショット）販売開始", sp:"",
+      place:"ファミクラストア",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"店舗・オンラインともに販売開始／1枚180円（税込）",
+      pageUrl:"https://famikura-store.jp/s/j/diary/detail/5968", pageLabel:"ファミクラストア",
+      notes:[]
+    },
+    "event-apply-deadline": {
+      date:"2026-12-15", dow:"火", time:"23:59 締切", cat:"task", catLabel:"タスク",
+      title:"デビューシングル発売記念イベント＆ハイタッチ会 応募締切（23:59まで）", sp:"",
+      place:"",
+      form:"応募 12/8（火）13:00 〜 12/15（火）23:59",
+      status:"ok",
+      meta:"締切 12/15 23:59",
+      notes:["開催：2027/2/5・6・26"]
     }
   };
 
@@ -6994,7 +7065,8 @@
     { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129093506719498404", text:"", date:"2026年12月5日", postedAt:"2026-12-05T15:00:00+09:00" },
     { label:"Golden SixTONES公式X", url:"https://x.com/goldensixtones/status/2129093420392050808", text:"", date:"2026年12月5日", postedAt:"2026-12-05T15:00:00+09:00" },
     { label:"バチバチSTAR公式X", url:"https://x.com/bachistar_ex5/status/2129119446736547849", text:"", date:"2026年12月5日", postedAt:"2026-12-05T16:43:00+09:00" },
-    { label:"KEY TO LIT / UM 公式TikTok", url:"https://www.tiktok.com/@keytolit_um/video/7715743268180479240", text:"『KEY TERUYA2』SPOT撮影の裏側", date:"2026年12月5日", postedAt:"2026-12-05T18:04:00+09:00" }
+    { label:"KEY TO LIT / UM 公式TikTok", url:"https://www.tiktok.com/@keytolit_um/video/7715743268180479240", text:"『KEY TERUYA2』SPOT撮影の裏側", date:"2026年12月5日", postedAt:"2026-12-05T18:04:00+09:00" },
+    { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129380412371915062", text:"", date:"2026-12-06", postedAt:"2026-12-06T10:00:00+09:00" }
   ];
 
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
@@ -7047,7 +7119,7 @@
   }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
-  var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", task:"✅" };
+  var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", task:"✅", goods:"🛍️" };
   function isSpecial(e){
     var t = e.title + " " + (e.sp || "") + " " + e.notes.join(" ");
     return /(SP(?![A-Za-z])|特番)/.test(t);
@@ -7182,6 +7254,7 @@
      追加情報のときだけ後ろに足す。
      雑誌＝出演形態（form：KEY TO LIT での掲載か井上瑞稀ソロか等）を出し、
      meta が追加情報のときだけ後ろに足す。
+     グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
      その他のカテゴリは従来どおり place ／ meta。 */
   function listMetaLine(e){
     var f = e.form || "", m = e.meta || "";
@@ -7202,6 +7275,9 @@
         return f + " ／ " + m;
       }
       return f || m;
+    }
+    if (e.cat === "task" || e.cat === "goods"){
+      return e.place || "";
     }
     return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
   }
@@ -7593,6 +7669,9 @@
     var e = ENTRIES[id]; if(!e) return;
     var fd = fmtDay(e.date);
     var videoHtml = e.video ? '<p class="src-note">動画：<a href="'+e.video+'" target="_blank" rel="noopener">YouTubeで見る</a></p>' : "";
+    var pageHtml = e.pageUrl ? '<p class="src-note">公式ページ：<a href="'+e.pageUrl+'" target="_blank" rel="noopener">'+esc(e.pageLabel || "公式ページ")+'</a></p>' : "";
+    /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
+    var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
     var postHtml = "";
     if (e.posts && e.posts.length){
@@ -7614,10 +7693,12 @@
       + '<dl class="kv">'
       + '<dt>日時</dt><dd>'+fd.m+'月'+fd.d+'日（'+e.dow+'） '+esc(e.time)+'</dd>'
       + '<dt>内容</dt><dd>'+esc(e.form)+'</dd>'
+      + metaHtml
       + '</dl>'
       + ebookHtml
       + postHtml
       + videoHtml
+      + pageHtml
       + '</div>';
     armEmbedTimers(detailCard);
     listView.classList.add("hidden");
