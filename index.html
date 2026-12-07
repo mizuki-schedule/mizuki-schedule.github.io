@@ -8622,9 +8622,10 @@
           if (shown.length === 0) return;
           hasPast = true; return;
         } else if (shown.length === 0){
-          /* With a category selected, today stays on screen even when
-             nothing matches, so TODAY never drops off the top. */
-          if (filter === "all" || day.date > today) return;
+          /* Days with no matching entries are skipped — including today
+             when a category is selected, so an empty TODAY section no
+             longer stays pinned at the top. */
+          return;
         }
         if (day.date > farLimit){
           farCount++;
