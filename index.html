@@ -500,6 +500,16 @@
     box-shadow:0 1px 5px rgba(179,27,46,.30);white-space:nowrap;
   }
   .tver-meta-urgent{color:var(--red-bright);font-weight:900;}
+  /* TVer：取得（tverAdded）から24時間以内だけに出る NEW! バッジ。
+     「残り1日！」と同系統の赤ピル。タグ行・詳細ボックス・今週の
+     TVer欄のいずれでも同じ見た目で出す。 */
+  .tver-new{
+    display:inline-block;margin-left:6px;vertical-align:1px;
+    background:var(--red-bright);color:#fff;
+    font-size:11px;font-weight:900;letter-spacing:.08em;line-height:1.5;
+    padding:2px 8px;border-radius:999px;border:1px solid var(--gold);
+    box-shadow:0 1px 5px rgba(179,27,46,.30);white-space:nowrap;
+  }
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
   /* Tablet & desktop: calendar cells keep a fixed, phone-like height
@@ -1121,6 +1131,7 @@
       notes:["佐々木大光：欠席"],
       tverUrl:"https://tver.jp/episodes/ep2qkk7bg8",
       tverEnd:"2026-12-14 20:00",
+      tverAdded:"2026-12-07 22:15",
       posts:[
         { label:"真剣遊戯！THEバトルSHOW公式X", url:"https://x.com/battleshow_cx/status/2128081759317410248", text:"／ 12/7(月)よる８時から 真剣遊戯！THEバトルSHOW ＼ 🥷両軍のメンバー紹介 《KEY TO LIT軍》⭐️KEY TO LIT 猪狩蒼弥 井上瑞稀 岩﨑大昇 中村嶺亜 《ベテラン芸人軍》⭐️田中裕二(爆笑問題）", date:"2026年12月2日" },
         { label:"真剣遊戯！THEバトルSHOW公式X", url:"https://x.com/battleshow_cx/status/2128806542166085811", text:"", date:"" }
@@ -1327,6 +1338,7 @@
       notes:[],
       tverUrl:"https://tver.jp/episodes/epe2pg3slu",
       tverEnd:"2026-12-14 23:59",
+      tverAdded:"2026-12-07 22:15",
       posts:[
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2129716329578221900" }
       ],
@@ -7982,9 +7994,25 @@
     if (!m) return "";
     return parseInt(m[2],10)+"月"+parseInt(m[3],10)+"日"+m[4]+"まで";
   }
+  /* 取得（tverAdded）から24時間以内かどうか。tverAdded が無い
+     エントリには付けない。配信中（tverActive）であることも条件に
+     含め、「残り1日！」とは独立に判定する。 */
+  function tverIsNew(e){
+    if (!e || !e.tverAdded) return false;
+    if (!tverActive(e)) return false;
+    var added = tverMinutesOf(e.tverAdded);
+    var now = tverMinutesOf(nowJstMinutes());
+    if (added === null || now === null) return false;
+    var diff = now - added;
+    return diff >= 0 && diff <= 24 * 60;
+  }
+  function tverNewHTML(e){
+    if (!tverIsNew(e)) return "";
+    return '<span class="tver-new">NEW!</span>';
+  }
   function tverTagHTML(e){
     if (!tverActive(e)) return "";
-    return '<span class="tag tver">TVer</span>';
+    return '<span class="tag tver">TVer</span>' + tverNewHTML(e);
   }
   /* 一覧カード用：視聴リンク＋終了日時。カード全体がボタンなので
      リンクは span で出し、クリックは bindDetailButtons 側で拾って
@@ -8062,7 +8090,7 @@
         html += '<div class="tver-row">'
           + '<div class="tver-name">'+esc(e.title)+'</div>'
           + '<div class="tver-meta">'+fd.m+'月'+fd.d+'日（'+e.dow+'）放送</div>'
-          + '<div class="tver-meta'+(lastDay ? ' tver-meta-urgent' : '')+'">'+esc(tverEndLabel(e))+tverLastDayHTML(e)+'</div>'
+          + '<div class="tver-meta'+(lastDay ? ' tver-meta-urgent' : '')+'">'+esc(tverEndLabel(e))+tverNewHTML(e)+tverLastDayHTML(e)+'</div>'
           + tverWatchLinks(e)
           + '</div>';
       });
@@ -8812,7 +8840,7 @@
           }).join("")
         : '<a href="'+tparts[0].url+'" target="_blank" rel="noopener">TVerで見る</a>';
       tverHtml = '<p class="tver-box"><span class="tag tver">TVer</span>'+tlinks
-        + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>';
+        + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span>'+tverNewHTML(e)+'</p>';
     }
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
