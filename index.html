@@ -501,14 +501,14 @@
   }
   .tver-meta-urgent{color:var(--red-bright);font-weight:900;}
   /* TVer：取得（tverAdded）から24時間以内だけに出る NEW! バッジ。
-     「残り1日！」と同系統の赤ピル。タグ行・詳細ボックス・今週の
-     TVer欄のいずれでも同じ見た目で出す。 */
+     表示は「今週のTVer」欄のみ。淡いローズ背景＋落ち着いた赤文字の
+     抑えめなトーンで、タータン基調に馴染ませる（影・金枠なし）。 */
   .tver-new{
     display:inline-block;margin-left:6px;vertical-align:1px;
-    background:var(--red-bright);color:#fff;
-    font-size:11px;font-weight:900;letter-spacing:.08em;line-height:1.5;
-    padding:2px 8px;border-radius:999px;border:1px solid var(--gold);
-    box-shadow:0 1px 5px rgba(179,27,46,.30);white-space:nowrap;
+    background:rgba(179,27,46,.10);color:#a8565f;
+    font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1.5;
+    padding:2px 8px;border-radius:999px;border:1px solid rgba(179,27,46,.22);
+    white-space:nowrap;
   }
 
   /* ---------- Responsive unification (390 / 768 / 1280) ---------- */
@@ -3194,6 +3194,16 @@
       posts:[
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2124870650796073444", text:"", date:"" }
       ]
+    },
+    "kiteretsu-1214": {
+      date:"2026-12-14", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      title:"『キテレツキテル！』", sp:"",
+      place:"テレビ東京系",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"",
+      notes:[],
+      posts:[]
     },
     "tvfan-202701": {
       date:"2026-11-24", dow:"火", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -7794,7 +7804,7 @@
     { start:"2026-12-07", label:"12月7日（月）〜 12月13日（日）",
       days:[["2026-12-07","月",["soda-se","andgirl-2027winter","battle-show","kiteretsu-zenya"]],["2026-12-08","火",["mezamashi-1208","event-apply"]],["2026-12-09","水",["anan-2523","tvguide-1218","mensnonno","fns-2nd","cd-debut-1209"]],["2026-12-10","木",["ravit-1210","pokapoka-1210"]],["2026-12-11","金",["zip-1211"]],["2026-12-12","土",[]],["2026-12-13","日",["shuichi-1213"]]] },
     { start:"2026-12-14", label:"12月14日（月）〜 12月20日（日）",
-      days:[["2026-12-14","月",["cdtv-xmas"]],["2026-12-15","火",[]],["2026-12-16","水",[]],["2026-12-17","木",["star-sp-1217"]],["2026-12-18","金",[]],["2026-12-19","土",[]],["2026-12-20","日",[]]] },
+      days:[["2026-12-14","月",["cdtv-xmas","kiteretsu-1214"]],["2026-12-15","火",[]],["2026-12-16","水",[]],["2026-12-17","木",["star-sp-1217"]],["2026-12-18","金",[]],["2026-12-19","土",[]],["2026-12-20","日",[]]] },
     { start:"2026-12-21", label:"12月21日（月）〜 12月27日（日）",
       days:[["2026-12-21","月",[]],["2026-12-22","火",["myojo-202702"]],["2026-12-23","水",["cancam-202702"]],["2026-12-24","木",[]],["2026-12-25","金",["msta-superlive-2026"]],["2026-12-26","土",[]],["2026-12-27","日",[]]] },
     { start:"2026-12-28", label:"12月28日（月）〜 1月3日（日）",
@@ -8012,7 +8022,7 @@
   }
   function tverTagHTML(e){
     if (!tverActive(e)) return "";
-    return '<span class="tag tver">TVer</span>' + tverNewHTML(e);
+    return '<span class="tag tver">TVer</span>';
   }
   /* 一覧カード用：視聴リンク＋終了日時。カード全体がボタンなので
      リンクは span で出し、クリックは bindDetailButtons 側で拾って
@@ -8840,7 +8850,7 @@
           }).join("")
         : '<a href="'+tparts[0].url+'" target="_blank" rel="noopener">TVerで見る</a>';
       tverHtml = '<p class="tver-box"><span class="tag tver">TVer</span>'+tlinks
-        + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span>'+tverNewHTML(e)+'</p>';
+        + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>';
     }
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
