@@ -165,6 +165,21 @@
   .mag-sub.mag-members button[data-member="nakamura"][aria-pressed="true"]{background:#f9c9da;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
   .mag-sub.mag-members button[data-member="igari"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
   .mag-sub.mag-members button[data-member="sasaki"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
+  /* ブログサブチップ：コラム別の色分け（生存確認＝薄い赤／気まぐれ法蓮草＝薄い緑）。
+     OFFは淡い背景、ONはメンバーチップと同じく少し濃く＋枠線を濃く＋内側シャドウで差を出す。
+     汎用の金ONルールより後に書いてこちらを優先させる。 */
+  #blogSubFilters button[data-btype="seizon"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
+  #blogSubFilters button[data-btype="kimagure"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
+  #blogSubFilters button[data-btype="seizon"][aria-pressed="true"]{background:#f6c6cd;border-color:#b94a5a;color:#4a1220;box-shadow:inset 0 0 0 1px #b94a5a;}
+  #blogSubFilters button[data-btype="kimagure"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+  /* ブログのコラム名ピル（一覧カードのmeta・詳細で共用）：チップと同じ色分け */
+  .blog-col{
+    display:inline-block;padding:1px 9px;border-radius:999px;
+    font-size:12px;font-weight:800;letter-spacing:.03em;line-height:1.6;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .blog-col-seizon{background:#fdeef0;border-color:#eec3c9;color:#8c2f3e;}
+  .blog-col-kimagure{background:#e9f5ec;border-color:#bcdcc4;color:#2f5b33;}
 
   /* ---------- Day blocks ---------- */
   .day{
@@ -633,8 +648,8 @@
         <button type="button" data-stype="mv" aria-pressed="false">MV/performance</button>
       </div>
       <div class="mag-sub" id="blogSubFilters" role="group" aria-label="ブログの種別で絞り込み" hidden>
-        <button type="button" data-btype="moudoku" aria-pressed="false">猛読法蓮草</button>
-        <button type="button" data-btype="kimagure" aria-pressed="false">気まぐれ</button>
+        <button type="button" data-btype="seizon" aria-pressed="false">みずきの生存確認</button>
+        <button type="button" data-btype="kimagure" aria-pressed="false">気まぐれ法蓮草</button>
       </div>
     </div>
 
@@ -3762,10 +3777,10 @@
     },
     "horenso-0103": {
       date:"2026-01-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0104": {
@@ -3791,18 +3806,18 @@
     },
     "horenso-0104": {
       date:"2026-01-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0106": {
-      date:"2026-01-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-01-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2008511630213255495", text:"", date:"" }
@@ -3822,10 +3837,10 @@
     },
     "horenso-0110": {
       date:"2026-01-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0111": {
@@ -3851,18 +3866,18 @@
     },
     "horenso-0111": {
       date:"2026-01-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0113": {
-      date:"2026-01-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-01-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2011048312879857846", text:"", date:"" }
@@ -3882,10 +3897,10 @@
     },
     "horenso-0117": {
       date:"2026-01-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0118": {
@@ -3911,18 +3926,18 @@
     },
     "horenso-0118": {
       date:"2026-01-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0120": {
-      date:"2026-01-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-01-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2013584969365627243", text:"", date:"" }
@@ -4000,10 +4015,10 @@
     },
     "horenso-0124": {
       date:"2026-01-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0125": {
@@ -4029,10 +4044,10 @@
     },
     "horenso-0125": {
       date:"2026-01-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "gypsy-nyukin-0126": {
@@ -4044,11 +4059,11 @@
       notes:[]
     },
     "seizon-0127": {
-      date:"2026-01-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-01-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2016121745594581431", text:"", date:"" }
@@ -4108,10 +4123,10 @@
     },
     "horenso-0131": {
       date:"2026-01-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0201": {
@@ -4137,10 +4152,10 @@
     },
     "horenso-0201": {
       date:"2026-02-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "eventgo-0202": {
@@ -4156,11 +4171,11 @@
       ]
     },
     "seizon-0203": {
-      date:"2026-02-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-02-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2018658160903688444", text:"", date:"" }
@@ -4242,10 +4257,10 @@
     },
     "horenso-0207": {
       date:"2026-02-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yt-0208": {
@@ -4271,18 +4286,18 @@
     },
     "horenso-0208": {
       date:"2026-02-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0210": {
-      date:"2026-02-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-02-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2021195258600751287", text:"", date:"" }
@@ -4329,10 +4344,10 @@
     },
     "horenso-0214": {
       date:"2026-02-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0215": {
@@ -4358,18 +4373,18 @@
     },
     "horenso-0215": {
       date:"2026-02-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0217": {
-      date:"2026-02-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-02-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2023731841367527753", text:"", date:"" }
@@ -4389,10 +4404,10 @@
     },
     "horenso-0221": {
       date:"2026-02-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "tvlife-0306": {
@@ -4422,18 +4437,18 @@
     },
     "horenso-0222": {
       date:"2026-02-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0224": {
-      date:"2026-02-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-02-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2026268551477346529", text:"", date:"" }
@@ -4504,10 +4519,10 @@
     },
     "horenso-0228": {
       date:"2026-02-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0301": {
@@ -4533,10 +4548,10 @@
     },
     "horenso-0301": {
       date:"2026-03-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "cheer-67": {
@@ -4574,11 +4589,11 @@
       ]
     },
     "seizon-0303": {
-      date:"2026-03-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-03-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2028805189340414125", text:"", date:"" }
@@ -4586,10 +4601,10 @@
     },
     "horenso-0307": {
       date:"2026-03-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yt-0308": {
@@ -4606,18 +4621,18 @@
     },
     "horenso-0308": {
       date:"2026-03-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0310": {
-      date:"2026-03-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-03-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2031342024654532865", text:"", date:"" }
@@ -4625,10 +4640,10 @@
     },
     "horenso-0314": {
       date:"2026-03-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0315": {
@@ -4654,18 +4669,18 @@
     },
     "horenso-0315": {
       date:"2026-03-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0317": {
-      date:"2026-03-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-03-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2033878887982371128", text:"", date:"" }
@@ -4673,10 +4688,10 @@
     },
     "horenso-0321": {
       date:"2026-03-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "myojo-202605": {
@@ -4714,18 +4729,18 @@
     },
     "horenso-0322": {
       date:"2026-03-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0324": {
-      date:"2026-03-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-03-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2036415540558962765", text:"", date:"" }
@@ -4756,10 +4771,10 @@
     },
     "horenso-0328": {
       date:"2026-03-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0329": {
@@ -4785,18 +4800,18 @@
     },
     "horenso-0329": {
       date:"2026-03-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0331": {
-      date:"2026-03-31", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-03-31", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2038952538050109480", text:"", date:"" }
@@ -4816,10 +4831,10 @@
     },
     "horenso-0404": {
       date:"2026-04-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0405": {
@@ -4845,18 +4860,18 @@
     },
     "horenso-0405": {
       date:"2026-04-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0407": {
-      date:"2026-04-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-04-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2041488920211574867", text:"", date:"" }
@@ -4864,10 +4879,10 @@
     },
     "horenso-0411": {
       date:"2026-04-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "mini-202605": {
@@ -4906,18 +4921,18 @@
     },
     "horenso-0412": {
       date:"2026-04-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0414": {
-      date:"2026-04-14", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-04-14", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2044025630183043565", text:"", date:"" }
@@ -4925,10 +4940,10 @@
     },
     "horenso-0418": {
       date:"2026-04-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0419": {
@@ -4954,10 +4969,10 @@
     },
     "horenso-0419": {
       date:"2026-04-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0420": {
@@ -4994,11 +5009,11 @@
       ]
     },
     "seizon-0421": {
-      date:"2026-04-21", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-04-21", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2046564197597942027", text:"", date:"" }
@@ -5032,10 +5047,10 @@
     },
     "horenso-0425": {
       date:"2026-04-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0426": {
@@ -5061,18 +5076,18 @@
     },
     "horenso-0426": {
       date:"2026-04-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0428": {
-      date:"2026-04-28", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-04-28", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2049097540759601319", text:"", date:"" }
@@ -5164,10 +5179,10 @@
     },
     "horenso-0502": {
       date:"2026-05-02", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0503": {
@@ -5193,18 +5208,18 @@
     },
     "horenso-0503": {
       date:"2026-05-03", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0505": {
-      date:"2026-05-05", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-05-05", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2051634535662751804", text:"", date:"" }
@@ -5212,10 +5227,10 @@
     },
     "horenso-0509": {
       date:"2026-05-09", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0510": {
@@ -5241,18 +5256,18 @@
     },
     "horenso-0510": {
       date:"2026-05-10", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0512": {
-      date:"2026-05-12", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-05-12", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2054171142395679167", text:"", date:"" }
@@ -5260,10 +5275,10 @@
     },
     "horenso-0516": {
       date:"2026-05-16", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0517": {
@@ -5289,18 +5304,18 @@
     },
     "horenso-0517": {
       date:"2026-05-17", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0519": {
-      date:"2026-05-19", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-05-19", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2056708925786136960", text:"", date:"" }
@@ -5354,10 +5369,10 @@
     },
     "horenso-0523": {
       date:"2026-05-23", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0524": {
@@ -5383,18 +5398,18 @@
     },
     "horenso-0524": {
       date:"2026-05-24", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0526": {
-      date:"2026-05-26", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-05-26", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2059244726285734355", text:"", date:"" }
@@ -5427,10 +5442,10 @@
     },
     "horenso-0530": {
       date:"2026-05-30", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0531": {
@@ -5456,18 +5471,18 @@
     },
     "horenso-0531": {
       date:"2026-05-31", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0602": {
-      date:"2026-06-02", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-06-02", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2061781731334893972", text:"", date:"" }
@@ -5475,10 +5490,10 @@
     },
     "horenso-0606": {
       date:"2026-06-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0607": {
@@ -5504,18 +5519,18 @@
     },
     "horenso-0607": {
       date:"2026-06-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0609": {
-      date:"2026-06-09", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-06-09", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2064318198489780393", text:"", date:"" }
@@ -5536,10 +5551,10 @@
     },
     "horenso-0613": {
       date:"2026-06-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0614": {
@@ -5565,18 +5580,18 @@
     },
     "horenso-0614": {
       date:"2026-06-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0616": {
-      date:"2026-06-16", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-06-16", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2066854973150019741", text:"", date:"" }
@@ -5597,10 +5612,10 @@
     },
     "horenso-0620": {
       date:"2026-06-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0621": {
@@ -5626,10 +5641,10 @@
     },
     "horenso-0621": {
       date:"2026-06-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "myojo-202608": {
@@ -5645,11 +5660,11 @@
       ]
     },
     "seizon-0623": {
-      date:"2026-06-23", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-06-23", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2069391390161899688", text:"", date:"" }
@@ -5709,10 +5724,10 @@
     },
     "horenso-0627": {
       date:"2026-06-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0628": {
@@ -5738,18 +5753,18 @@
     },
     "horenso-0628": {
       date:"2026-06-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0630": {
-      date:"2026-06-30", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-06-30", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2071928226772095379", text:"", date:"" }
@@ -5757,10 +5772,10 @@
     },
     "horenso-0704": {
       date:"2026-07-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0705": {
@@ -5798,10 +5813,10 @@
     },
     "horenso-0705": {
       date:"2026-07-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "musical-mag-202607": {
@@ -5817,11 +5832,11 @@
       ]
     },
     "seizon-0707": {
-      date:"2026-07-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-07-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2074465076799803760", text:"", date:"" }
@@ -5854,10 +5869,10 @@
     },
     "horenso-0711": {
       date:"2026-07-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0712": {
@@ -5883,18 +5898,18 @@
     },
     "horenso-0712": {
       date:"2026-07-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0714": {
-      date:"2026-07-14", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-07-14", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2077001898943819952", text:"", date:"" }
@@ -5915,10 +5930,10 @@
     },
     "horenso-0718": {
       date:"2026-07-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "sportsrealive-0718": {
@@ -5943,10 +5958,10 @@
     },
     "horenso-0719": {
       date:"2026-07-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yt-0720": {
@@ -5962,11 +5977,11 @@
       video:"https://www.youtube.com/watch?v=stbJRUi__s0"
     },
     "seizon-0721": {
-      date:"2026-07-21", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-07-21", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2079537858373943608", text:"", date:"" }
@@ -5994,10 +6009,10 @@
     },
     "horenso-0725": {
       date:"2026-07-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "sportsrealive-0725": {
@@ -6031,18 +6046,18 @@
     },
     "horenso-0726": {
       date:"2026-07-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0728": {
-      date:"2026-07-28", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-07-28", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2082074556945273199", text:"", date:"" }
@@ -6050,10 +6065,10 @@
     },
     "horenso-0801": {
       date:"2026-08-01", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0802": {
@@ -6079,18 +6094,18 @@
     },
     "horenso-0802": {
       date:"2026-08-02", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0804": {
-      date:"2026-08-04", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-08-04", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2084611201166889251", text:"", date:"" }
@@ -6098,10 +6113,10 @@
     },
     "horenso-0808": {
       date:"2026-08-08", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0809": {
@@ -6127,18 +6142,18 @@
     },
     "horenso-0809": {
       date:"2026-08-09", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0811": {
-      date:"2026-08-11", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-08-11", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2087148072338076123", text:"", date:"" }
@@ -6146,10 +6161,10 @@
     },
     "horenso-0815": {
       date:"2026-08-15", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0816": {
@@ -6175,18 +6190,18 @@
     },
     "horenso-0816": {
       date:"2026-08-16", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0818": {
-      date:"2026-08-18", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-08-18", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2089684590067937481", text:"", date:"" }
@@ -6219,10 +6234,10 @@
     },
     "horenso-0822": {
       date:"2026-08-22", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "wppn-0822": {
@@ -6256,18 +6271,18 @@
     },
     "horenso-0823": {
       date:"2026-08-23", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0825": {
-      date:"2026-08-25", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-08-25", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2092221452015878184", text:"", date:"" }
@@ -6327,10 +6342,10 @@
     },
     "horenso-0829": {
       date:"2026-08-29", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yt-0830": {
@@ -6347,18 +6362,18 @@
     },
     "horenso-0830": {
       date:"2026-08-30", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0901": {
-      date:"2026-09-01", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-09-01", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2094758449389445308", text:"", date:"" }
@@ -6458,10 +6473,10 @@
     },
     "horenso-0905": {
       date:"2026-09-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0906": {
@@ -6487,18 +6502,18 @@
     },
     "horenso-0906": {
       date:"2026-09-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0908": {
-      date:"2026-09-08", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-09-08", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2097294750500220983", text:"", date:"" }
@@ -6555,10 +6570,10 @@
     },
     "horenso-0912": {
       date:"2026-09-12", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0913": {
@@ -6584,10 +6599,10 @@
     },
     "horenso-0913": {
       date:"2026-09-13", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "aera-gappei-0921": {
@@ -6604,11 +6619,11 @@
       ]
     },
     "seizon-0915": {
-      date:"2026-09-15", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-09-15", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2099831525252694389", text:"", date:"" }
@@ -6616,10 +6631,10 @@
     },
     "horenso-0919": {
       date:"2026-09-19", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-0920": {
@@ -6645,18 +6660,18 @@
     },
     "horenso-0920": {
       date:"2026-09-20", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0922": {
-      date:"2026-09-22", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-09-22", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2102368614448075169", text:"", date:"" }
@@ -6703,10 +6718,10 @@
     },
     "horenso-0926": {
       date:"2026-09-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "onvoice-5": {
@@ -6758,18 +6773,18 @@
     },
     "horenso-0927": {
       date:"2026-09-27", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0929": {
-      date:"2026-09-29", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-09-29", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2104905095972581838", text:"", date:"" }
@@ -6801,10 +6816,10 @@
     },
     "horenso-1003": {
       date:"2026-10-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-1004": {
@@ -6830,18 +6845,18 @@
     },
     "horenso-1004": {
       date:"2026-10-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1006": {
-      date:"2026-10-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-10-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2107442128939102248", text:"", date:"" }
@@ -6871,10 +6886,10 @@
     },
     "horenso-1010": {
       date:"2026-10-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yt-1011": {
@@ -6891,18 +6906,18 @@
     },
     "horenso-1011": {
       date:"2026-10-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1013": {
-      date:"2026-10-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-10-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2109978821839757374", text:"", date:"" }
@@ -6945,10 +6960,10 @@
     },
     "horenso-1017": {
       date:"2026-10-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-1018": {
@@ -6974,10 +6989,10 @@
     },
     "horenso-1018": {
       date:"2026-10-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "shuichi-1018": {
@@ -6992,11 +7007,11 @@
       ]
     },
     "seizon-1020": {
-      date:"2026-10-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-10-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2112515392480616490", text:"", date:"" }
@@ -7064,10 +7079,10 @@
     },
     "horenso-1024": {
       date:"2026-10-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-1025": {
@@ -7093,10 +7108,10 @@
     },
     "horenso-1025": {
       date:"2026-10-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "goodmorning-1026": {
@@ -7145,11 +7160,11 @@
       ]
     },
     "seizon-1027": {
-      date:"2026-10-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-10-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2115052300796596274", text:"", date:"" }
@@ -7195,10 +7210,10 @@
     },
     "horenso-1031": {
       date:"2026-10-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "birthday-instalive-1031": {
@@ -7233,18 +7248,18 @@
     },
     "horenso-1101": {
       date:"2026-11-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1103": {
-      date:"2026-11-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-11-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2117588930178781656", text:"", date:"" }
@@ -7252,10 +7267,10 @@
     },
     "horenso-1107": {
       date:"2026-11-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-1108": {
@@ -7281,18 +7296,18 @@
     },
     "horenso-1108": {
       date:"2026-11-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1110": {
-      date:"2026-11-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-11-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2120125228726837259", text:"", date:"" }
@@ -7300,10 +7315,10 @@
     },
     "horenso-1114": {
       date:"2026-11-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "yts-1115": {
@@ -7344,18 +7359,18 @@
     },
     "horenso-1115": {
       date:"2026-11-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1117": {
-      date:"2026-11-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-11-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2122662369604374539", text:"", date:"" }
@@ -7374,10 +7389,10 @@
     },
     "horenso-1121": {
       date:"2026-11-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "sns-open-1022": {
@@ -7477,10 +7492,10 @@
     },
     "horenso-1122": {
       date:"2026-11-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "ktl-ch-1122": {
@@ -7496,11 +7511,11 @@
       video:"https://www.youtube.com/watch?v=WI7rTgVb4lE"
     },
     "seizon-1124": {
-      date:"2026-11-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-11-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2125199462884913620", text:"", date:"" }
@@ -7508,10 +7523,10 @@
     },
     "horenso-1128": {
       date:"2026-11-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "ktls-1129": {
@@ -7525,10 +7540,10 @@
     },
     "horenso-1129": {
       date:"2026-11-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "ktl-ch-1129": {
@@ -7635,11 +7650,11 @@
       video:"https://www.youtube.com/shorts/VmomnIuW2dA"
     },
     "seizon-1201": {
-      date:"2026-12-01", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-12-01", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2127736019936243852", text:"", date:"" }
@@ -7647,26 +7662,26 @@
     },
     "horenso-1205": {
       date:"2026-12-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "horenso-1206": {
       date:"2026-12-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
-      title:"『気まぐれ法蓮草』", sp:"",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1208": {
-      date:"2026-12-08", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"moudoku",
-      title:"『みずきの生存確認』", sp:"",
+      date:"2026-12-08", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"",
+      meta:"みずきの生存確認",
       notes:[]
     },
     "betsucomi-202701": {
@@ -8571,15 +8586,15 @@
     return !!snsTypes[e.stype];
   }
 
-  /* ブログサブチップのON/OFF状態（キー："moudoku"＝猛読法蓮草
-     （『みずきの生存確認』）／"kimagure"＝気まぐれ（『気まぐれ法蓮草』））。
+  /* ブログサブチップのON/OFF状態（キー："seizon"＝みずきの生存確認
+     （火曜）／"kimagure"＝気まぐれ法蓮草（土日）。ブログ全体の
+     タイトルは『猛読法蓮草』で、コラム名は各エントリの meta に入る）。
      現場・配信サブチップと同じく各チップは独立トグルで、複数ONの
      ときはOR絞り込み、全部OFFならブログ全件表示。分類はエントリの
-     btype フィールドで判定し、フィルター専用（カード・詳細への
-     表示はしない）。 */
+     btype フィールドで判定する。 */
   var blogTypes = {};
   function blogTypeActive(){
-    return !!(blogTypes.moudoku || blogTypes.kimagure);
+    return !!(blogTypes.seizon || blogTypes.kimagure);
   }
   function blogTypeMatch(e){
     if (!blogTypeActive()) return true;
@@ -8662,8 +8677,16 @@
     if (/^表紙/.test(m)) return "";
     return m;
   }
-  /* 一覧カード下部のHTML。雑誌は上記の1行表記、それ以外は
-     listMetaLine の1行（従来どおり）。 */
+  /* ブログのコラム名ピル：btype で色分けする（seizon＝薄い赤／
+     kimagure＝薄い緑）。一覧カード・詳細で共用し、他のカテゴリの
+     meta 表示には使わない。 */
+  function blogColHTML(e){
+    if (!e || e.cat !== "blog" || !e.meta) return "";
+    var cls = e.btype === "seizon" ? "blog-col-seizon" : (e.btype === "kimagure" ? "blog-col-kimagure" : "");
+    return '<span class="blog-col'+(cls ? ' '+cls : '')+'">'+esc(e.meta)+'</span>';
+  }
+  /* 一覧カード下部のHTML。雑誌は上記の1行表記、ブログはコラム名を
+     色付きピルで出し、それ以外は listMetaLine の1行（従来どおり）。 */
   function listMetaHTML(e){
     if (e.cat === "mag"){
       var parts = [];
@@ -8672,6 +8695,13 @@
       var s = magSummary(e);
       if (s) parts.push(esc(s));
       return parts.join("　／　");
+    }
+    if (e.cat === "blog"){
+      var bparts = [];
+      if (e.place) bparts.push(esc(e.place));
+      var col = blogColHTML(e);
+      if (col) bparts.push(col);
+      return bparts.join(" ／ ");
     }
     var t = listMetaLine(e);
     return t ? esc(t) : "";
@@ -8827,7 +8857,7 @@
          ドキュメンタリー／ラジオ／そのほか）で絞り込み中は、ONに
          なっている種別のいずれかに該当する配信だけ出す（OR絞り込み） */
       if (filter === "sns" && snsTypeActive()) return snsTypeMatch(e);
-      /* ブログの種別（猛読法蓮草／気まぐれ）で絞り込み中は、ONに
+      /* ブログの種別（みずきの生存確認／気まぐれ法蓮草）で絞り込み中は、ONに
          なっている種別のいずれかに該当するブログだけ出す（OR絞り込み） */
       if (filter === "blog" && blogTypeActive()) return blogTypeMatch(e);
       return true;
@@ -9367,8 +9397,11 @@
       tverHtml = '<p class="tver-box"><span class="tag tver">TVer</span>'+tlinks
         + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>';
     }
-    /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する */
+    /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する。
+       ブログは meta がコラム名（タイトルは全件『猛読法蓮草』）なので、
+       「コラム」行として色付きピルで表示し、タイトルと合わせて読めるようにする */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
+    if (e.cat === "blog" && e.meta) metaHtml = '<dt>コラム</dt><dd>'+blogColHTML(e)+'</dd>';
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
     var postHtml = "";
     if (e.posts && e.posts.length){
