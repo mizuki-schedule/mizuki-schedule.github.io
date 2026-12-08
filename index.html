@@ -8351,16 +8351,21 @@
      "igari"／"sasaki"／"group"）。項目チップと同じ独立トグルで、
      複数ONのときはAND絞り込み、全部OFFなら絞り込みなし。
      判定はエントリの form（出演者）文字列に対して行う：
-     ・各メンバーは姓の含有で判定し、「全員」表記は全員に、
-       「（4人）」表記は佐々木大光を除く4人（岩﨑・中村・猪狩＋瑞稀）に効く
-     ・「グループ」は form に「KEY TO LIT」を含むもの */
+     ・各メンバーは、form にそのメンバーの姓を含む場合のみ該当。
+       ただし「全員」「（4人）」を含む form はグループ形態として
+       メンバーチップでは該当させない（姓が含まれていても同様）。
+       → 瑞稀＋特定メンバー（一部メンバー）の号はそのメンバーのチップへ
+     ・「グループ」は form に「KEY TO LIT」を含む、または「全員」を
+       含む場合に該当（「KEY TO LIT（4人）」「KEY TO LIT（全員）」
+       「KEY TO LIT」単独名義はすべてグループ側）
+       → 全員・グループ名義の号はグループチップへ */
   var magMembers = {};
   var MAG_MEMBER_TESTS = {
-    iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
-    nakamura: function(f){ return f.indexOf("中村") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
-    igari: function(f){ return f.indexOf("猪狩") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
-    sasaki: function(f){ return f.indexOf("佐々木") !== -1 || f.indexOf("全員") !== -1; },
-    group: function(f){ return f.indexOf("KEY TO LIT") !== -1; }
+    iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    nakamura: function(f){ return f.indexOf("中村") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    igari: function(f){ return f.indexOf("猪狩") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    sasaki: function(f){ return f.indexOf("佐々木") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    group: function(f){ return f.indexOf("KEY TO LIT") !== -1 || f.indexOf("全員") !== -1; }
   };
   function magMemberActive(){
     return Object.keys(MAG_MEMBER_TESTS).some(function(k){ return !!magMembers[k]; });
