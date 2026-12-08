@@ -605,6 +605,11 @@
         <button type="button" data-member="sasaki" aria-pressed="false">佐々木大光</button>
         <button type="button" data-member="group" aria-pressed="false">グループ</button>
       </div>
+      <div class="mag-sub" id="genbaSubFilters" role="group" aria-label="現場の種別で絞り込み" hidden>
+        <button type="button" data-gtype="live" aria-pressed="false">ライブ</button>
+        <button type="button" data-gtype="stage" aria-pressed="false">舞台</button>
+        <button type="button" data-gtype="other" aria-pressed="false">ほか</button>
+      </div>
     </div>
 
     <div id="pastBar" hidden>
@@ -1322,7 +1327,7 @@
       ]
     },
     "countdown-2026": {
-      date:"2026-12-31", dow:"木", time:"22:15 –", cat:"genba", catLabel:"現場",
+      date:"2026-12-31", dow:"木", time:"22:15 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』", sp:"",
       place:"東京ドーム",
       form:"KEY TO LIT メイン初出演",
@@ -1508,7 +1513,7 @@
       ]
     },
     "hitouch-0205": {
-      date:"2027-02-05", dow:"金", time:"昼・夕 2部", cat:"genba", catLabel:"現場",
+      date:"2027-02-05", dow:"金", time:"昼・夕 2部", cat:"genba", catLabel:"現場", gtype:"other",
       title:"デビューシングル発売記念 スペシャルイベント＆ハイタッチ会", sp:"",
       place:"大阪府内某所",
       form:"昼・夕 2部",
@@ -1520,7 +1525,7 @@
       ]
     },
     "hitouch-0206": {
-      date:"2027-02-06", dow:"土", time:"昼・夕 2部", cat:"genba", catLabel:"現場",
+      date:"2027-02-06", dow:"土", time:"昼・夕 2部", cat:"genba", catLabel:"現場", gtype:"other",
       title:"デビューシングル発売記念 スペシャルイベント＆ハイタッチ会", sp:"",
       place:"愛知県内某所",
       form:"昼・夕 2部",
@@ -1532,7 +1537,7 @@
       ]
     },
     "hitouch-0226": {
-      date:"2027-02-26", dow:"金", time:"昼・夕 2部", cat:"genba", catLabel:"現場",
+      date:"2027-02-26", dow:"金", time:"昼・夕 2部", cat:"genba", catLabel:"現場", gtype:"other",
       title:"デビューシングル発売記念 スペシャルイベント＆ハイタッチ会", sp:"",
       place:"東京都内某所",
       form:"昼・夕 2部",
@@ -1605,7 +1610,7 @@
       notes:[]
     },
     "starfes-0129": {
-      date:"2026-01-29", dow:"木", time:"17:30 –", cat:"genba", catLabel:"現場",
+      date:"2026-01-29", dow:"木", time:"17:30 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『ジュニア STAR to FESTIVAL 2026』", sp:"",
       place:"横浜アリーナ",
       form:"KEY TO LIT",
@@ -1617,7 +1622,7 @@
       ]
     },
     "starfes-0130": {
-      date:"2026-01-30", dow:"金", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-01-30", dow:"金", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『ジュニア STAR to FESTIVAL 2026』", sp:"",
       place:"横浜アリーナ",
       form:"KEY TO LIT",
@@ -1626,7 +1631,7 @@
       notes:[]
     },
     "starfes-0131": {
-      date:"2026-01-31", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-01-31", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『ジュニア STAR to FESTIVAL 2026』", sp:"",
       place:"横浜アリーナ",
       form:"KEY TO LIT",
@@ -1635,7 +1640,7 @@
       notes:[]
     },
     "starfes-0201": {
-      date:"2026-02-01", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-02-01", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『ジュニア STAR to FESTIVAL 2026』", sp:"",
       place:"横浜アリーナ",
       form:"KEY TO LIT",
@@ -1753,7 +1758,7 @@
       ]
     },
     "tgc-0314": {
-      date:"2026-03-14", dow:"土", time:"14:00 – 21:00", cat:"genba", catLabel:"現場",
+      date:"2026-03-14", dow:"土", time:"14:00 – 21:00", cat:"genba", catLabel:"現場", gtype:"other",
       title:"『第42回 マイナビ 東京ガールズコレクション 2026 SPRING/SUMMER』", sp:"",
       place:"国立代々木競技場第一体育館",
       form:"井上瑞稀・中村嶺亜",
@@ -1918,7 +1923,7 @@
       ]
     },
     "gypsy-tokyo": {
-      date:"2026-05-06", dateEnd:"2026-05-24", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場",
+      date:"2026-05-06", dateEnd:"2026-05-24", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場", gtype:"stage",
       title:"Musical『GYPSY』東京公演", sp:"",
       place:"日本青年館ホール",
       form:"井上瑞稀（タルサ役）",
@@ -1989,7 +1994,7 @@
       ]
     },
     "gypsy-aichi": {
-      date:"2026-06-05", dateEnd:"2026-06-07", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場",
+      date:"2026-06-05", dateEnd:"2026-06-07", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場", gtype:"stage",
       title:"Musical『GYPSY』愛知公演", sp:"",
       place:"刈谷市総合文化センターアイリス 大ホール",
       form:"井上瑞稀（タルサ役）",
@@ -2002,7 +2007,7 @@
       ]
     },
     "gypsy-fukuoka": {
-      date:"2026-06-12", dateEnd:"2026-06-14", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場",
+      date:"2026-06-12", dateEnd:"2026-06-14", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場", gtype:"stage",
       title:"Musical『GYPSY』福岡公演", sp:"",
       place:"キャナルシティ劇場",
       form:"井上瑞稀（タルサ役）",
@@ -2028,7 +2033,7 @@
       ]
     },
     "gypsy-osaka": {
-      date:"2026-06-19", dateEnd:"2026-06-23", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場",
+      date:"2026-06-19", dateEnd:"2026-06-23", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場", gtype:"stage",
       title:"Musical『GYPSY』大阪公演", sp:"",
       place:"森ノ宮ピロティホール",
       form:"井上瑞稀（タルサ役）",
@@ -2163,7 +2168,7 @@
       ]
     },
     "tour-niigata-0711": {
-      date:"2026-07-11", dow:"土", time:"18:00 –", cat:"genba", catLabel:"現場",
+      date:"2026-07-11", dow:"土", time:"18:00 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"朱鷺メッセ 新潟コンベンションセンター",
       form:"KEY TO LIT",
@@ -2197,7 +2202,7 @@
       notes:[]
     },
     "tour-niigata-0712": {
-      date:"2026-07-12", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-07-12", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"朱鷺メッセ 新潟コンベンションセンター",
       form:"KEY TO LIT",
@@ -2316,7 +2321,7 @@
       ]
     },
     "tour-kobe-0731": {
-      date:"2026-07-31", dow:"金", time:"18:00 –", cat:"genba", catLabel:"現場",
+      date:"2026-07-31", dow:"金", time:"18:00 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"GLION ARENA KOBE",
       form:"KEY TO LIT",
@@ -2328,7 +2333,7 @@
       ]
     },
     "tour-kobe-0801": {
-      date:"2026-08-01", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-08-01", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"GLION ARENA KOBE",
       form:"KEY TO LIT",
@@ -2350,7 +2355,7 @@
       ]
     },
     "tour-kobe-0802": {
-      date:"2026-08-02", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-08-02", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"GLION ARENA KOBE",
       form:"KEY TO LIT",
@@ -2471,7 +2476,7 @@
       ]
     },
     "zojoji-0817": {
-      date:"2026-08-17", dow:"月", time:"FC限定イベント", cat:"genba", catLabel:"現場",
+      date:"2026-08-17", dow:"月", time:"FC限定イベント", cat:"genba", catLabel:"現場", gtype:"other",
       title:"『KEY 2 LIGHT』MV公開収録イベント", sp:"",
       place:"大本山増上寺",
       form:"FC会員限定",
@@ -2497,7 +2502,7 @@
       ]
     },
     "tour-ariake-0820": {
-      date:"2026-08-20", dow:"木", time:"18:00 –", cat:"genba", catLabel:"現場",
+      date:"2026-08-20", dow:"木", time:"18:00 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"有明アリーナ",
       form:"KEY TO LIT",
@@ -2509,7 +2514,7 @@
       ]
     },
     "tour-ariake-0821": {
-      date:"2026-08-21", dow:"金", time:"13:00 / 18:00", cat:"genba", catLabel:"現場",
+      date:"2026-08-21", dow:"金", time:"13:00 / 18:00", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"有明アリーナ",
       form:"KEY TO LIT",
@@ -2518,7 +2523,7 @@
       notes:[]
     },
     "tour-ariake-0822": {
-      date:"2026-08-22", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-08-22", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"有明アリーナ",
       form:"KEY TO LIT",
@@ -2527,7 +2532,7 @@
       notes:[]
     },
     "tour-ariake-0823": {
-      date:"2026-08-23", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-08-23", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"有明アリーナ",
       form:"KEY TO LIT",
@@ -2699,7 +2704,7 @@
       ]
     },
     "tour-fukuoka-1003": {
-      date:"2026-10-03", dow:"土", time:"18:00 –", cat:"genba", catLabel:"現場",
+      date:"2026-10-03", dow:"土", time:"18:00 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"マリンメッセ福岡A館",
       form:"KEY TO LIT",
@@ -2711,7 +2716,7 @@
       ]
     },
     "tour-fukuoka-1004": {
-      date:"2026-10-04", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-10-04", dow:"日", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"マリンメッセ福岡A館",
       form:"KEY TO LIT",
@@ -2736,7 +2741,7 @@
       ]
     },
     "tour-miyagi-1009": {
-      date:"2026-10-09", dow:"金", time:"18:00 –", cat:"genba", catLabel:"現場",
+      date:"2026-10-09", dow:"金", time:"18:00 –", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"セキスイハイムスーパーアリーナ",
       form:"KEY TO LIT",
@@ -2748,7 +2753,7 @@
       ]
     },
     "tour-miyagi-1010": {
-      date:"2026-10-10", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場",
+      date:"2026-10-10", dow:"土", time:"12:30 / 17:30", cat:"genba", catLabel:"現場", gtype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』", sp:"",
       place:"セキスイハイムスーパーアリーナ",
       form:"KEY TO LIT",
@@ -8396,6 +8401,20 @@
     });
   }
 
+  /* 現場サブチップのON/OFF状態（キー："live"＝ライブ／"stage"＝舞台／
+     "other"＝ほか）。各チップは独立トグルで、複数ONのときはOR絞り込み
+     （選んだ種別のいずれかに該当するものを表示）、全部OFFなら
+     現場全件表示。分類はエントリの gtype フィールドで判定し、
+     フィルター専用（カード・詳細への表示はしない）。 */
+  var genbaTypes = {};
+  function genbaTypeActive(){
+    return !!(genbaTypes.live || genbaTypes.stage || genbaTypes.other);
+  }
+  function genbaTypeMatch(e){
+    if (!genbaTypeActive()) return true;
+    return !!genbaTypes[e.gtype];
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -8623,6 +8642,9 @@
       /* 雑誌の項目（表紙✨／ソロ／レポのみ）やメンバーで絞り込み中は、
          ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
       if (filter === "mag" && (magFeatureActive() || magMemberActive())) return magFeatureMatch(e) && magMemberMatch(e);
+      /* 現場の種別（ライブ／舞台／ほか）で絞り込み中は、ONになっている
+         種別のいずれかに該当する現場だけ出す（OR絞り込み） */
+      if (filter === "genba" && genbaTypeActive()) return genbaTypeMatch(e);
       return true;
     }));
   }
@@ -8640,6 +8662,8 @@
   var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
   var magMemberBox = document.getElementById("magMemberFilters");
   var magMemberBtns = magMemberBox ? magMemberBox.querySelectorAll("button") : [];
+  var genbaSub = document.getElementById("genbaSubFilters");
+  var genbaSubBtns = genbaSub ? genbaSub.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -8654,6 +8678,16 @@
       magMemberBtns.forEach(function(x){ x.setAttribute("aria-pressed", magMembers[x.getAttribute("data-member")] ? "true" : "false"); });
     }
   }
+  /* 現場サブチップ（ライブ／舞台／ほか）は、現場フィルタ選択中で
+     タグ絞り込み表示・カレンダー日選択表示でないときだけ出す。
+     雑誌サブチップと同じ独立トグルで、aria-pressed は現在の
+     ON/OFF状態をそのまま反映する。 */
+  function syncGenbaSub(){
+    if (!genbaSub) return;
+    var show = (filter === "genba" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    genbaSub.hidden = !show;
+    genbaSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", genbaTypes[x.getAttribute("data-gtype")] ? "true" : "false"); });
+  }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
   function farToggleHTML(){
@@ -8662,6 +8696,7 @@
   }
   function renderList(){
     syncMagSub();
+    syncGenbaSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
        専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
        それ以外では両方とも隠しておく */
@@ -8680,6 +8715,7 @@
          タブ・絞り込み状態の通常リストに戻る。 */
       if (magSub) magSub.hidden = true;
       if (magMemberBox) magMemberBox.hidden = true;
+      if (genbaSub) genbaSub.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9424,6 +9460,7 @@
       cmFilter = false;
       magFeatures = {};
       magMembers = {};
+      genbaTypes = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -9447,6 +9484,15 @@
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-member");
       magMembers[v] = !magMembers[v];
+      renderList();
+    });
+  });
+  /* 現場サブチップ：各チップ独立トグル（複数ON可）。ONの種別は
+     ORで絞り込み、全部OFFなら現場全件表示に戻る */
+  genbaSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-gtype");
+      genbaTypes[v] = !genbaTypes[v];
       renderList();
     });
   });
