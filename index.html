@@ -165,6 +165,11 @@
   .mag-sub.mag-members button[data-member="nakamura"][aria-pressed="true"]{background:#f9c9da;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
   .mag-sub.mag-members button[data-member="igari"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
   .mag-sub.mag-members button[data-member="sasaki"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
+  /* テレビのソロチップ（出演形態行の先頭）：雑誌の項目チップ「ソロ」と
+     同じローズ系にする。OFFは淡いローズ背景、ONは少し濃く＋濃い枠＋
+     内側シャドウで、メンバーチップのON/OFFの差の付け方に合わせる */
+  #tvMemberFilters button[data-member="solo"]{background:#fdf1f4;border-color:#f0c3d2;color:#5c2a3a;}
+  #tvMemberFilters button[data-member="solo"][aria-pressed="true"]{background:#f3b8cd;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
   /* ブログサブチップ：コラム別の色分け（生存確認＝薄い赤／気まぐれ法蓮草＝薄い緑）。
      OFFは淡い背景、ONはメンバーチップと同じく少し濃く＋枠線を濃く＋内側シャドウで差を出す。
      汎用の金ONルールより後に書いてこちらを優先させる。 */
@@ -174,8 +179,8 @@
   #blogSubFilters button[data-btype="kimagure"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
   /* タスク小項目チップ行：大項目行のすぐ下に続け、区切り線は重ねない */
   .mag-sub.task-phase-row{border-top:none;margin-top:4px;padding-top:0;gap:4px;}
-  /* 小項目チップは大項目チップより一段小さくする */
-  #taskPhaseFilters button{padding:2px 8px;font-size:9.5px;min-height:24px;line-height:1.4;}
+  /* 小項目チップは大項目チップより一段小さくする（テレビの小項目行も同じ） */
+  #taskPhaseFilters button, #tvSubFilters button{padding:2px 8px;font-size:9.5px;min-height:24px;line-height:1.4;}
   /* タスク小項目チップの色分け（ブログのコラムチップと同じ淡色方式）：
      締切（申込締切・支払締切）＝薄い赤／申込開始＝薄い青／入金開始＝
      薄いピンク／当落発表＝金色。一般販売と大項目チップは既定色のまま。
@@ -689,6 +694,27 @@
         <button type="button" data-tphase="paydeadline" aria-pressed="false">支払締切</button>
         <button type="button" data-tphase="general" aria-pressed="false">一般販売</button>
       </div>
+      <div class="mag-sub" id="tvTypeFilters" role="group" aria-label="テレビの大項目で絞り込み" hidden>
+        <button type="button" data-tvtype="drama" aria-pressed="false">ドラマ</button>
+        <button type="button" data-tvtype="variety" aria-pressed="false">バラエティー</button>
+        <button type="button" data-tvtype="music" aria-pressed="false">歌番組</button>
+        <button type="button" data-tvtype="cm" aria-pressed="false">CM</button>
+      </div>
+      <div class="mag-sub task-phase-row" id="tvSubFilters" role="group" aria-label="テレビのバラエティーの小項目で絞り込み" hidden>
+        <button type="button" data-tvsub="poka" aria-pressed="false">ぽかぽか</button>
+        <button type="button" data-tvsub="bachi" aria-pressed="false">バチバチSTAR</button>
+        <button type="button" data-tvsub="kite" aria-pressed="false">キテレツキテル</button>
+        <button type="button" data-tvsub="takkyu" aria-pressed="false">卓球</button>
+        <button type="button" data-tvsub="other" aria-pressed="false">ほか</button>
+      </div>
+      <div class="mag-sub mag-members" id="tvMemberFilters" role="group" aria-label="テレビの出演形態で絞り込み" hidden>
+        <button type="button" data-member="solo" aria-pressed="false">ソロ</button>
+        <button type="button" data-member="iwasaki" aria-pressed="false">岩﨑大昇</button>
+        <button type="button" data-member="nakamura" aria-pressed="false">中村嶺亜</button>
+        <button type="button" data-member="igari" aria-pressed="false">猪狩蒼弥</button>
+        <button type="button" data-member="sasaki" aria-pressed="false">佐々木大光</button>
+        <button type="button" data-member="group" aria-pressed="false">グループ</button>
+      </div>
     </div>
 
     <div id="pastBar" hidden>
@@ -772,7 +798,7 @@
 
   var ENTRIES = {
     "pokapoka-1000": {
-      date:"2026-11-30", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-11-30", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』1000回SP", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・岩﨑大昇・中村嶺亜・猪狩蒼弥",
@@ -807,7 +833,7 @@
       ]
     },
     "mc-kiteretsu-d2": {
-      date:"2026-11-30", dow:"月", time:"23:55 –", cat:"tv", catLabel:"TV",
+      date:"2026-11-30", dow:"月", time:"23:55 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY2", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -819,7 +845,7 @@
       ]
     },
     "kiteretsu-kiteru": {
-      date:"2026-11-30", dow:"月", time:"24:40 – 25:10", cat:"tv", catLabel:"TV",
+      date:"2026-11-30", dow:"月", time:"24:40 – 25:10", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT（4人）",
@@ -846,7 +872,7 @@
       ]
     },
     "mc-kiteretsu-d3": {
-      date:"2026-12-01", dow:"火", time:"23:55 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-01", dow:"火", time:"23:55 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY3", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -858,7 +884,7 @@
       ]
     },
     "mc-kiteretsu-d4": {
-      date:"2026-12-02", dow:"水", time:"23:55 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-02", dow:"水", time:"23:55 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY4", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -873,7 +899,7 @@
       ]
     },
     "mc-kiteretsu-d5": {
-      date:"2026-12-03", dow:"木", time:"23:55 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-03", dow:"木", time:"23:55 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY5", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -887,7 +913,7 @@
       ],
     },
     "mc-kiteretsu-d6": {
-      date:"2026-12-04", dow:"金", time:"24:04 – 24:22", cat:"tv", catLabel:"TV",
+      date:"2026-12-04", dow:"金", time:"24:04 – 24:22", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY6", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -902,7 +928,7 @@
       ],
     },
     "mc-kiteretsu-d7": {
-      date:"2026-12-05", dow:"土", time:"23:05 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-05", dow:"土", time:"23:05 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY7", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -952,7 +978,7 @@
       ]
     },
     "monopoly-cm": {
-      date:"2026-12-04", dow:"金", time:"放映開始", cat:"tv", catLabel:"TV",
+      date:"2026-12-04", dow:"金", time:"放映開始", cat:"tv", catLabel:"TV", tvtype:"cm",
       title:"Scopely『MONOPOLY GO!』新CM「つくって、うばって、ざっくざく！」篇", sp:"",
       place:"",
       form:"KEY TO LIT（5人）",
@@ -1053,7 +1079,7 @@
       ]
     },
     "hotpepper-cm": {
-      date:"2026-12-01", dow:"火", time:"放映開始", cat:"tv", catLabel:"TV",
+      date:"2026-12-01", dow:"火", time:"放映開始", cat:"tv", catLabel:"TV", tvtype:"cm",
       title:"『ホットペッパービューティー』新CM「なりたい自分になる篇」", sp:"",
       place:"",
       form:"KEY TO LIT（5人）",
@@ -1107,7 +1133,7 @@
       ]
     },
     "fns-2nd": {
-      date:"2026-12-09", dow:"水", time:"18:30 – 21:54", cat:"tv", catLabel:"TV",
+      date:"2026-12-09", dow:"水", time:"18:30 – 21:54", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『2026 FNS歌謡祭 第2夜』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -1259,7 +1285,7 @@
       ]
     },
     "golden-sixtones": {
-      date:"2026-12-06", dow:"日", time:"21:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-06", dow:"日", time:"21:00 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『Golden SixTONES』", sp:"",
       place:"日本テレビ系",
       form:"ゲスト：KEY TO LIT",
@@ -1275,7 +1301,7 @@
       ]
     },
     "battle-show": {
-      date:"2026-12-07", dow:"月", time:"20:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-07", dow:"月", time:"20:00 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『真剣遊戯！THEバトルSHOW』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT軍：猪狩・岩﨑・井上・中村",
@@ -1291,7 +1317,7 @@
       ]
     },
     "kiteretsu-zenya": {
-      date:"2026-12-07", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-12-07", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -1342,7 +1368,7 @@
       ]
     },
     "ravit-1210": {
-      date:"2026-12-10", dow:"木", time:"8:00 – 9:55", cat:"tv", catLabel:"TV",
+      date:"2026-12-10", dow:"木", time:"8:00 – 9:55", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『ラヴィット！』", sp:"",
       place:"TBS系",
       form:"生出演・パフォーマンス",
@@ -1354,7 +1380,7 @@
       ]
     },
     "pokapoka-1210": {
-      date:"2026-12-10", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-12-10", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT（全員）",
@@ -1378,7 +1404,7 @@
       ]
     },
     "buzzrhythm-1211": {
-      date:"2026-12-11", dow:"金", time:"24:59 – 25:56", cat:"tv", catLabel:"TV",
+      date:"2026-12-11", dow:"金", time:"24:59 – 25:56", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『バズリズム02』", sp:"",
       place:"日本テレビ系",
       form:"KEY TO LIT（MV紹介）",
@@ -1390,7 +1416,7 @@
       sourceUrl:"https://www.ntv.co.jp/buzzrhythm/"
     },
     "satabura-1212": {
-      date:"2026-12-12", dow:"土", time:"12:10 – 13:27", cat:"tv", catLabel:"TV",
+      date:"2026-12-12", dow:"土", time:"12:10 – 13:27", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『サタブラ〜SATURDAY BRUNCH〜』", sp:"",
       place:"HBC",
       form:"KEY TO LIT",
@@ -1400,7 +1426,7 @@
       posts:[]
     },
     "ttsp-1212": {
-      date:"2026-12-12", dow:"土", time:"22:30 – 22:54", cat:"tv", catLabel:"TV",
+      date:"2026-12-12", dow:"土", time:"22:30 – 22:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『絶対届く、金メダル。卓球PROJECT2028』", sp:"",
       place:"BSテレ東",
       form:"KEY TO LIT",
@@ -1422,7 +1448,7 @@
       ]
     },
     "cdtv-xmas": {
-      date:"2026-12-14", dow:"月", time:"18:30 – 21:30", cat:"tv", catLabel:"TV",
+      date:"2026-12-14", dow:"月", time:"18:30 – 21:30", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『CDTVライブ！ライブ！クリスマス LOVE SONG Fes.』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT（生放送）",
@@ -1434,7 +1460,7 @@
       ]
     },
     "msta-superlive-2026": {
-      date:"2026-12-25", dow:"金", time:"16:30 – 23:10", cat:"tv", catLabel:"TV",
+      date:"2026-12-25", dow:"金", time:"16:30 – 23:10", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『ミュージックステーション SUPER LIVE 2026』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT（生放送）",
@@ -1523,7 +1549,7 @@
       notes:[]
     },
     "tt-wc-1204": {
-      date:"2026-12-04", dow:"金", time:"19:28 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-04", dow:"金", time:"19:28 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：井上瑞稀・中村嶺亜",
@@ -1538,7 +1564,7 @@
       sourceUrl:"",
     },
     "tt-wc-1205": {
-      date:"2026-12-05", dow:"土", time:"18:30 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-05", dow:"土", time:"18:30 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』準決勝", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：井上瑞稀・中村嶺亜",
@@ -1552,7 +1578,7 @@
       sourceUrl:"",
     },
     "tt-wc-1206": {
-      date:"2026-12-06", dow:"日", time:"20:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-06", dow:"日", time:"20:00 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』決勝・3位決定戦", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：岩﨑大昇・井上瑞稀・中村嶺亜・猪狩蒼弥",
@@ -1566,7 +1592,7 @@
       sourceUrl:"",
     },
     "mc-kiteretsu-d8": {
-      date:"2026-12-06", dow:"日", time:"23:10 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-06", dow:"日", time:"23:10 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY8", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -1596,7 +1622,7 @@
       ]
     },
     "star-sp-1217": {
-      date:"2026-12-17", dow:"木", time:"19:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-17", dow:"木", time:"19:00 –", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『STAR』", sp:"2時間SP",
       place:"フジテレビ系",
       form:"KEY TO LIT（生放送）",
@@ -1710,7 +1736,7 @@
       ]
     },
     "bachibachi-0124": {
-      date:"2026-01-24", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-01-24", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1722,7 +1748,7 @@
       ]
     },
     "banana-sand-0127": {
-      date:"2026-01-27", dow:"火", time:"20:00 – 20:55", cat:"tv", catLabel:"TV",
+      date:"2026-01-27", dow:"火", time:"20:00 – 20:55", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『バナナサンド』", sp:"",
       place:"TBS系",
       form:"猪狩蒼弥・井上瑞稀",
@@ -1786,7 +1812,7 @@
       ]
     },
     "ueda-0205": {
-      date:"2026-02-05", dow:"木", time:"25:36 – 26:06", cat:"tv", catLabel:"TV",
+      date:"2026-02-05", dow:"木", time:"25:36 – 26:06", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『上田ちゃんネル』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1800,7 +1826,7 @@
 
     },
     "bachibachi-0214": {
-      date:"2026-02-14", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-02-14", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1812,7 +1838,7 @@
       ]
     },
     "ueda-0219": {
-      date:"2026-02-19", dow:"木", time:"25:36 – 26:06", cat:"tv", catLabel:"TV",
+      date:"2026-02-19", dow:"木", time:"25:36 – 26:06", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『上田ちゃんネル』", sp:"SP",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1825,7 +1851,7 @@
 
     },
     "dash-0222": {
-      date:"2026-02-22", dow:"日", time:"19:00 – 19:58", cat:"tv", catLabel:"TV",
+      date:"2026-02-22", dow:"日", time:"19:00 – 19:58", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『ザ！鉄腕！DASH!!』", sp:"",
       place:"日本テレビ系",
       form:"KEY TO LIT",
@@ -1838,7 +1864,7 @@
 
     },
     "petit-0226": {
-      date:"2026-02-26", dow:"木", time:"9:55 – 10:25", cat:"tv", catLabel:"TV",
+      date:"2026-02-26", dow:"木", time:"9:55 – 10:25", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『プチブランチ』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -1850,7 +1876,7 @@
       ]
     },
     "petit-0305": {
-      date:"2026-03-05", dow:"木", time:"9:55 – 10:25", cat:"tv", catLabel:"TV",
+      date:"2026-03-05", dow:"木", time:"9:55 – 10:25", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『プチブランチ』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -1880,7 +1906,7 @@
       notes:[]
     },
     "bachibachi-0314": {
-      date:"2026-03-14", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-03-14", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1906,7 +1932,7 @@
 
     },
     "chotag-0321": {
-      date:"2026-03-21", dow:"土", time:"14:00 – 16:00", cat:"tv", catLabel:"TV",
+      date:"2026-03-21", dow:"土", time:"14:00 – 16:00", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『超タッグ祭』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -1920,7 +1946,7 @@
 
     },
     "pokapoka-0330": {
-      date:"2026-03-30", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-03-30", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT（全員）",
@@ -1932,7 +1958,7 @@
       ]
     },
     "pokapoka-0402": {
-      date:"2026-04-02", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-04-02", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・猪狩蒼弥",
@@ -1945,7 +1971,7 @@
       ]
     },
     "kaikai-0403": {
-      date:"2026-04-03", dow:"金", time:"24:45 – 25:15", cat:"tv", catLabel:"TV",
+      date:"2026-04-03", dow:"金", time:"24:45 – 25:15", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『界隈×界隈2026！春の「ライブ配信界隈」祭り』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -1958,7 +1984,7 @@
 
     },
     "karaoke-0410": {
-      date:"2026-04-10", dow:"金", time:"19:25 – 21:54", cat:"tv", catLabel:"TV",
+      date:"2026-04-10", dow:"金", time:"19:25 – 21:54", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『THEカラオケ★バトル U-18歌うま王座決定戦2026』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -1971,7 +1997,7 @@
 
     },
     "bachibachi-0411": {
-      date:"2026-04-11", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-04-11", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -1995,7 +2021,7 @@
       ]
     },
     "battle-yoshu-0418": {
-      date:"2026-04-18", dow:"土", time:"14:30 – 15:30", cat:"tv", catLabel:"TV",
+      date:"2026-04-18", dow:"土", time:"14:30 – 15:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『真剣遊戯！THEバトルSHOW』", sp:"開幕直前予習編SP",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -2021,7 +2047,7 @@
 
     },
     "pokapoka-0430": {
-      date:"2026-04-30", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-04-30", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀",
@@ -2108,7 +2134,7 @@
       notes:[]
     },
     "bachibachi-0509": {
-      date:"2026-05-09", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-05-09", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2130,7 +2156,7 @@
       notes:[]
     },
     "pokapoka-0528": {
-      date:"2026-05-28", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-05-28", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT（全員）",
@@ -2142,7 +2168,7 @@
       ]
     },
     "bachibachi-0530": {
-      date:"2026-05-30", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-05-30", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2181,7 +2207,7 @@
       ]
     },
     "kiteretsu-sp1": {
-      date:"2026-06-13", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV",
+      date:"2026-06-13", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"drama",
       title:"『キテレツキテル!?』第1話", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2208,7 +2234,7 @@
       ]
     },
     "kiteretsu-sp2": {
-      date:"2026-06-20", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV",
+      date:"2026-06-20", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"drama",
       title:"『キテレツキテル!?』最終話", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2232,7 +2258,7 @@
       ]
     },
     "pokapoka-0625": {
-      date:"2026-06-25", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-06-25", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・佐々木大光",
@@ -2244,7 +2270,7 @@
       ]
     },
     "msta-0626": {
-      date:"2026-06-26", dow:"金", time:"21:00 – 21:54", cat:"tv", catLabel:"TV",
+      date:"2026-06-26", dow:"金", time:"21:00 – 21:54", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『ミュージックステーション』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2257,7 +2283,7 @@
 
     },
     "txongakusai-0628": {
-      date:"2026-06-28", dow:"日", time:"18:30 – 22:54", cat:"tv", catLabel:"TV",
+      date:"2026-06-28", dow:"日", time:"18:30 – 22:54", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『テレ東音楽祭2026夏』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2317,7 +2343,7 @@
       ]
     },
     "pokapoka-0709": {
-      date:"2026-07-09", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-07-09", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・岩﨑大昇",
@@ -2341,7 +2367,7 @@
       ]
     },
     "bachibachi-0711": {
-      date:"2026-07-11", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-07-11", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2399,7 +2425,7 @@
       ]
     },
     "yojigoji-0722": {
-      date:"2026-07-22", dow:"水", time:"15:40 – 16:54", cat:"tv", catLabel:"TV",
+      date:"2026-07-22", dow:"水", time:"15:40 – 16:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『よじごじDays』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2422,7 +2448,7 @@
       notes:[]
     },
     "pokapoka-0723": {
-      date:"2026-07-23", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-07-23", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・中村嶺亜",
@@ -2434,7 +2460,7 @@
       ]
     },
     "ttproject-0723": {
-      date:"2026-07-23", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-07-23", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -2458,7 +2484,7 @@
       ]
     },
     "pokapoka-0730": {
-      date:"2026-07-30", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-07-30", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・佐々木大光",
@@ -2470,7 +2496,7 @@
       ]
     },
     "ttproject-0730": {
-      date:"2026-07-30", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-07-30", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -2503,7 +2529,7 @@
       notes:[]
     },
     "bachibachi-0801": {
-      date:"2026-08-01", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-08-01", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2528,7 +2554,7 @@
       ]
     },
     "younanishini-0803": {
-      date:"2026-08-03", dow:"月", time:"18:25 – 21:54", cat:"tv", catLabel:"TV",
+      date:"2026-08-03", dow:"月", time:"18:25 – 21:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『YOUは何しに日本へ？＆ニッポン行きたい人応援団』", sp:"合体SP",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2540,7 +2566,7 @@
       ]
     },
     "tt-champions-0805": {
-      date:"2026-08-05", dow:"水", time:"20:10 – 22:24", cat:"tv", catLabel:"TV",
+      date:"2026-08-05", dow:"水", time:"20:10 – 22:24", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球チャンピオンズ横浜』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2564,7 +2590,7 @@
       ]
     },
     "tt-champions-0808": {
-      date:"2026-08-08", dow:"土", time:"18:30 – 20:55", cat:"tv", catLabel:"TV",
+      date:"2026-08-08", dow:"土", time:"18:30 – 20:55", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球チャンピオンズ横浜』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2582,7 +2608,7 @@
       notes:[]
     },
     "tt-champions-0809": {
-      date:"2026-08-09", dow:"日", time:"18:30 – 21:00", cat:"tv", catLabel:"TV",
+      date:"2026-08-09", dow:"日", time:"18:30 – 21:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球チャンピオンズ横浜』", sp:"決勝",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2600,7 +2626,7 @@
       notes:[]
     },
     "pokapoka-0813": {
-      date:"2026-08-13", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-08-13", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・岩﨑大昇",
@@ -2612,7 +2638,7 @@
       ]
     },
     "ttproject-0813": {
-      date:"2026-08-13", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-08-13", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -2624,7 +2650,7 @@
       ]
     },
     "pokapoka-0817": {
-      date:"2026-08-17", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-08-17", dow:"月", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・佐々木大光",
@@ -2651,7 +2677,7 @@
 
     },
     "pokapoka-0820": {
-      date:"2026-08-20", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-08-20", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT（全員）",
@@ -2705,7 +2731,7 @@
       ]
     },
     "battle-0824": {
-      date:"2026-08-24", dow:"月", time:"19:00 – 21:00", cat:"tv", catLabel:"TV",
+      date:"2026-08-24", dow:"月", time:"19:00 – 21:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『真剣遊戯！THEバトルSHOW』", sp:"2時間SP",
       place:"フジテレビ系",
       form:"井上瑞稀（アイドル俳優軍）",
@@ -2718,7 +2744,7 @@
 
     },
     "pokapoka-0827": {
-      date:"2026-08-27", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-08-27", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT（全員）",
@@ -2742,7 +2768,7 @@
       ]
     },
     "bachibachi-0829": {
-      date:"2026-08-29", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-08-29", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2755,7 +2781,7 @@
       ]
     },
     "ttproject-0903": {
-      date:"2026-09-03", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-09-03", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -2764,7 +2790,7 @@
       notes:[]
     },
     "pokapoka-0910": {
-      date:"2026-09-10", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-09-10", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・佐々木大光",
@@ -2776,7 +2802,7 @@
       ]
     },
     "premier-0914": {
-      date:"2026-09-14", dow:"月", time:"26:56 – 27:26", cat:"tv", catLabel:"TV",
+      date:"2026-09-14", dow:"月", time:"26:56 – 27:26", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『プレミアMelodiX!』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2788,7 +2814,7 @@
       ]
     },
     "tetsuko-0915": {
-      date:"2026-09-15", dow:"火", time:"13:00 – 13:30", cat:"tv", catLabel:"TV",
+      date:"2026-09-15", dow:"火", time:"13:00 – 13:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『徹子の部屋』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2801,7 +2827,7 @@
 
     },
     "nazotore-0924": {
-      date:"2026-09-24", dow:"木", time:"21:20 – 22:14", cat:"tv", catLabel:"TV",
+      date:"2026-09-24", dow:"木", time:"21:20 – 22:14", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『ナゾトレMAXXX』", sp:"",
       place:"フジテレビ系",
       form:"猪狩蒼弥・井上瑞稀",
@@ -2814,7 +2840,7 @@
 
     },
     "bachibachi-0926": {
-      date:"2026-09-26", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV",
+      date:"2026-09-26", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -2828,7 +2854,7 @@
       ]
     },
     "tricks-cm": {
-      date:"2026-09-30", dow:"水", time:"放映開始", cat:"tv", catLabel:"TV",
+      date:"2026-09-30", dow:"水", time:"放映開始", cat:"tv", catLabel:"TV", tvtype:"cm",
       title:"『トリックス』CM", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -2840,7 +2866,7 @@
       ]
     },
     "sukuichi-0930": {
-      date:"2026-09-30", dow:"水", time:"23:59 – 24:54", cat:"tv", catLabel:"TV",
+      date:"2026-09-30", dow:"水", time:"23:59 – 24:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『隣のスクイチ』", sp:"",
       place:"日本テレビ系",
       form:"KEY TO LIT",
@@ -2853,7 +2879,7 @@
 
     },
     "pokapoka-1001": {
-      date:"2026-10-01", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-10-01", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・猪狩蒼弥・佐々木大光",
@@ -2889,7 +2915,7 @@
       ]
     },
     "kiteretsu-1005": {
-      date:"2026-10-05", dow:"月", time:"24:45 – 25:15", cat:"tv", catLabel:"TV",
+      date:"2026-10-05", dow:"月", time:"24:45 – 25:15", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2926,7 +2952,7 @@
       ]
     },
     "kiteretsu-1012": {
-      date:"2026-10-12", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-10-12", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"レギュラー初回",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2939,7 +2965,7 @@
       ]
     },
     "bakusho-1017": {
-      date:"2026-10-17", dow:"土", time:"18:30 – 21:00", cat:"tv", catLabel:"TV",
+      date:"2026-10-17", dow:"土", time:"18:30 – 21:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『世界！爆笑おバカ＆爽快映像GP』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -2951,7 +2977,7 @@
       ]
     },
     "kiteretsu-1019": {
-      date:"2026-10-19", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-10-19", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2964,7 +2990,7 @@
       ]
     },
     "kamigyo-1020": {
-      date:"2026-10-20", dow:"火", time:"19:00 – 20:55", cat:"tv", catLabel:"TV",
+      date:"2026-10-20", dow:"火", time:"19:00 – 20:55", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『神業チャレンジ』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -2985,7 +3011,7 @@
       ]
     },
     "pokapoka-1022": {
-      date:"2026-10-22", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-10-22", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・猪狩蒼弥",
@@ -2997,7 +3023,7 @@
       ]
     },
     "ttproject-1022": {
-      date:"2026-10-22", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-10-22", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -3009,7 +3035,7 @@
       ]
     },
     "msta-1023": {
-      date:"2026-10-23", dow:"金", time:"20:00 – 21:48", cat:"tv", catLabel:"TV",
+      date:"2026-10-23", dow:"金", time:"20:00 – 21:48", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『ミュージックステーション』", sp:"40周年SP",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -3033,7 +3059,7 @@
       ]
     },
     "kiteretsu-1026": {
-      date:"2026-10-26", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-10-26", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3046,7 +3072,7 @@
       ]
     },
     "ttproject-1029": {
-      date:"2026-10-29", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-10-29", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -3058,7 +3084,7 @@
       ]
     },
     "kamaitachi-1030": {
-      date:"2026-10-30", dow:"金", time:"21:00 – 21:58", cat:"tv", catLabel:"TV",
+      date:"2026-10-30", dow:"金", time:"21:00 – 21:58", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『かまいたちの瞬間回答！』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -3070,7 +3096,7 @@
       ]
     },
     "kiteretsu-1102": {
-      date:"2026-11-02", dow:"月", time:"24:36 – 25:06", cat:"tv", catLabel:"TV",
+      date:"2026-11-02", dow:"月", time:"24:36 – 25:06", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3088,7 +3114,7 @@
       notes:["11/2 – 11/8 無料配信"]
     },
     "xbyou-1103": {
-      date:"2026-11-03", dow:"火", time:"22:00 – 22:54", cat:"tv", catLabel:"TV",
+      date:"2026-11-03", dow:"火", time:"22:00 – 22:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『X秒後の新世界』", sp:"",
       place:"日本テレビ系",
       form:"岩﨑大昇・井上瑞稀・中村嶺亜",
@@ -3100,7 +3126,7 @@
       ]
     },
     "ttproject-1105": {
-      date:"2026-11-05", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-11-05", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀・中村嶺亜・佐々木大光",
@@ -3112,7 +3138,7 @@
       ]
     },
     "venue101-1107": {
-      date:"2026-11-07", dow:"土", time:"23:00 – 23:30", cat:"tv", catLabel:"TV",
+      date:"2026-11-07", dow:"土", time:"23:00 – 23:30", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『Venue101』", sp:"",
       place:"NHK",
       form:"KEY TO LIT",
@@ -3129,7 +3155,7 @@
       ]
     },
     "cdtv-1109": {
-      date:"2026-11-09", dow:"月", time:"19:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-11-09", dow:"月", time:"19:00 –", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『CDTVライブ！ライブ！』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -3142,7 +3168,7 @@
       ]
     },
     "kiteretsu-1109": {
-      date:"2026-11-09", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-11-09", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3154,7 +3180,7 @@
       ]
     },
     "pokapoka-1112": {
-      date:"2026-11-12", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-11-12", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀・岩﨑大昇",
@@ -3166,7 +3192,7 @@
       ]
     },
     "ttproject-1112": {
-      date:"2026-11-12", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-11-12", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -3344,7 +3370,7 @@
       ]
     },
     "kiteretsu-1116": {
-      date:"2026-11-16", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-11-16", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3370,7 +3396,7 @@
       ]
     },
     "chidorikama-1118": {
-      date:"2026-11-18", dow:"水", time:"19:00 – 21:00", cat:"tv", catLabel:"TV",
+      date:"2026-11-18", dow:"水", time:"19:00 – 21:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『千鳥かまいたちゴールデンアワー』", sp:"",
       place:"日本テレビ系",
       form:"KEY TO LIT",
@@ -3436,7 +3462,7 @@
       ]
     },
     "dokkiri-1121": {
-      date:"2026-11-21", dow:"土", time:"18:30 – 21:00", cat:"tv", catLabel:"TV",
+      date:"2026-11-21", dow:"土", time:"18:30 – 21:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『芸能人が本気で考えた！ドッキリGP』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -3448,7 +3474,7 @@
       ]
     },
     "kiteretsu-1123": {
-      date:"2026-11-23", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-11-23", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3460,7 +3486,7 @@
       ]
     },
     "kiteretsu-1214": {
-      date:"2026-12-14", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV",
+      date:"2026-12-14", dow:"月", time:"24:30 – 25:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル！』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3521,7 +3547,7 @@
       ]
     },
     "pokapoka-1126": {
-      date:"2026-11-26", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV",
+      date:"2026-11-26", dow:"木", time:"11:47 – 13:50", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"poka",
       title:"『ぽかぽか』", sp:"",
       place:"フジテレビ系",
       form:"井上瑞稀",
@@ -3533,7 +3559,7 @@
       ]
     },
     "ttproject-1126": {
-      date:"2026-11-26", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV",
+      date:"2026-11-26", dow:"木", time:"17:20 – 17:45", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀・中村嶺亜",
@@ -3557,7 +3583,7 @@
       ]
     },
     "nazesoko-1126": {
-      date:"2026-11-26", dow:"木", time:"20:30 – 21:54", cat:"tv", catLabel:"TV",
+      date:"2026-11-26", dow:"木", time:"20:30 – 21:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『ナゼそこ？』", sp:"",
       place:"テレビ東京系",
       form:"ゲスト：井上瑞稀",
@@ -3596,7 +3622,7 @@
       ]
     },
     "tt-nippon-1128": {
-      date:"2026-11-28", dow:"土", time:"12:15 – 14:15", cat:"tv", catLabel:"TV",
+      date:"2026-11-28", dow:"土", time:"12:15 – 14:15", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球ニッポン四半世紀ミラクルヒストリー』", sp:"混合団体W杯開幕前日SP",
       place:"テレビ東京系",
       form:"岩﨑大昇・井上瑞稀・中村嶺亜・猪狩蒼弥",
@@ -3605,7 +3631,7 @@
       notes:[]
     },
     "bachibachi-1128": {
-      date:"2026-11-28", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV",
+      date:"2026-11-28", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT",
@@ -3620,7 +3646,7 @@
       ]
     },
     "bachibachi-1205": {
-      date:"2026-12-05", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV",
+      date:"2026-12-05", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
       form:"KEY TO LIT激せま楽屋でラストステージ！ KEY TO LIT 最後の出演回！番組卒業ライブ",
@@ -3636,7 +3662,7 @@
       ]
     },
     "bestartist-1128": {
-      date:"2026-11-28", dow:"土", time:"19:00 – 22:54", cat:"tv", catLabel:"TV",
+      date:"2026-11-28", dow:"土", time:"19:00 – 22:54", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『ベストアーティスト2026』", sp:"",
       place:"日本テレビ系",
       form:"KEY TO LIT",
@@ -3679,7 +3705,7 @@
       ]
     },
     "tt-wc-1129": {
-      date:"2026-11-29", dow:"日", time:"18:30 – 22:54", cat:"tv", catLabel:"TV",
+      date:"2026-11-29", dow:"日", time:"18:30 – 22:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：井上瑞稀・中村嶺亜",
@@ -3688,7 +3714,7 @@
       notes:[]
     },
     "mc-kiteretsu-d1": {
-      date:"2026-11-29", dow:"日", time:"24:10 – 24:25", cat:"tv", catLabel:"TV",
+      date:"2026-11-29", dow:"日", time:"24:10 – 24:25", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『MCキテレツ！卓球キテル？』DAY1", sp:"",
       place:"テレビ東京系",
       form:"MC：KEY TO LIT",
@@ -3725,7 +3751,7 @@
       ]
     },
     "tt-wc-1202": {
-      date:"2026-12-02", dow:"水", time:"18:25 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-02", dow:"水", time:"18:25 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：井上瑞稀・中村嶺亜",
@@ -3737,7 +3763,7 @@
       ]
     },
     "tt-supporter-0725": {
-      date:"2026-07-25", dow:"土", time:"", cat:"tv", catLabel:"TV",
+      date:"2026-07-25", dow:"土", time:"", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『サポーター就任決定✨』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -3749,7 +3775,7 @@
       ]
     },
     "ttproject-1203": {
-      date:"2026-12-03", dow:"木", time:"17:20 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-03", dow:"木", time:"17:20 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球PROJECT2028』", sp:"",
       place:"テレビ東京系",
       form:"井上瑞稀",
@@ -3758,7 +3784,7 @@
       notes:[]
     },
     "tt-wc-1203": {
-      date:"2026-12-03", dow:"木", time:"20:30 –", cat:"tv", catLabel:"TV",
+      date:"2026-12-03", dow:"木", time:"20:30 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球 混合団体ワールドカップ』", sp:"",
       place:"テレビ東京系",
       form:"現地リポート：井上瑞稀・中村嶺亜",
@@ -3822,7 +3848,7 @@
       ]
     },
     "tt-champions-0804": {
-      date:"2026-08-04", dow:"火", time:"19:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-08-04", dow:"火", time:"19:00 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『卓球チャンピオンズ横浜 シングルスNo.1決定戦』", sp:"",
       place:"BSテレビ東京",
       form:"岩﨑大昇・井上瑞稀",
@@ -3858,7 +3884,7 @@
       sourceUrl:""
     },
     "wepon-0815": {
-      date:"2026-08-15", dow:"土", time:"22:55 – 23:00", cat:"tv", catLabel:"TV",
+      date:"2026-08-15", dow:"土", time:"22:55 – 23:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『WEEKLY PING PONG NEWS』", sp:"",
       place:"テレビ東京系",
       form:"岩﨑大昇・井上瑞稀",
@@ -3884,7 +3910,7 @@
       ]
     },
     "cdtv-0101": {
-      date:"2026-01-01", dow:"木", time:"23:45 –", cat:"tv", catLabel:"TV",
+      date:"2026-01-01", dow:"木", time:"23:45 –", cat:"tv", catLabel:"TV", tvtype:"music",
       title:"『CDTVライブ！ライブ！』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -4279,7 +4305,7 @@
       notes:[]
     },
     "eventgo-0202": {
-      date:"2026-02-02", dow:"月", time:"25:38 –", cat:"tv", catLabel:"TV",
+      date:"2026-02-02", dow:"月", time:"25:38 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『イベントGO！』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -4302,7 +4328,7 @@
       ]
     },
     "eventgo-0203": {
-      date:"2026-02-03", dow:"火", time:"26:48 –", cat:"tv", catLabel:"TV",
+      date:"2026-02-03", dow:"火", time:"26:48 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『イベントGO！』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -4327,7 +4353,7 @@
       ]
     },
     "eventgo-0204": {
-      date:"2026-02-04", dow:"水", time:"26:08 –", cat:"tv", catLabel:"TV",
+      date:"2026-02-04", dow:"水", time:"26:08 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『イベントGO！』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -4339,7 +4365,7 @@
       ]
     },
     "eventgo-0205": {
-      date:"2026-02-05", dow:"木", time:"26:44 –", cat:"tv", catLabel:"TV",
+      date:"2026-02-05", dow:"木", time:"26:44 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『イベントGO！』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -4364,7 +4390,7 @@
       ]
     },
     "eventgoplus-0206": {
-      date:"2026-02-06", dow:"金", time:"26:33 –", cat:"tv", catLabel:"TV",
+      date:"2026-02-06", dow:"金", time:"26:33 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『イベントGO！プラス』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -4878,7 +4904,7 @@
       ]
     },
     "battleshow-0328": {
-      date:"2026-03-28", dow:"土", time:"11:00 –", cat:"tv", catLabel:"TV",
+      date:"2026-03-28", dow:"土", time:"11:00 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『真剣遊戯！THEバトルSHOW』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -5467,7 +5493,7 @@
       ]
     },
     "gu-kanshasai-cm": {
-      date:"2026-05-22", dow:"金", time:"放映開始", cat:"tv", catLabel:"TV",
+      date:"2026-05-22", dow:"金", time:"放映開始", cat:"tv", catLabel:"TV", tvtype:"cm",
       title:"『ジーユー感謝祭』CM", sp:"",
       place:"",
       form:"岩﨑大昇・井上瑞稀",
@@ -6361,7 +6387,7 @@
       notes:[]
     },
     "wppn-0822": {
-      date:"2026-08-22", dow:"土", time:"22:55 –", cat:"tv", catLabel:"TV",
+      date:"2026-08-22", dow:"土", time:"22:55 –", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"takkyu",
       title:"『WEEKLY PING PONG NEWS』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -8164,6 +8190,15 @@
         { label:"マーチカンパニー公式X", url:"https://x.com/MerchCompany_jp/status/2127598578260639890", text:"【新写真情報】\n★KEY TO LIT\nシングル「KEY TERUYA2 ～キテルヤツ～」MV&ジャケ写オフショット\n\nファミクラストア(店舗・オンライン)では、12/9(水)より販売いたします。", date:"2026年12月1日" }
       ]
     },
+    "bananasand-1215": {
+      date:"2026-12-15", dow:"火", time:"20:00 – 20:55", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
+      title:"『バナナサンド』", sp:"",
+      place:"TBS系",
+      form:"KEY TO LIT（全員）",
+      status:"ok",
+      meta:"ハモリ我慢",
+      notes:[]
+    },
     "event-apply-deadline": {
       date:"2026-12-15", dow:"火", time:"23:59 締切", cat:"task", catLabel:"タスク", ttype:"other", tphase:"deadline",
       title:"デビューシングル発売記念イベント＆ハイタッチ会 応募締切（23:59まで）", sp:"",
@@ -8298,7 +8333,8 @@
     { label:"ノンストップ！公式X", url:"https://x.com/nonstop_fujitv/status/2130243260086141012", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:09:05+09:00" },
     { label:"めざましテレビ公式X", url:"https://x.com/cx_mezamashi/status/2130244973576757468", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:15:54+09:00" },
     { label:"news every.公式X", url:"https://x.com/ntvnewsevery/status/2130255095518646632", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:56:07+09:00" },
-    { label:"アサデス。公式X", url:"https://x.com/asadesu0600/status/2130226379430240310", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:02:01+09:00" }
+    { label:"アサデス。公式X", url:"https://x.com/asadesu0600/status/2130226379430240310", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:02:01+09:00" },
+    { label:"ジュニア公式TikTok", url:"https://www.tiktok.com/@jr_official_tiktok/video/7716900368143224084", text:"", date:"2026年12月8日", postedAt:"2026-12-08T20:54:39+09:00" }
   ];
 
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
@@ -8776,6 +8812,62 @@
     return !!taskPhases[e.tphase];
   }
 
+  /* テレビサブチップ（2段＋出演形態行）のON/OFF状態。タスクの2段
+     サブタブと同じ考え方で：
+     1段目＝大項目（キー："drama"＝ドラマ／"variety"＝バラエティー／
+     "music"＝歌番組／"cm"＝CM、分類はエントリの tvtype フィールド。
+     tvtype を持たないTVエントリ＝朝の情報番組・スポーツ中継等は、
+     大項目が1つでもONのときは表示されない）、
+     2段目＝バラエティーの小項目（キー："poka"＝ぽかぽか／"bachi"＝
+     バチバチSTAR／"kite"＝キテレツキテル／"takkyu"＝卓球／"other"＝
+     ほか、分類はエントリの tvsub フィールド）。どちらも各チップは
+     独立トグルで、段内は複数ONのときOR絞り込み、全部OFFならその段
+     では絞らない。小項目はバラエティーがONのときだけ有効で、
+     バラエティー以外のエントリには効かない（大項目でドラマ等も
+     選んでいる場合に小項目で消えないようにする）。
+     3行目＝出演形態（キー："solo"＝ソロ／"iwasaki"／"nakamura"／
+     "igari"／"sasaki"／"group"）。雑誌メンバーチップと全く同じ
+     判定・AND結合で、form（出演者）文字列に対して行う。ソロは
+     form が井上瑞稀のみ（他のメンバー姓・KEY TO LIT・全員を
+     含まない）場合に該当する。
+     最終判定は3行のAND。いずれもフィルター専用で、カード・詳細
+     へのバッジ表示はしない。 */
+  var tvTypes = {};
+  function tvTypeActive(){
+    return !!(tvTypes.drama || tvTypes.variety || tvTypes.music || tvTypes.cm);
+  }
+  function tvTypeMatch(e){
+    if (!tvTypeActive()) return true;
+    return !!tvTypes[e.tvtype];
+  }
+  var tvSubs = {};
+  function tvSubActive(){
+    return !!(tvSubs.poka || tvSubs.bachi || tvSubs.kite || tvSubs.takkyu || tvSubs.other);
+  }
+  function tvSubMatch(e){
+    if (!tvSubActive()) return true;
+    if (e.tvtype !== "variety") return true;
+    return !!tvSubs[e.tvsub];
+  }
+  var tvMembers = {};
+  var TV_MEMBER_TESTS = {
+    solo: function(f){ return f.indexOf("井上") !== -1 && f.indexOf("岩﨑") === -1 && f.indexOf("中村") === -1 && f.indexOf("猪狩") === -1 && f.indexOf("佐々木") === -1 && f.indexOf("KEY TO LIT") === -1 && f.indexOf("全員") === -1; },
+    iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    nakamura: function(f){ return f.indexOf("中村") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    igari: function(f){ return f.indexOf("猪狩") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    sasaki: function(f){ return f.indexOf("佐々木") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
+    group: function(f){ return f.indexOf("KEY TO LIT") !== -1 || f.indexOf("全員") !== -1; }
+  };
+  function tvMemberActive(){
+    return Object.keys(TV_MEMBER_TESTS).some(function(k){ return !!tvMembers[k]; });
+  }
+  function tvMemberMatch(e){
+    var f = (e && e.form) || "";
+    return Object.keys(TV_MEMBER_TESTS).every(function(k){
+      return !tvMembers[k] || TV_MEMBER_TESTS[k](f);
+    });
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -9041,6 +9133,9 @@
       /* タスクの2段サブチップ（大項目 ttype／小項目 tphase）で
          絞り込み中は、大項目と小項目のANDで該当するタスクだけ出す */
       if (filter === "task" && (taskTypeActive() || taskPhaseActive())) return taskTypeMatch(e) && taskPhaseMatch(e);
+      /* テレビのサブチップ（大項目 tvtype／バラエティー小項目 tvsub／
+         出演形態）で絞り込み中は、3行のANDで該当するTVだけ出す */
+      if (filter === "tv" && (tvTypeActive() || tvSubActive() || tvMemberActive())) return tvTypeMatch(e) && tvSubMatch(e) && tvMemberMatch(e);
       return true;
     }));
   }
@@ -9070,6 +9165,12 @@
   var taskTypeSubBtns = taskTypeSub ? taskTypeSub.querySelectorAll("button") : [];
   var taskPhaseSub = document.getElementById("taskPhaseFilters");
   var taskPhaseSubBtns = taskPhaseSub ? taskPhaseSub.querySelectorAll("button") : [];
+  var tvTypeSub = document.getElementById("tvTypeFilters");
+  var tvTypeSubBtns = tvTypeSub ? tvTypeSub.querySelectorAll("button") : [];
+  var tvSubSub = document.getElementById("tvSubFilters");
+  var tvSubSubBtns = tvSubSub ? tvSubSub.querySelectorAll("button") : [];
+  var tvMemberBox = document.getElementById("tvMemberFilters");
+  var tvMemberBtns = tvMemberBox ? tvMemberBox.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -9140,6 +9241,29 @@
       taskPhaseSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskPhases[x.getAttribute("data-tphase")] ? "true" : "false"); });
     }
   }
+  /* テレビサブチップ（大項目／バラエティー小項目／出演形態）：
+     大項目行と出演形態行はテレビフィルタ選択中でタグ絞り込み表示・
+     カレンダー日選択表示でないときに出す。小項目行はそれに加えて
+     大項目「バラエティー」がONのときだけ出す（タスクの小項目と
+     同じ扱い）。バラエティーがOFFなら小項目の選択はリセットし、
+     絞り込みが残らないようにする。他のサブチップと同じ独立
+     トグルで、aria-pressed は現在のON/OFF状態をそのまま反映する。 */
+  function syncTvSub(){
+    var show = (filter === "tv" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    if (!tvTypes.variety && tvSubActive()) tvSubs = {};
+    if (tvTypeSub){
+      tvTypeSub.hidden = !show;
+      tvTypeSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", tvTypes[x.getAttribute("data-tvtype")] ? "true" : "false"); });
+    }
+    if (tvSubSub){
+      tvSubSub.hidden = !(show && !!tvTypes.variety);
+      tvSubSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", tvSubs[x.getAttribute("data-tvsub")] ? "true" : "false"); });
+    }
+    if (tvMemberBox){
+      tvMemberBox.hidden = !show;
+      tvMemberBtns.forEach(function(x){ x.setAttribute("aria-pressed", tvMembers[x.getAttribute("data-member")] ? "true" : "false"); });
+    }
+  }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
   function farToggleHTML(){
@@ -9169,6 +9293,7 @@
     syncBlogSub();
     syncGoodsSub();
     syncTaskSub();
+    syncTvSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
        専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
        それ以外では両方とも隠しておく */
@@ -9193,6 +9318,9 @@
       if (goodsSub) goodsSub.hidden = true;
       if (taskTypeSub) taskTypeSub.hidden = true;
       if (taskPhaseSub) taskPhaseSub.hidden = true;
+      if (tvTypeSub) tvTypeSub.hidden = true;
+      if (tvSubSub) tvSubSub.hidden = true;
+      if (tvMemberBox) tvMemberBox.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9995,6 +10123,9 @@
       goodsTypes = {};
       taskTypes = {};
       taskPhases = {};
+      tvTypes = {};
+      tvSubs = {};
+      tvMembers = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -10076,6 +10207,39 @@
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-tphase");
       taskPhases[v] = !taskPhases[v];
+      renderList();
+    });
+  });
+  /* テレビ大項目チップ：各チップ独立トグル（複数ON可）。ONの大項目は
+     ORで絞り込み、全部OFFならTV全件表示に戻る。
+     「バラエティー」をOFFに戻したら小項目の選択もリセットする
+     （小項目の行はバラエティーONのときだけ表示されるため） */
+  tvTypeSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-tvtype");
+      tvTypes[v] = !tvTypes[v];
+      if (v === "variety" && !tvTypes.variety) tvSubs = {};
+      renderList();
+    });
+  });
+  /* テレビ小項目チップ（バラエティーの内訳）：各チップ独立トグル
+     （複数ON可）。ONの小項目はORで絞り込み、全部OFFならバラエティー
+     全件表示に戻る。大項目・出演形態との併用時はANDで効く
+     （renderList→matchingIds 側で判定） */
+  tvSubSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-tvsub");
+      tvSubs[v] = !tvSubs[v];
+      renderList();
+    });
+  });
+  /* テレビ出演形態チップ：雑誌メンバーチップと同じ独立トグル
+     （複数ON可）。ONの条件はすべてANDで絞り込み、全部OFFなら
+     出演形態では絞らない */
+  tvMemberBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-member");
+      tvMembers[v] = !tvMembers[v];
       renderList();
     });
   });
