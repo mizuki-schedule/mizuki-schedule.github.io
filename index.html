@@ -200,6 +200,25 @@
   #taskPhaseFilters button[data-tphase="start"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
   #taskPhaseFilters button[data-tphase="paystart"][aria-pressed="true"]{background:#f7c3dc;border-color:#c24b84;color:#571231;box-shadow:inset 0 0 0 1px #c24b84;}
   #taskPhaseFilters button[data-tphase="touraku"][aria-pressed="true"]{background:#ecd28a;border-color:#96702a;color:#4a3805;box-shadow:inset 0 0 0 1px #96702a;}
+  /* 配信サブチップ（stype）：他カテゴリより一段小さくし、チップごとに薄い色を付ける。
+     OFFは淡色、ONは少し濃く＋濃い枠＋内側シャドウで差を出す（既存の色付きチップと同じ方式）。
+     そのほか（other）はデフォルト（無彩色）のまま。 */
+  #snsSubFilters{gap:4px;}
+  #snsSubFilters button{padding:2px 8px;font-size:9.5px;min-height:24px;line-height:1.4;}
+  #snsSubFilters button[data-stype="radio"]{background:#fdf8e1;border-color:#e8d98a;color:#6b5a00;}
+  #snsSubFilters button[data-stype="live"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
+  #snsSubFilters button[data-stype="sss"]{background:#efe9fa;border-color:#cbbde8;color:#4a3570;}
+  #snsSubFilters button[data-stype="doc"]{background:#f7f0e2;border-color:#ddd0b3;color:#5f4f2e;}
+  #snsSubFilters button[data-stype="youtube"]{background:#fdf1f4;border-color:#f0c3d2;color:#5c2a3a;}
+  #snsSubFilters button[data-stype="shorts"]{background:#fdf0e3;border-color:#f0d0a8;color:#6b4218;}
+  #snsSubFilters button[data-stype="mv"]{background:#eaf2fd;border-color:#bfd4f2;color:#243b5c;}
+  #snsSubFilters button[data-stype="radio"][aria-pressed="true"]{background:#f2df8a;border-color:#b89a2a;color:#4a3d00;box-shadow:inset 0 0 0 1px #b89a2a;}
+  #snsSubFilters button[data-stype="live"][aria-pressed="true"]{background:#f6c6cd;border-color:#b94a5a;color:#4a1220;box-shadow:inset 0 0 0 1px #b94a5a;}
+  #snsSubFilters button[data-stype="sss"][aria-pressed="true"]{background:#cdbcf0;border-color:#6f4fa3;color:#2e1a52;box-shadow:inset 0 0 0 1px #6f4fa3;}
+  #snsSubFilters button[data-stype="doc"][aria-pressed="true"]{background:#e8d9b8;border-color:#a68b4f;color:#3f3312;box-shadow:inset 0 0 0 1px #a68b4f;}
+  #snsSubFilters button[data-stype="youtube"][aria-pressed="true"]{background:#f9c9da;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
+  #snsSubFilters button[data-stype="shorts"][aria-pressed="true"]{background:#f8cf9e;border-color:#c47a24;color:#4d2d08;box-shadow:inset 0 0 0 1px #c47a24;}
+  #snsSubFilters button[data-stype="mv"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
   /* ブログのコラム名ピル（一覧カードのmeta・詳細で共用）：チップと同じ色分け */
   .blog-col{
     display:inline-block;padding:1px 9px;border-radius:999px;
