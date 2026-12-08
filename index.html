@@ -8841,11 +8841,10 @@
       var pastDays = DAYS.filter(function(day){ return day.date <= pastStart; }).slice().reverse();
       pastDays.forEach(function(day){
         var shown = matchingIds(day);
-        if (shown.length === 0){
-          /* Yesterday stays at the top even when the selected category
-             has nothing on it, so the past view keeps its anchor. */
-          if (filter === "all" || day.date !== pastStart) return;
-        }
+        /* 表示エントリが0件の日は、日付見出しごと一切出さない。
+           カテゴリ／雑誌サブ／メンバー等の絞り込み中も同じ原則で、
+           昨日（過去ビューの先頭）でも空の見出しを残さない。 */
+        if (shown.length === 0) return;
         shownCount++;
         entryCount += shown.length;
         html += dayHTML(day, shown, today);
