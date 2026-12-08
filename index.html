@@ -145,6 +145,8 @@
   /* 項目ごとの色：ソロ＝ローズピンク／レポのみ＝ラベンダー紫（表紙✨は金のまま） */
   .mag-sub button[data-mfeature="solo"][aria-pressed="true"]{background:#c2255c;color:#fff;border-color:#c2255c;}
   .mag-sub button[data-mfeature="live"][aria-pressed="true"]{background:#6f4fa3;color:#fff;border-color:#6f4fa3;}
+  /* メンバーチップ行：項目チップのすぐ下に続け、区切り線は重ねない */
+  .mag-sub.mag-members{border-top:none;margin-top:6px;padding-top:0;}
 
   /* ---------- Day blocks ---------- */
   .day{
@@ -577,6 +579,13 @@
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
         <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
         <button type="button" data-mfeature="live" aria-pressed="false">レポのみ</button>
+      </div>
+      <div class="mag-sub mag-members" id="magMemberFilters" role="group" aria-label="雑誌のメンバーで絞り込み" hidden>
+        <button type="button" data-member="iwasaki" aria-pressed="false">岩﨑大昇</button>
+        <button type="button" data-member="nakamura" aria-pressed="false">中村嶺亜</button>
+        <button type="button" data-member="igari" aria-pressed="false">猪狩蒼弥</button>
+        <button type="button" data-member="sasaki" aria-pressed="false">佐々木大光</button>
+        <button type="button" data-member="group" aria-pressed="false">グループ</button>
       </div>
     </div>
 
@@ -8338,6 +8347,30 @@
     if (magFeatures.live && !hasFeature(e, "live")) return false;
     return true;
   }
+  /* 雑誌メンバーチップのON/OFF状態（キー："iwasaki"／"nakamura"／
+     "igari"／"sasaki"／"group"）。項目チップと同じ独立トグルで、
+     複数ONのときはAND絞り込み、全部OFFなら絞り込みなし。
+     判定はエントリの form（出演者）文字列に対して行う：
+     ・各メンバーは姓の含有で判定し、「全員」表記は全員に、
+       「（4人）」表記は佐々木大光を除く4人（岩﨑・中村・猪狩＋瑞稀）に効く
+     ・「グループ」は form に「KEY TO LIT」を含むもの */
+  var magMembers = {};
+  var MAG_MEMBER_TESTS = {
+    iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
+    nakamura: function(f){ return f.indexOf("中村") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
+    igari: function(f){ return f.indexOf("猪狩") !== -1 || f.indexOf("全員") !== -1 || f.indexOf("（4人）") !== -1; },
+    sasaki: function(f){ return f.indexOf("佐々木") !== -1 || f.indexOf("全員") !== -1; },
+    group: function(f){ return f.indexOf("KEY TO LIT") !== -1; }
+  };
+  function magMemberActive(){
+    return Object.keys(MAG_MEMBER_TESTS).some(function(k){ return !!magMembers[k]; });
+  }
+  function magMemberMatch(e){
+    var f = (e && e.form) || "";
+    return Object.keys(MAG_MEMBER_TESTS).every(function(k){
+      return !magMembers[k] || MAG_MEMBER_TESTS[k](f);
+    });
+  }
 
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
@@ -8563,9 +8596,9 @@
       /* タスクは「タスク」フィルターを選んだときだけ出す */
       if(filter === "all") return e.cat !== "task";
       if (e.cat !== filter) return false;
-      /* 雑誌の項目（表紙✨／ソロ／レポのみ）で絞り込み中は、
+      /* 雑誌の項目（表紙✨／ソロ／レポのみ）やメンバーで絞り込み中は、
          ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
-      if (filter === "mag" && magFeatureActive()) return magFeatureMatch(e);
+      if (filter === "mag" && (magFeatureActive() || magMemberActive())) return magFeatureMatch(e) && magMemberMatch(e);
       return true;
     }));
   }
@@ -8581,6 +8614,8 @@
   var schedCal = document.getElementById("schedCal");
   var magSub = document.getElementById("magSubFilters");
   var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
+  var magMemberBox = document.getElementById("magMemberFilters");
+  var magMemberBtns = magMemberBox ? magMemberBox.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -8590,6 +8625,10 @@
     var show = (filter === "mag" && !programFilter && !magFilter && !coverFilter && !cmFilter);
     magSub.hidden = !show;
     magSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", magFeatures[x.getAttribute("data-mfeature")] ? "true" : "false"); });
+    if (magMemberBox){
+      magMemberBox.hidden = !show;
+      magMemberBtns.forEach(function(x){ x.setAttribute("aria-pressed", magMembers[x.getAttribute("data-member")] ? "true" : "false"); });
+    }
   }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
@@ -8616,6 +8655,7 @@
          「今日に戻る」で calSelDate を解除すると、タップ前の
          タブ・絞り込み状態の通常リストに戻る。 */
       if (magSub) magSub.hidden = true;
+      if (magMemberBox) magMemberBox.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9128,6 +9168,7 @@
   function setFeatureFilter(v){
     calSelDate = null;
     magFeatures = {};
+    magMembers = {};
     if (v) magFeatures[v] = true;
     if (v){
       programFilter = null; magFilter = null; coverFilter = false; cmFilter = false;
@@ -9349,6 +9390,7 @@
       coverFilter = false;
       cmFilter = false;
       magFeatures = {};
+      magMembers = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -9363,6 +9405,15 @@
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-mfeature");
       magFeatures[v] = !magFeatures[v];
+      renderList();
+    });
+  });
+  /* 雑誌メンバーチップ：項目チップと同じ独立トグル（複数ON可）。
+     ONのメンバー条件はすべてANDで絞り込み、全部OFFなら雑誌全件表示 */
+  magMemberBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-member");
+      magMembers[v] = !magMembers[v];
       renderList();
     });
   });
