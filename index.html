@@ -8843,7 +8843,6 @@
         + '<button type="button" class="prog-clear" id="clearCalDayBtn">↩ 今日に戻る</button>'
         + '<span class="list-count">' + calIds.length + '件</span></div>';
       if (calIds.length) calHtml += dayHTML(calDay, calIds, calToday);
-      else calHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = calHtml;
       bindDetailButtons(dayList);
       var clearCalBtn = document.getElementById("clearCalDayBtn");
@@ -8867,7 +8866,6 @@
         pCount++;
         pHtml += dayHTML(day, shown, pToday);
       });
-      if (!pCount) pHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = pHtml;
       bindDetailButtons(dayList);
       var clearBtn = document.getElementById("clearProgramBtn");
@@ -8891,7 +8889,6 @@
         mCount++;
         mHtml += dayHTML(day, shown, mToday);
       });
-      if (!mCount) mHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = mHtml;
       bindDetailButtons(dayList);
       var clearMagBtn = document.getElementById("clearMagBtn");
@@ -8915,7 +8912,6 @@
         cCount++;
         cHtml += dayHTML(day, shown, cToday);
       });
-      if (!cCount) cHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = cHtml;
       bindDetailButtons(dayList);
       var clearCoverBtn = document.getElementById("clearCoverBtn");
@@ -8939,7 +8935,6 @@
         cmCount++;
         cmHtml += dayHTML(day, shown, cmToday);
       });
-      if (!cmCount) cmHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = cmHtml;
       bindDetailButtons(dayList);
       var clearCmBtn = document.getElementById("clearCmBtn");
@@ -9055,7 +9050,6 @@
         }
       }
     }
-    if (shownCount === 0) html = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
     pastBtn.textContent = showPast ? "今日に戻る" : "<<<";
