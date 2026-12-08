@@ -441,6 +441,14 @@
     background:#fdf1f3;border:1px solid #f3c3c9;border-radius:999px;
     padding:2px 9px;white-space:nowrap;
   }
+  /* 詳細内の #タグはボタンとして出す：見た目はタグのまま、タップで
+     絞り込めることが分かるよう、影・カーソル・ホバー／押下の反応を付ける */
+  button.ptag{
+    font-family:inherit;min-height:0;line-height:1.5;cursor:pointer;
+    box-shadow:0 1px 3px rgba(142,18,32,.18);
+  }
+  button.ptag:hover{border-color:var(--red-bright);text-decoration:underline;text-underline-offset:3px;}
+  button.ptag:active{filter:brightness(.94);}
   .cover-label{
     font-size:11.5px;font-weight:900;color:#7a5a00;
     background:#fdf3d7;border:1px solid #e0c26a;border-radius:999px;
@@ -2008,7 +2016,7 @@
       date:"2026-04-11", dow:"土", time:"16:00 – 16:30", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
-      form:"岩﨑大昇・井上瑞稀・中村嶺亜・佐々木大光",
+      form:"KEY TO LIT",
       status:"ok",
       meta:"",
       notes:[],
@@ -3636,7 +3644,7 @@
       date:"2026-11-28", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
-      form:"岩﨑大昇・井上瑞稀・中村嶺亜・猪狩蒼弥",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"",
       notes:[],
@@ -3651,7 +3659,7 @@
       date:"2026-12-05", dow:"土", time:"16:00 – 16:29", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"bachi",
       title:"『バチバチSTAR』", sp:"",
       place:"テレビ朝日系",
-      form:"KEY TO LIT激せま楽屋でラストステージ！ KEY TO LIT 最後の出演回！番組卒業ライブ",
+      form:"KEY TO LIT（4人）",
       status:"ok",
       meta:"KEY TO LIT 最後の出演回・番組卒業ライブ",
       notes:[],
@@ -8594,7 +8602,7 @@
     if (!e || e.cat !== "tv") return "";
     var name = programName(e);
     if (!REGULAR_PROGRAMS[name]) return "";
-    return '<span class="ptag" data-program="'+esc(name)+'" title="'+esc(name)+' の一覧を見る">#'+esc(name)+'</span>';
+    return '<button type="button" class="ptag" data-program="'+esc(name)+'" title="'+esc(name)+' で絞り込む" aria-label="'+esc(name)+' で絞り込む">#'+esc(name)+'</button>';
   }
   var programFilter = null;
 
@@ -8624,7 +8632,7 @@
     if (!e || e.cat !== "mag") return "";
     var name = magName(e);
     if (!name || !MAG_TAGS[name]) return "";
-    return '<span class="ptag" data-mag="'+esc(name)+'" title="'+esc(name)+' の一覧を見る">#'+esc(name)+'</span>';
+    return '<button type="button" class="ptag" data-mag="'+esc(name)+'" title="'+esc(name)+' で絞り込む" aria-label="'+esc(name)+' で絞り込む">#'+esc(name)+'</button>';
   }
   var magFilter = null;
 
@@ -8648,7 +8656,7 @@
     return entryFeatures(e).map(function(v){
       var label = FEATURE_LABELS[v];
       if (!label) return "";
-      return '<span class="ptag feat-'+esc(v)+'" data-feature="'+esc(v)+'" title="'+esc(label)+' の雑誌だけを見る">'+esc(label)+'</span>';
+      return '<button type="button" class="ptag feat-'+esc(v)+'" data-feature="'+esc(v)+'" title="'+esc(label)+' の雑誌だけを見る" aria-label="'+esc(label)+' の雑誌だけを見る">'+esc(label)+'</button>';
     }).join("");
   }
   /* 一覧カード用：タグ並びの先頭に「表紙✨」バッジ（金系）を出し、
@@ -8882,7 +8890,7 @@
   }
   function coverTagHTML(e){
     if (!isCover(e)) return "";
-    return '<span class="ptag" data-cover="1" title="表紙 の一覧を見る">#表紙</span>';
+    return '<button type="button" class="ptag" data-cover="1" title="表紙 で絞り込む" aria-label="表紙 で絞り込む">#表紙</button>';
   }
   var coverFilter = false;
 
@@ -8895,7 +8903,7 @@
   }
   function cmTagHTML(e){
     if (!isCM(e)) return "";
-    return '<span class="ptag" data-cm="1" title="CM の一覧を見る">#CM</span>';
+    return '<button type="button" class="ptag" data-cm="1" title="CM で絞り込む" aria-label="CM で絞り込む">#CM</button>';
   }
   var cmFilter = false;
 
@@ -9348,18 +9356,19 @@
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
       var pToday = todayStr();
-      var pHtml = '<div class="prog-bar"><h2>#'+esc(programFilter)+'</h2>'
-        + '<button type="button" class="prog-clear" id="clearProgramBtn">✕ 解除</button></div>';
-      var pCount = 0;
+      var pDays = "", pCount = 0;
       DAYS.forEach(function(day){
         var shown = sortDayIds(day.ids.filter(function(id){
           var e = ENTRIES[id];
           return e && e.cat === "tv" && programName(e) === programFilter;
         }));
         if (!shown.length) return;
-        pCount++;
-        pHtml += dayHTML(day, shown, pToday);
+        pCount += shown.length;
+        pDays += dayHTML(day, shown, pToday);
       });
+      var pHtml = '<div class="prog-bar"><h2>#'+esc(programFilter)+' で絞り込み中</h2>'
+        + '<button type="button" class="prog-clear" id="clearProgramBtn">✕ 解除</button>'
+        + '<span class="list-count">' + pCount + '件</span></div>' + pDays;
       dayList.innerHTML = pHtml;
       bindDetailButtons(dayList);
       var clearBtn = document.getElementById("clearProgramBtn");
@@ -9371,18 +9380,19 @@
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
       var mToday = todayStr();
-      var mHtml = '<div class="prog-bar"><h2>#'+esc(magFilter)+'</h2>'
-        + '<button type="button" class="prog-clear" id="clearMagBtn">✕ 解除</button></div>';
-      var mCount = 0;
+      var mDays = "", mCount = 0;
       DAYS.forEach(function(day){
         var shown = sortDayIds(day.ids.filter(function(id){
           var e = ENTRIES[id];
           return e && e.cat === "mag" && magName(e) === magFilter;
         }));
         if (!shown.length) return;
-        mCount++;
-        mHtml += dayHTML(day, shown, mToday);
+        mCount += shown.length;
+        mDays += dayHTML(day, shown, mToday);
       });
+      var mHtml = '<div class="prog-bar"><h2>#'+esc(magFilter)+' で絞り込み中</h2>'
+        + '<button type="button" class="prog-clear" id="clearMagBtn">✕ 解除</button>'
+        + '<span class="list-count">' + mCount + '件</span></div>' + mDays;
       dayList.innerHTML = mHtml;
       bindDetailButtons(dayList);
       var clearMagBtn = document.getElementById("clearMagBtn");
@@ -9394,18 +9404,19 @@
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
       var cToday = todayStr();
-      var cHtml = '<div class="prog-bar"><h2>#表紙</h2>'
-        + '<button type="button" class="prog-clear" id="clearCoverBtn">✕ 解除</button></div>';
-      var cCount = 0;
+      var cDays = "", cCount = 0;
       DAYS.forEach(function(day){
         var shown = sortDayIds(day.ids.filter(function(id){
           var e = ENTRIES[id];
           return e && isCover(e);
         }));
         if (!shown.length) return;
-        cCount++;
-        cHtml += dayHTML(day, shown, cToday);
+        cCount += shown.length;
+        cDays += dayHTML(day, shown, cToday);
       });
+      var cHtml = '<div class="prog-bar"><h2>#表紙 で絞り込み中</h2>'
+        + '<button type="button" class="prog-clear" id="clearCoverBtn">✕ 解除</button>'
+        + '<span class="list-count">' + cCount + '件</span></div>' + cDays;
       dayList.innerHTML = cHtml;
       bindDetailButtons(dayList);
       var clearCoverBtn = document.getElementById("clearCoverBtn");
@@ -9417,18 +9428,19 @@
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
       var cmToday = todayStr();
-      var cmHtml = '<div class="prog-bar"><h2>#CM</h2>'
-        + '<button type="button" class="prog-clear" id="clearCmBtn">✕ 解除</button></div>';
-      var cmCount = 0;
+      var cmDays = "", cmCount = 0;
       DAYS.forEach(function(day){
         var shown = sortDayIds(day.ids.filter(function(id){
           var e = ENTRIES[id];
           return e && isCM(e);
         }));
         if (!shown.length) return;
-        cmCount++;
-        cmHtml += dayHTML(day, shown, cmToday);
+        cmCount += shown.length;
+        cmDays += dayHTML(day, shown, cmToday);
       });
+      var cmHtml = '<div class="prog-bar"><h2>#CM で絞り込み中</h2>'
+        + '<button type="button" class="prog-clear" id="clearCmBtn">✕ 解除</button>'
+        + '<span class="list-count">' + cmCount + '件</span></div>' + cmDays;
       dayList.innerHTML = cmHtml;
       bindDetailButtons(dayList);
       var clearCmBtn = document.getElementById("clearCmBtn");
@@ -9871,12 +9883,14 @@
   function setProgramFilter(name){
     calSelDate = null;
     programFilter = name || null;
-    if (programFilter){ magFilter = null; coverFilter = false; cmFilter = false; }
     if (programFilter){
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
-    } else {
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+      magFilter = null; coverFilter = false; cmFilter = false;
+      /* 番組タグでの絞り込み中はTVタブに切り替える。TVのサブ絞り込みは
+         解除しておき、タグ解除後は素のTV一覧に戻るようにする */
+      filter = "tv";
+      tvTypes = {}; tvSubs = {}; tvMembers = {};
     }
+    filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail();
     renderList();
     window.scrollTo(0,0);
@@ -9886,12 +9900,14 @@
   function setMagFilter(name){
     calSelDate = null;
     magFilter = name || null;
-    if (magFilter){ programFilter = null; coverFilter = false; cmFilter = false; }
     if (magFilter){
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
-    } else {
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+      programFilter = null; coverFilter = false; cmFilter = false;
+      /* 誌名タグでの絞り込み中は雑誌タブに切り替える。雑誌のサブ絞り込みは
+         解除しておき、タグ解除後は素の雑誌一覧に戻るようにする */
+      filter = "mag";
+      magFeatures = {}; magMembers = {};
     }
+    filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail();
     renderList();
     window.scrollTo(0,0);
@@ -9919,12 +9935,13 @@
   function setCoverFilter(on){
     calSelDate = null;
     coverFilter = !!on;
-    if (coverFilter){ programFilter = null; magFilter = null; cmFilter = false; }
     if (coverFilter){
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
-    } else {
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+      programFilter = null; magFilter = null; cmFilter = false;
+      /* #表紙タグでの絞り込み中は雑誌タブに切り替える（誌名タグと同じ扱い） */
+      filter = "mag";
+      magFeatures = {}; magMembers = {};
     }
+    filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail();
     renderList();
     window.scrollTo(0,0);
@@ -9935,12 +9952,13 @@
   function setCmFilter(on){
     calSelDate = null;
     cmFilter = !!on;
-    if (cmFilter){ programFilter = null; magFilter = null; coverFilter = false; }
     if (cmFilter){
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
-    } else {
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
+      programFilter = null; magFilter = null; coverFilter = false;
+      /* #CMタグでの絞り込み中はTVタブに切り替える（番組タグと同じ扱い） */
+      filter = "tv";
+      tvTypes = {}; tvSubs = {}; tvMembers = {};
     }
+    filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail();
     renderList();
     window.scrollTo(0,0);
