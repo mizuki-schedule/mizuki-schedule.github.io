@@ -1923,13 +1923,13 @@
       ]
     },
     "gypsy-tokyo": {
-      date:"2026-05-06", dateEnd:"2026-05-24", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場", gtype:"stage",
+      date:"2026-05-06", dateEnd:"2026-05-24", dow:"水", time:"5/6 – 5/24", cat:"genba", catLabel:"現場", gtype:"stage", shows:20,
       title:"Musical『GYPSY』東京公演", sp:"",
       place:"日本青年館ホール",
       form:"井上瑞稀（タルサ役）",
       status:"ok",
       meta:"井上瑞稀（タルサ役）",
-      notes:["休演日：5/8・5/14・5/18"],
+      notes:["公演日程：5/6 18:00｜5/7 13:00｜5/9 12:30・17:30｜5/10 12:30｜5/11 13:00｜5/12 13:00｜5/13 13:00｜5/15 13:00｜5/16 12:30・17:30（貸切）｜5/17 12:30｜5/19 13:00｜5/20 13:00・18:00｜5/21 13:00（貸切）｜5/22 13:00｜5/23 12:30・17:30｜5/24 12:30","休演日：5/8・5/14・5/18"],
       posts:[
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2052009373627830512", text:"", date:"" },
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2051896946080743425", text:"", date:"" },
@@ -1994,26 +1994,26 @@
       ]
     },
     "gypsy-aichi": {
-      date:"2026-06-05", dateEnd:"2026-06-07", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場", gtype:"stage",
+      date:"2026-06-05", dateEnd:"2026-06-07", dow:"金", time:"6/5 – 6/7", cat:"genba", catLabel:"現場", gtype:"stage", shows:4,
       title:"Musical『GYPSY』愛知公演", sp:"",
       place:"刈谷市総合文化センターアイリス 大ホール",
       form:"井上瑞稀（タルサ役）",
       status:"ok",
       meta:"井上瑞稀（タルサ役）",
-      notes:[],
+      notes:["公演日程：6/5 18:30｜6/6 12:30・18:30｜6/7 12:30"],
       posts:[
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2062795477528281369", text:"", date:"" },
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2063841190727008458", text:"", date:"" }
       ]
     },
     "gypsy-fukuoka": {
-      date:"2026-06-12", dateEnd:"2026-06-14", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場", gtype:"stage",
+      date:"2026-06-12", dateEnd:"2026-06-14", dow:"金", time:"6/12 – 6/14", cat:"genba", catLabel:"現場", gtype:"stage", shows:4,
       title:"Musical『GYPSY』福岡公演", sp:"",
       place:"キャナルシティ劇場",
       form:"井上瑞稀（タルサ役）",
       status:"ok",
       meta:"井上瑞稀（タルサ役）",
-      notes:[],
+      notes:["公演日程：6/12 18:30｜6/13 12:30・17:30｜6/14 12:30"],
       posts:[
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2065340984628789459", text:"", date:"" },
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2066677324368728485", text:"", date:"" }
@@ -2033,13 +2033,13 @@
       ]
     },
     "gypsy-osaka": {
-      date:"2026-06-19", dateEnd:"2026-06-23", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場", gtype:"stage",
+      date:"2026-06-19", dateEnd:"2026-06-23", dow:"金", time:"6/19 – 6/23", cat:"genba", catLabel:"現場", gtype:"stage", shows:6,
       title:"Musical『GYPSY』大阪公演", sp:"",
       place:"森ノ宮ピロティホール",
       form:"井上瑞稀（タルサ役）",
       status:"ok",
       meta:"井上瑞稀（タルサ役）",
-      notes:["6/23 千秋楽"],
+      notes:["公演日程：6/19 12:30｜6/20 12:30・17:30｜6/21 12:30｜6/22 12:30｜6/23 12:30","6/23 千秋楽"],
       posts:[
         { label:"ジュニア公式X", url:"https://x.com/jr_official_X/status/2069404975181213988", text:"", date:"" },
         { label:"Musical『GYPSY』公式X", url:"https://x.com/rose2026jp/status/2068934893737001229", text:"", date:"" },
@@ -8794,6 +8794,22 @@
     return '<div class="far-toggle"><button type="button" class="far-btn js-far-toggle" aria-expanded="'+(showFar ? "true" : "false")+'">'
       + (showFar ? "さらに先を閉じる" : "さらに先を確認") + '</button></div>';
   }
+  /* 公演数の数え方：ライブは time に含まれる開始時刻（HH:MM）の
+     個数（"12:30 / 17:30"＝2公演、"18:00 –"＝1公演）、舞台は
+     shows フィールドの値（公式公演表で確認した公演数）、
+     ほか（gtype:"other"）は公演数に数えない */
+  function showsOf(e){
+    if (!e || e.cat !== "genba") return 0;
+    if (e.gtype === "live"){
+      var m = String(e.time || "").match(/\d{1,2}:\d{2}/g);
+      return m ? m.length : 0;
+    }
+    if (e.gtype === "stage") return e.shows || 0;
+    return 0;
+  }
+  function isPerfEntry(e){
+    return !!e && e.cat === "genba" && (e.gtype === "live" || e.gtype === "stage");
+  }
   function renderList(){
     syncMagSub();
     syncGenbaSub();
@@ -8972,7 +8988,7 @@
     var startDate = today;
     var pastStart = yesterdayStr();
     var html = "";
-    var hasPast = false, shownCount = 0, entryCount = 0;
+    var hasPast = false, shownCount = 0, entryCount = 0, showTotal = 0, hasPerf = false;
     if (showPast){
       var pastDays = DAYS.filter(function(day){ return day.date <= pastStart; }).slice().reverse();
       pastDays.forEach(function(day){
@@ -8983,6 +8999,11 @@
         if (shown.length === 0) return;
         shownCount++;
         entryCount += shown.length;
+        shown.forEach(function(id){
+          var pe = ENTRIES[id];
+          showTotal += showsOf(pe);
+          if (isPerfEntry(pe)) hasPerf = true;
+        });
         html += dayHTML(day, shown, today);
       });
     } else {
@@ -8990,7 +9011,7 @@
          「さらに先を確認」ボタンで開閉できる折りたたみに分ける
          （期間テキストは出さない）。過去ビューは従来どおり全件。 */
       var farLimit = addDaysStr(today, 29);
-      var nearHtml = "", farHtml = "", farCount = 0, farEntryCount = 0;
+      var nearHtml = "", farHtml = "", farCount = 0, farEntryCount = 0, farShowTotal = 0, farHasPerf = false;
       DAYS.forEach(function(day){
         var shown = matchingIds(day);
         if (day.date < startDate){
@@ -9005,11 +9026,21 @@
         if (day.date > farLimit){
           farCount++;
           farEntryCount += shown.length;
+          shown.forEach(function(id){
+            var pe = ENTRIES[id];
+            farShowTotal += showsOf(pe);
+            if (isPerfEntry(pe)) farHasPerf = true;
+          });
           farHtml += dayHTML(day, shown, today);
           return;
         }
         shownCount++;
         entryCount += shown.length;
+        shown.forEach(function(id){
+          var pe = ENTRIES[id];
+          showTotal += showsOf(pe);
+          if (isPerfEntry(pe)) hasPerf = true;
+        });
         nearHtml += dayHTML(day, shown, today);
       });
       html = nearHtml;
@@ -9018,6 +9049,8 @@
         html += farToggleHTML();
         if (showFar){
           entryCount += farEntryCount;
+          showTotal += farShowTotal;
+          if (farHasPerf) hasPerf = true;
           html += farHtml + farToggleHTML();
         }
       }
@@ -9028,7 +9061,11 @@
     pastBtn.textContent = showPast ? "今日に戻る" : "<<<";
     /* ボタン行の右端に、現在表示中のエントリ件数を出す。
        ただし「すべて」タブでは件数を出さない（通常表示・過去表示とも）。
-       カテゴリ絞り込み時だけ従来どおり表示する。 */
+       カテゴリ絞り込み時だけ従来どおり表示する。
+       現場タブでライブ／舞台が1件でも表示中なら、ライブ・舞台は
+       1項目に複数公演が集約されているため「○公演／○件」の形にする
+       （公演＝表示中ライブ＋舞台の公演数合計）。ほかのみ表示のときは
+       従来どおり「○件」だけ。 */
     var pastCountEl = document.getElementById("pastCount");
     if (pastCountEl){
       if (filter === "all"){
@@ -9036,7 +9073,9 @@
         pastCountEl.style.display = "none";
       } else {
         pastCountEl.style.display = "";
-        pastCountEl.textContent = entryCount + "件";
+        pastCountEl.textContent = (filter === "genba" && hasPerf)
+          ? showTotal + "公演／" + entryCount + "件"
+          : entryCount + "件";
       }
     }
     /* 通常一覧の操作行は「<<<」ボタンだけ。過去があるとき
