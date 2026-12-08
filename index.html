@@ -610,6 +610,16 @@
         <button type="button" data-gtype="stage" aria-pressed="false">舞台</button>
         <button type="button" data-gtype="other" aria-pressed="false">ほか</button>
       </div>
+      <div class="mag-sub" id="snsSubFilters" role="group" aria-label="配信の種別で絞り込み" hidden>
+        <button type="button" data-stype="youtube" aria-pressed="false">YouTube</button>
+        <button type="button" data-stype="shorts" aria-pressed="false">ショート</button>
+        <button type="button" data-stype="live" aria-pressed="false">生配信</button>
+        <button type="button" data-stype="sss" aria-pressed="false">SSS</button>
+        <button type="button" data-stype="mv" aria-pressed="false">MV/performance</button>
+        <button type="button" data-stype="doc" aria-pressed="false">ドキュメンタリー</button>
+        <button type="button" data-stype="radio" aria-pressed="false">ラジオ</button>
+        <button type="button" data-stype="other" aria-pressed="false">そのほか</button>
+      </div>
     </div>
 
     <div id="pastBar" hidden>
@@ -990,7 +1000,7 @@
       ]
     },
     "shibuya-ad-1201": {
-      date:"2026-12-01", dateEnd:"2026-12-14", dow:"火", time:"掲出開始", cat:"sns", catLabel:"配信",
+      date:"2026-12-01", dateEnd:"2026-12-14", dow:"火", time:"掲出開始", cat:"sns", catLabel:"配信", stype:"other",
       title:"『KEY TERUYA2 〜キテルヤツ〜』渋谷広告掲出", sp:"",
       place:"渋谷（全10か所11面）",
       form:"KEY TO LIT",
@@ -1128,7 +1138,7 @@
       ]
     },
     "starsong-s4-8": {
-      date:"2026-12-03", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-12-03", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season4』第8回", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT",
@@ -1312,7 +1322,7 @@
       ]
     },
     "spark-doc-20270210": {
-      date:"2027-02-10", dow:"水", time:"配信開始", cat:"sns", catLabel:"配信",
+      date:"2027-02-10", dow:"水", time:"配信開始", cat:"sns", catLabel:"配信", stype:"doc",
       title:"『SPARK KEY TO LIT デビューまでのキセキ』", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT（5人）・初の単独ドキュメンタリー",
@@ -1474,7 +1484,7 @@
       ]
     },
     "annx-1218": {
-      date:"2026-12-18", dow:"金", time:"24:00 – 25:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-18", dow:"金", time:"24:00 – 25:00", cat:"sns", catLabel:"配信", stype:"radio",
       title:"『KEY TO LITのオールナイトニッポンX（クロス）』", sp:"",
       place:"ニッポン放送・STVラジオ",
       form:"KEY TO LIT",
@@ -1899,7 +1909,7 @@
       ]
     },
     "starsong-s3-04": {
-      date:"2026-04-30", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-04-30", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season3』第4回", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT",
@@ -1911,7 +1921,7 @@
       ]
     },
     "fc-live-0506": {
-      date:"2026-05-06", dow:"水", time:"22:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-05-06", dow:"水", time:"22:00 –", cat:"sns", catLabel:"配信", stype:"live",
       title:"FAMILY CLUB online生配信『1日遅れのこどもの日！僕たちこんなに大KEYくなLITました』", sp:"",
       place:"FAMILY CLUB online",
       form:"KEY TO LIT（全員）",
@@ -2252,7 +2262,7 @@
 
     },
     "starsong-s3-10": {
-      date:"2026-07-23", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-07-23", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season3』第10回", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT",
@@ -2391,7 +2401,7 @@
       ]
     },
     "starsong-s3-11": {
-      date:"2026-08-06", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-08-06", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season3』第11回", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT",
@@ -2476,7 +2486,7 @@
       ]
     },
     "zojoji-0817": {
-      date:"2026-08-17", dow:"月", time:"FC限定イベント", cat:"sns", catLabel:"配信",
+      date:"2026-08-17", dow:"月", time:"FC限定イベント", cat:"sns", catLabel:"配信", stype:"live",
       title:"『KEY 2 LIGHT』MV公開収録イベント", sp:"",
       place:"大本山増上寺",
       form:"FC会員限定",
@@ -2812,7 +2822,7 @@
       notes:[]
     },
     "starsong-s4-4": {
-      date:"2026-10-22", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-10-22", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season4』第4回", sp:"",
       place:"Prime Video",
       form:"KEY TO LIT",
@@ -2860,7 +2870,7 @@
       ]
     },
     "mv-1023": {
-      date:"2026-10-23", dow:"金", time:"22:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-10-23", dow:"金", time:"22:00 –", cat:"sns", catLabel:"配信", stype:"mv",
       title:"『KEY TERUYA2 〜キテルヤツ〜』MV公開", sp:"",
       place:"YouTube",
       form:"KEY TO LIT公式YouTube",
@@ -2918,7 +2928,7 @@
       notes:[]
     },
     "otonanajimi-1102": {
-      date:"2026-11-02", dow:"月", time:"配信開始", cat:"sns", catLabel:"配信",
+      date:"2026-11-02", dow:"月", time:"配信開始", cat:"sns", catLabel:"配信", stype:"other",
       title:"映画『おとななじみ』ABEMA配信", sp:"",
       place:"ABEMA",
       form:"W主演：井上瑞稀・久間田琳加",
@@ -3014,7 +3024,7 @@
       notes:[]
     },
     "anan-award-2026": {
-      date:"2026-11-14", dow:"土", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-11-14", dow:"土", time:"", cat:"sns", catLabel:"配信", stype:"live",
       title:"『anan AWARD 2026』", sp:"",
       place:"",
       form:"ニューヒーロー部門受賞",
@@ -3743,7 +3753,7 @@
       notes:[]
     },
     "yts-0104": {
-      date:"2026-01-04", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-04", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【謹賀新年🎍】ゆるっと書き初め✍️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3752,7 +3762,7 @@
       video:"https://www.youtube.com/shorts/gPKNPAhEd5U"
     },
     "yt-0104": {
-      date:"2026-01-04", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-04", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【謹賀新年🎍】今年の誓いを書き初め！", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3803,7 +3813,7 @@
       notes:[]
     },
     "yts-0111": {
-      date:"2026-01-11", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-11", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【瑞稀大食いへの道🐿️ 北海道編】大昇と大光と…たこ🐙？", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3812,7 +3822,7 @@
       video:"https://www.youtube.com/shorts/rogbpYGGnpk"
     },
     "yt-0111": {
-      date:"2026-01-11", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-11", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【瑞稀大食いへの道🐿️ 北海道編】回転寿司リベンジ！限界突破なるか🍣", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3863,7 +3873,7 @@
       notes:[]
     },
     "yts-0118": {
-      date:"2026-01-18", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-18", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【北海道ドライブ旅】後部座席はぎゅうぎゅう🐮", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3872,7 +3882,7 @@
       video:"https://www.youtube.com/shorts/Qrb-2Ix03FM"
     },
     "yt-0118": {
-      date:"2026-01-18", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-18", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【北海道ドライブ旅🚗】サムネ撮りまくりSP!!🎉", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3915,7 +3925,7 @@
       ]
     },
     "starsong-s2-9": {
-      date:"2026-01-22", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-01-22", dow:"木", time:"16:00 –", cat:"sns", catLabel:"配信", stype:"sss",
       title:"『Star Song Special Season2』第9回", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -3981,7 +3991,7 @@
       notes:[]
     },
     "yts-0125": {
-      date:"2026-01-25", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-25", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【利き牛乳】みんな牛乳飲んでる🥛？", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -3990,7 +4000,7 @@
       video:"https://www.youtube.com/shorts/u3F1j99J3Ak"
     },
     "yt-0125": {
-      date:"2026-01-25", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-01-25", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【利き牛乳】味の違いがわかる男になるぞ🐮", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4089,7 +4099,7 @@
       notes:[]
     },
     "yts-0201": {
-      date:"2026-02-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【絶景温泉deいい湯だな】悶絶足ツボ屋さんオープン🐈‍⬛🐾", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4098,7 +4108,7 @@
       video:"https://www.youtube.com/shorts/ADmmJoFtA1s"
     },
     "yt-0201": {
-      date:"2026-02-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【絶景温泉deいい湯だな】湯ったり温泉トーク♨️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4223,7 +4233,7 @@
       notes:[]
     },
     "yt-0208": {
-      date:"2026-02-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【瑞稀王決定戦👑】本当の瑞稀を魅せてやる🐿️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4235,7 +4245,7 @@
       video:"https://www.youtube.com/watch?v=mWMC-kRc1po"
     },
     "yts-0208": {
-      date:"2026-02-08", dow:"日", time:"20:20", cat:"sns", catLabel:"配信",
+      date:"2026-02-08", dow:"日", time:"20:20", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【瑞稀王】なぜこうなったか…本編見てね🐿️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4310,7 +4320,7 @@
       notes:[]
     },
     "yts-0215": {
-      date:"2026-02-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【バレンタイン🍫】控え室の3人は…？れあたい対決もチラ見せ👀", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4319,7 +4329,7 @@
       video:"https://www.youtube.com/shorts/fMGyO9hNoXM"
     },
     "yt-0215": {
-      date:"2026-02-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【バレンタイン料理対決🍫】Les Cacaos REIA VS デスショコラティエタイコー", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4383,7 +4393,7 @@
       ]
     },
     "yt-0222": {
-      date:"2026-02-22", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-02-22", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"mv",
       title:"KEY TO LIT【華麗なる逆襲(SMAP)】Arena Tour 2025 WAKE UP THE FOOL より", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4485,7 +4495,7 @@
       notes:[]
     },
     "yts-0301": {
-      date:"2026-03-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【真冬のお化け屋敷🏮】こんなガリさん…見たことない！", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4494,7 +4504,7 @@
       video:"https://www.youtube.com/shorts/npHkirbwnBg"
     },
     "yt-0301": {
-      date:"2026-03-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【真冬のお化け屋敷🏮】ポップでプリティな肝試し👻", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4567,7 +4577,7 @@
       notes:[]
     },
     "yt-0308": {
-      date:"2026-03-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"mv",
       title:"KEY TO LIT【Burn Down】Arena Tour 2025 WAKE UP THE FOOL より", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4606,7 +4616,7 @@
       notes:[]
     },
     "yts-0315": {
-      date:"2026-03-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【卒アル大公開📗】小学生の時から嶺亜節が炸裂⚡️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4615,7 +4625,7 @@
       video:"https://www.youtube.com/shorts/aHFITWMNNGY"
     },
     "yt-0315": {
-      date:"2026-03-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【卒アル大公開📗】幼稚園から高校までのお宝写真😍", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4666,7 +4676,7 @@
       ]
     },
     "yts-0322": {
-      date:"2026-03-22", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-22", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【愛が試される】大光は正解できるのか🤔 〜KEY TO LIT王〜", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4675,7 +4685,7 @@
       video:"https://www.youtube.com/shorts/w0Et0KWlb24"
     },
     "yt-0322": {
-      date:"2026-03-22", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-22", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【ドッキリ企画】愛すべき男・大光の勇姿をご覧あれ✨ 〜KEY TO LIT王〜", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4737,7 +4747,7 @@
       notes:[]
     },
     "yts-0329": {
-      date:"2026-03-29", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-29", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【Formal Style】スーツでキメてみた👔", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4746,7 +4756,7 @@
       video:"https://www.youtube.com/shorts/1AJ-MKkpszk"
     },
     "yt-0329": {
-      date:"2026-03-29", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-03-29", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【もしも新入社員だったら🌸】ビジネスマナークイズ！シゴでき社員？ダメ社員？👨🏻‍💼", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4797,7 +4807,7 @@
       notes:[]
     },
     "yts-0405": {
-      date:"2026-04-05", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-05", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【嶺亜誕生日🎂】こんな姿見たことない!!!!!", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4806,7 +4816,7 @@
       video:"https://www.youtube.com/shorts/DzUH0NQcw3I"
     },
     "yt-0405": {
-      date:"2026-04-05", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-05", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【嶺亜の誕生日プレゼントを買いに行こう！】STAR WARS祭り！🎉", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4858,7 +4868,7 @@
       ]
     },
     "yts-0412": {
-      date:"2026-04-12", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-12", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【㊗️座長大光】ダッドシューズ2026の稽古場に差し入れ選手権🎉", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4867,7 +4877,7 @@
       video:"https://www.youtube.com/shorts/vqpJKcyE37w"
     },
     "yt-0412": {
-      date:"2026-04-12", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-12", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【差し入れ王決定戦！】ダッドシューズ2026公演記念！🎉", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4906,7 +4916,7 @@
       notes:[]
     },
     "yts-0419": {
-      date:"2026-04-19", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-19", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【嶺亜の初個展】ReBELiUMに行ってきた🎨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4915,7 +4925,7 @@
       video:"https://www.youtube.com/shorts/GnJteR_zxg8"
     },
     "yt-0419": {
-      date:"2026-04-19", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-19", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【初個展ReBELiUM🎨】嶺亜の脳内を旅する空間", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4935,7 +4945,7 @@
       notes:[]
     },
     "yts-0420": {
-      date:"2026-04-20", dow:"月", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-20", dow:"月", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【THE 赤面させまSHOW！】照れたら速攻冷やします💨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -4944,7 +4954,7 @@
       video:"https://www.youtube.com/shorts/0G3fuTQrHEw"
     },
     "yt-0420": {
-      date:"2026-04-20", dow:"月", time:"19:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-20", dow:"月", time:"19:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【THE 赤面させまSHOW！】大昇のガチ照れ胸キュン公開‼️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5013,7 +5023,7 @@
       notes:[]
     },
     "yts-0426": {
-      date:"2026-04-26", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-26", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ぽかぽか木曜レギュラー記念】名前であいうえお作文🥬", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5022,7 +5032,7 @@
       video:"https://www.youtube.com/shorts/cmGh-MO1wBA"
     },
     "yt-0426": {
-      date:"2026-04-26", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-04-26", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【㊗️ぽかぽか木曜レギュラー】自己ベスト298g更新なるか⁉️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5145,7 +5155,7 @@
       notes:[]
     },
     "yts-0503": {
-      date:"2026-05-03", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-03", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【きてれちゅーぶ１周年🎉】猪狩大昇の部屋に突撃したら…💥", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5154,7 +5164,7 @@
       video:"https://www.youtube.com/shorts/ZtCrCDfthGA"
     },
     "yt-0503": {
-      date:"2026-05-03", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-03", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【きてれちゅーぶ１周年🎉大光ご褒美旅行】お泊まり会＆寝起キッス💋", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5193,7 +5203,7 @@
       notes:[]
     },
     "yts-0510": {
-      date:"2026-05-10", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-10", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【厄よけ祈願へ出発】寝起きドッキリその後…😪", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5202,7 +5212,7 @@
       video:"https://www.youtube.com/shorts/yrXxCxGPgOc"
     },
     "yt-0510": {
-      date:"2026-05-10", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-10", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【厄よけ祈願⛩️】午年3人組の本厄を吹き飛ばせ💨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5241,7 +5251,7 @@
       notes:[]
     },
     "yts-0517": {
-      date:"2026-05-17", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-17", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ガリさん想い出の地ペニーレイン🍞】みんな大好き！大光しおり♡", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5250,7 +5260,7 @@
       video:"https://www.youtube.com/shorts/PszYBxEXvrg"
     },
     "yt-0517": {
-      date:"2026-05-17", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-17", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【ガリさん想い出の地ペニーレイン🍞】恋愛相談❤️嶺亜vsAI…勝つのは!?", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5335,7 +5345,7 @@
       notes:[]
     },
     "yts-0524": {
-      date:"2026-05-24", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-24", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【マリオカート乗馬🚗🐎】スタンバイ中に白熱バトル🔥", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5344,7 +5354,7 @@
       video:"https://www.youtube.com/shorts/WhnQ4hBfjLU"
     },
     "yt-0524": {
-      date:"2026-05-24", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-24", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【マリオカート乗馬🚗🐎】とんでもない競技が爆誕!?笑", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5388,7 +5398,7 @@
       ]
     },
     "keytolisten-0530": {
-      date:"2026-05-30", dow:"土", time:"18:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-05-30", dow:"土", time:"18:00 –", cat:"sns", catLabel:"配信", stype:"radio",
       title:"『KEY TO LIT key to listen』", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -5408,7 +5418,7 @@
       notes:[]
     },
     "yts-0531": {
-      date:"2026-05-31", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-31", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【瑞稀大食いへの道🥟宇都宮餃子編】カオスな展開に…どういう状況？", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5417,7 +5427,7 @@
       video:"https://www.youtube.com/shorts/x2g6ZiBFCl8"
     },
     "yt-0531": {
-      date:"2026-05-31", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-05-31", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【瑞稀大食いへの道🥟宇都宮餃子編】瑞稀がついに覚醒⁉️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5456,7 +5466,7 @@
       notes:[]
     },
     "yts-0607": {
-      date:"2026-06-07", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-07", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【大光に10の地味ドッキリ】みょーんって何⁉️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5465,7 +5475,7 @@
       video:"https://www.youtube.com/shorts/bJ_UCVAMA4M"
     },
     "yt-0607": {
-      date:"2026-06-07", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-07", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大光に10の地味ドッキリ】涙の本当の理由とは…✨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5517,7 +5527,7 @@
       notes:[]
     },
     "yts-0614": {
-      date:"2026-06-14", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-14", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【さぁ、あなたは誰を選ぶ？💍】", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5526,7 +5536,7 @@
       video:"https://www.youtube.com/shorts/gwzM9po3iCA"
     },
     "yt-0614": {
-      date:"2026-06-14", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-14", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【ジューンブライド三番勝負】指輪の号数大公開💍", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5578,7 +5588,7 @@
       notes:[]
     },
     "yts-0621": {
-      date:"2026-06-21", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-21", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【1分ピッタリで終わらせます‼️】", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5587,7 +5597,7 @@
       video:"https://www.youtube.com/shorts/FzN2cxkWZXI"
     },
     "yt-0621": {
-      date:"2026-06-21", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-21", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【ノーカット🕰️‼️】どんな状態でも20分で動画は終了します。", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5690,7 +5700,7 @@
       notes:[]
     },
     "yts-0628": {
-      date:"2026-06-28", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-28", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【リストランテTAISHO】新しい冷やし中華を生み出せ🍜", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5699,7 +5709,7 @@
       video:"https://www.youtube.com/shorts/XiXSdYSF8kQ"
     },
     "yt-0628": {
-      date:"2026-06-28", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-06-28", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【リストランテTAISHO】この夏最高の冷やし中華を提案いたします🍜", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5738,7 +5748,7 @@
       notes:[]
     },
     "yts-0705": {
-      date:"2026-07-05", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-05", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【大きな声では言えない願い事🤫🎋】", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5747,7 +5757,7 @@
       video:"https://www.youtube.com/shorts/ntgldbXntVo"
     },
     "yt-0705": {
-      date:"2026-07-05", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-05", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【七夕三番勝負🎋 】願いが叶う彦星は誰だ⁉️⭐️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5759,7 +5769,7 @@
       video:"https://www.youtube.com/watch?v=wdIyecMF10g"
     },
     "yt-0706": {
-      date:"2026-07-06", dow:"月", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-06", dow:"月", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT『TRICKS人狼三本勝負』", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5835,7 +5845,7 @@
       notes:[]
     },
     "yts-0712": {
-      date:"2026-07-12", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-12", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【大倉王👑】Zesseiの企画争奪戦SP🔥", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5844,7 +5854,7 @@
       video:"https://www.youtube.com/shorts/wpsx8XQyifo"
     },
     "yt-0712": {
-      date:"2026-07-12", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-12", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大倉王👑SUPER EIGHT 大倉くんと遊ぼう】Zesseiの企画争奪戦SP🎉", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5875,7 +5885,7 @@
       ]
     },
     "hanzai-ep123": {
-      date:"2026-07-17", dow:"金", time:"0:00 配信開始", cat:"sns", catLabel:"配信",
+      date:"2026-07-17", dow:"金", time:"0:00 配信開始", cat:"sns", catLabel:"配信", stype:"other",
       title:"Prime Originalドラマ『犯罪者』", sp:"",
       place:"Prime Video",
       form:"出演：井上瑞稀",
@@ -5904,7 +5914,7 @@
       notes:[]
     },
     "yt-0719": {
-      date:"2026-07-19", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-19", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大昇の七夕の願い叶います🎋 】ツアーの意気込みも語るよ🔥", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5924,7 +5934,7 @@
       notes:[]
     },
     "yt-0720": {
-      date:"2026-07-20", dow:"月", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-20", dow:"月", time:"20:00", cat:"sns", catLabel:"配信", stype:"mv",
       title:"『カリスマックス』", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"ジュニア合同",
@@ -5959,7 +5969,7 @@
       ]
     },
     "hanzai-ep45": {
-      date:"2026-07-24", dow:"金", time:"配信開始", cat:"sns", catLabel:"配信",
+      date:"2026-07-24", dow:"金", time:"配信開始", cat:"sns", catLabel:"配信", stype:"other",
       title:"Prime Originalドラマ『犯罪者』", sp:"",
       place:"Prime Video",
       form:"出演：井上瑞稀",
@@ -5983,7 +5993,7 @@
       notes:[]
     },
     "yts-0726": {
-      date:"2026-07-26", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-26", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【やまびこ選手権】大昇のプールで遊ぶゼ⭐︎", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -5992,7 +6002,7 @@
       video:"https://www.youtube.com/shorts/2Y1qANwp7nA"
     },
     "yt-0726": {
-      date:"2026-07-26", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-07-26", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【夏開幕☀️ 】大昇のプールでおおはしゃぎ🌊嶺亜の浮き輪もアルヨ🛟", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6031,7 +6041,7 @@
       notes:[]
     },
     "yts-0802": {
-      date:"2026-08-02", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-02", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【英語禁止卓球】スペシャルサポーター就任記念🏓✨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6040,7 +6050,7 @@
       video:"https://www.youtube.com/shorts/TzT8AiWLV_k"
     },
     "yt-0802": {
-      date:"2026-08-02", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-02", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大波乱⁉️】英語禁止卓球で勝負したら戦いどころじゃなかったwww", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6079,7 +6089,7 @@
       notes:[]
     },
     "yts-0809": {
-      date:"2026-08-09", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-09", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ひと夏の恋を僕たちと…】", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6088,7 +6098,7 @@
       video:"https://www.youtube.com/shorts/hJbZ0bEg3YE"
     },
     "yt-0809": {
-      date:"2026-08-09", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-09", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大光縁日🏮】デスショコラティエもご来場👨🏻‍🍳", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6127,7 +6137,7 @@
       notes:[]
     },
     "yts-0816": {
-      date:"2026-08-16", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-16", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【この夏、絵日記を描くあなたへ】", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6136,7 +6146,7 @@
       video:"https://www.youtube.com/shorts/ACVhrLA_aEU"
     },
     "yt-0816": {
-      date:"2026-08-16", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-16", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【絵日記を見せ合おう☀️ 】夏の思い出(ツアー含む)振り返りSP!!!!!", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6208,7 +6218,7 @@
       notes:[]
     },
     "yts-0823": {
-      date:"2026-08-23", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-23", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【大昇HBD】誕生日にまつわるメッセージリレー🎂", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6217,7 +6227,7 @@
       video:"https://www.youtube.com/shorts/ji-RyJc9Elo"
     },
     "yt-0823": {
-      date:"2026-08-23", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-23", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【誕生日おめでとう🎉】大昇が食べたいご飯全部ご馳走します😋", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6308,7 +6318,7 @@
       notes:[]
     },
     "yt-0830": {
-      date:"2026-08-30", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-08-30", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"mv",
       title:"KEY TO LIT【Never Fade Love】Arena Tour 2026 NEO CLASSICSより", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6439,7 +6449,7 @@
       notes:[]
     },
     "yts-0906": {
-      date:"2026-09-06", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-06", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【意味がわかると怖い話クイズ】この話、どこが怖い？", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6448,7 +6458,7 @@
       video:"https://www.youtube.com/shorts/WCrrnfLbWyc"
     },
     "yt-0906": {
-      date:"2026-09-06", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-06", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【意味がわかると怖い話クイズ】この違和感に、気づきますか…？", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6536,7 +6546,7 @@
       notes:[]
     },
     "yts-0913": {
-      date:"2026-09-13", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-13", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【今年もやります‼️】秋の大運動会2026🍁", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6545,7 +6555,7 @@
       video:"https://www.youtube.com/shorts/j1tqclYgYMc"
     },
     "yt-0913": {
-      date:"2026-09-13", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-13", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【秋の大運動会2026】今年も優勝者の願いを叶えます🏆", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6597,7 +6607,7 @@
       notes:[]
     },
     "yts-0920": {
-      date:"2026-09-20", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-20", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【食道楽】Happy Birthday Garry...✨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6606,7 +6616,7 @@
       video:"https://www.youtube.com/shorts/jtYfWV6HA2s"
     },
     "yt-0920": {
-      date:"2026-09-20", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-20", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【🍔猪狩誕生日🐡】ハンバーガー&ふぐで夢叶えるぞSP!!!", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6710,7 +6720,7 @@
       ]
     },
     "yts-0927": {
-      date:"2026-09-27", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-27", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【クイズ部】知性派アイドル目指します✨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6719,7 +6729,7 @@
       video:"https://www.youtube.com/shorts/wm5tL-hFcT0"
     },
     "yt-0927": {
-      date:"2026-09-27", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-09-27", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【クイズ部発足🎓】クイズ番組に出させてくださぁぁあい‼️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6782,7 +6792,7 @@
       notes:[]
     },
     "yts-1004": {
-      date:"2026-10-04", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-04", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【瑞稀くん、正気…？ 】少食瑞稀と同じ量だけ食べられるビュッフェ🐿️🎶", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6791,7 +6801,7 @@
       video:"https://www.youtube.com/shorts/qeFgR8qbjas"
     },
     "yt-1004": {
-      date:"2026-10-04", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-04", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【高級ホテルビュッフェ】少食井上瑞稀と同じ量しか食べられません(笑)", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6852,7 +6862,7 @@
       notes:[]
     },
     "yt-1011": {
-      date:"2026-10-11", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-11", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"mv",
       title:"KEY TO LIT【Strawberry Breakfast(SixTONES)】Arena Tour 2026 NEO CLASSICSより", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6926,7 +6936,7 @@
       notes:[]
     },
     "yts-1018": {
-      date:"2026-10-18", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-18", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ツアー打ち上げ】衣装の裏地㊙️トーク🐥", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -6935,7 +6945,7 @@
       video:"https://www.youtube.com/shorts/mFWhWP8SsFo"
     },
     "yt-1018": {
-      date:"2026-10-18", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-18", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【㊗️ツアー完走】裏話炸裂‼️牛タンと共に最速打ち上げ🐮", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7045,7 +7055,7 @@
       notes:[]
     },
     "yts-1025": {
-      date:"2026-10-25", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-25", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ハロウィーン🎃】Costume fashion show!", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7054,7 +7064,7 @@
       video:"https://www.youtube.com/shorts/15I2l4wN8_E"
     },
     "yt-1025": {
-      date:"2026-10-25", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-10-25", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【ハロウィーン】メンバーに仮装🎃遂にあの件に決着が…!?", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7176,7 +7186,7 @@
       notes:[]
     },
     "birthday-instalive-1031": {
-      date:"2026-10-31", dow:"土", time:"22:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-10-31", dow:"土", time:"22:00 –", cat:"sns", catLabel:"配信", stype:"live",
       title:"井上瑞稀 バースデーインスタライブ", sp:"",
       place:"Instagram",
       form:"井上瑞稀",
@@ -7184,7 +7194,7 @@
       notes:[]
     },
     "yts-1101": {
-      date:"2026-11-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-01", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【いんすか？】物申したい瑞稀の誕生日🐿️❤️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7193,7 +7203,7 @@
       video:"https://www.youtube.com/shorts/2bh78wVCNaA"
     },
     "yt-1101": {
-      date:"2026-11-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-01", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【誕生日食道楽🐿️】少食瑞稀の食べたいものぜーんぶ食べる会😋", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7232,7 +7242,7 @@
       notes:[]
     },
     "yts-1108": {
-      date:"2026-11-08", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-08", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【ついに開催！】大光王👑", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7241,7 +7251,7 @@
       video:"https://www.youtube.com/shorts/ATGWBIKxq60"
     },
     "yt-1108": {
-      date:"2026-11-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-08", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大光王】大変長らくお待たせしました‼️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7280,7 +7290,7 @@
       notes:[]
     },
     "yts-1115": {
-      date:"2026-11-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-15", dow:"日", time:"13:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【最終回】ジュニア最後のオフ✨", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7289,7 +7299,7 @@
       video:"https://www.youtube.com/shorts/j3sp0JYwTXw"
     },
     "yt-1115": {
-      date:"2026-11-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-15", dow:"日", time:"20:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【最終回】ジュニア最後の5人旅in草津♨️", sp:"",
       place:"YouTube（ジュニアCHANNEL）",
       form:"KEY TO LIT",
@@ -7302,7 +7312,7 @@
       video:"https://www.youtube.com/watch?v=BMtVphHGjgA"
     },
     "ktl-live-1115": {
-      date:"2026-11-15", dow:"日", time:"20:50", cat:"sns", catLabel:"配信",
+      date:"2026-11-15", dow:"日", time:"20:50", cat:"sns", catLabel:"配信", stype:"live",
       title:"KEY TO LIT公式YouTubeチャンネル生配信", sp:"",
       place:"YouTube",
       form:"KEY TO LIT公式YouTube",
@@ -7353,7 +7363,7 @@
       notes:[]
     },
     "sns-open-1022": {
-      date:"2026-10-22", dow:"木", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-10-22", dow:"木", time:"", cat:"sns", catLabel:"配信", stype:"other",
       title:"『各種SNS開設』", sp:"",
       place:"YouTube・Instagram・TikTok",
       form:"KEY TO LIT公式YouTube・Instagram・TikTok開設",
@@ -7365,7 +7375,7 @@
       ]
     },
     "tiktok-live-1130": {
-      date:"2026-11-30", dow:"月", time:"21:00 –", cat:"sns", catLabel:"配信",
+      date:"2026-11-30", dow:"月", time:"21:00 –", cat:"sns", catLabel:"配信", stype:"live",
       title:"『TikTok生配信』", sp:"",
       place:"TikTok（KEY TO LIT公式）",
       form:"KEY TO LIT",
@@ -7378,7 +7388,7 @@
       ]
     },
     "cd-unbox-1203": {
-      date:"2026-12-03", dow:"木", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-12-03", dow:"木", time:"", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"『CD開封動画』", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7391,7 +7401,7 @@
       video:"https://youtu.be/oxF2TubCROU"
     },
     "bond-digest-1126": {
-      date:"2026-11-26", dow:"木", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-11-26", dow:"木", time:"", cat:"sns", catLabel:"配信", stype:"mv",
       title:"『KEY TO BOND 〜絆への鍵〜』ダイジェスト映像", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7404,7 +7414,7 @@
       video:"https://youtu.be/ZQthEXXfp5Y"
     },
     "teruya2-bts-1119": {
-      date:"2026-11-19", dow:"木", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-11-19", dow:"木", time:"", cat:"sns", catLabel:"配信", stype:"mv",
       title:"『KEY TERUYA2 〜キテルヤツ〜』MV Behind The Scenes", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7417,7 +7427,7 @@
       video:"https://youtu.be/ooLSIBvBjpE"
     },
     "teruya2-lyrics-1128": {
-      date:"2026-11-28", dow:"土", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-11-28", dow:"土", time:"", cat:"sns", catLabel:"配信", stype:"mv",
       title:"『KEY TERUYA2 〜キテルヤツ〜』MV with lyrics", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7430,7 +7440,7 @@
       video:"https://youtu.be/br6ntQkeY7k"
     },
     "ktls-1122": {
-      date:"2026-11-22", dow:"日", time:"12:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-22", dow:"日", time:"12:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【㊗️初回】SPゲストサプライズ登場!!!!!", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7447,7 +7457,7 @@
       notes:[]
     },
     "ktl-ch-1122": {
-      date:"2026-11-22", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-22", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【㊗️単独ch初回】僕たち遂に長野で蕎麦食べます‼️", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7478,7 +7488,7 @@
       notes:[]
     },
     "ktls-1129": {
-      date:"2026-11-29", dow:"日", time:"12:07", cat:"sns", catLabel:"配信",
+      date:"2026-11-29", dow:"日", time:"12:07", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【スイーツ編】井上瑞稀大食いへの道", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7495,7 +7505,7 @@
       notes:[]
     },
     "ktl-ch-1129": {
-      date:"2026-11-29", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-29", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【瑞稀大食いへの道🍰スイーツ編】得意スイーツで遂に目標達成⁉️", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7507,7 +7517,7 @@
       video:"https://www.youtube.com/watch?v=3yFbJjGDxDI"
     },
     "ktls-1206": {
-      date:"2026-12-06", dow:"日", time:"12:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-06", dow:"日", time:"12:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【緊急で動画回してます】超豪華サプライズゲストの皆さんから大光への激励メッセージ‼️", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7516,7 +7526,7 @@
       video:"https://www.youtube.com/shorts/I_gyKZWi_uk"
     },
     "ktl-ch-1206": {
-      date:"2026-12-06", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-06", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT【大光応援サプライズ】スペシャルゲストさんたちからの激励に大光涙⁉️", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7525,7 +7535,7 @@
       video:"https://www.youtube.com/watch?v=ubrVqH6MMyU"
     },
     "ktl-ch-1213": {
-      date:"2026-12-13", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-13", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7533,7 +7543,7 @@
       notes:[]
     },
     "ktl-ch-1220": {
-      date:"2026-12-20", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-20", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7541,7 +7551,7 @@
       notes:[]
     },
     "ktl-ch-1227": {
-      date:"2026-12-27", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2026-12-27", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7549,7 +7559,7 @@
       notes:[]
     },
     "ktl-ch-0103": {
-      date:"2027-01-03", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2027-01-03", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7557,7 +7567,7 @@
       notes:[]
     },
     "ktl-ch-0110": {
-      date:"2027-01-10", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2027-01-10", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7565,7 +7575,7 @@
       notes:[]
     },
     "ktl-ch-0117": {
-      date:"2027-01-17", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2027-01-17", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7573,7 +7583,7 @@
       notes:[]
     },
     "ktl-ch-0124": {
-      date:"2027-01-24", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2027-01-24", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7581,7 +7591,7 @@
       notes:[]
     },
     "ktl-ch-0131": {
-      date:"2027-01-31", dow:"日", time:"22:00", cat:"sns", catLabel:"配信",
+      date:"2027-01-31", dow:"日", time:"22:00", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"KEY TO LIT（タイトル未定）", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7589,7 +7599,7 @@
       notes:[]
     },
     "ktls-1130": {
-      date:"2026-11-30", dow:"月", time:"12:00", cat:"sns", catLabel:"配信",
+      date:"2026-11-30", dow:"月", time:"12:00", cat:"sns", catLabel:"配信", stype:"shorts",
       title:"KEY TO LIT official【井上瑞稀大食いへの道】特訓のダメ出し", sp:"",
       place:"YouTube（KEY TO LIT公式チャンネル）",
       form:"KEY TO LIT",
@@ -7736,7 +7746,7 @@
       ]
     },
     "tour-stream-1010": {
-      date:"2026-10-10", dow:"土", time:"18:20 –", cat:"sns", catLabel:"配信",
+      date:"2026-10-10", dow:"土", time:"18:20 –", cat:"sns", catLabel:"配信", stype:"live",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』宮城公演 一部生配信", sp:"",
       place:"FAMILY CLUB online",
       form:"KEY TO LIT",
@@ -7747,7 +7757,7 @@
       ]
     },
     "kiteretsu-watchparty-1014": {
-      date:"2026-10-14", dow:"水", time:"", cat:"sns", catLabel:"配信",
+      date:"2026-10-14", dow:"水", time:"", cat:"sns", catLabel:"配信", stype:"youtube",
       title:"『キテレツキテル！』初回ウォッチパーティー", sp:"",
       place:"TVer",
       form:"KEY TO LIT",
@@ -7755,7 +7765,7 @@
       notes:[]
     },
     "ktl-live-1023": {
-      date:"2026-10-23", dow:"金", time:"23:00頃", cat:"sns", catLabel:"配信",
+      date:"2026-10-23", dow:"金", time:"23:00頃", cat:"sns", catLabel:"配信", stype:"live",
       title:"単独チャンネル開設記念生配信", sp:"",
       place:"YouTube",
       form:"KEY TO LIT公式YouTube",
@@ -7767,7 +7777,7 @@
       ]
     },
     "potential-1212": {
-      date:"2026-12-12", dow:"土", time:"配信開始", cat:"sns", catLabel:"配信",
+      date:"2026-12-12", dow:"土", time:"配信開始", cat:"sns", catLabel:"配信", stype:"doc",
       title:"『POTENTIAL 大倉忠義』#3・#4・#5", sp:"",
       place:"Netflix／Prime Video",
       form:"KEY TO LIT",
@@ -8509,6 +8519,21 @@
     return !!genbaTypes[e.gtype];
   }
 
+  /* 配信サブチップのON/OFF状態（キー："youtube"＝YouTube／"shorts"＝
+     ショート／"live"＝生配信／"sss"＝SSS／"mv"＝MV・performance／
+     "doc"＝ドキュメンタリー／"radio"＝ラジオ／"other"＝そのほか）。
+     現場サブチップと同じく各チップは独立トグルで、複数ONのときは
+     OR絞り込み、全部OFFなら配信全件表示。分類はエントリの stype
+     フィールドで判定し、フィルター専用（カード・詳細への表示はしない）。 */
+  var snsTypes = {};
+  function snsTypeActive(){
+    return !!(snsTypes.youtube || snsTypes.shorts || snsTypes.live || snsTypes.sss || snsTypes.mv || snsTypes.doc || snsTypes.radio || snsTypes.other);
+  }
+  function snsTypeMatch(e){
+    if (!snsTypeActive()) return true;
+    return !!snsTypes[e.stype];
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -8745,6 +8770,10 @@
       /* 現場の種別（ライブ／舞台／ほか）で絞り込み中は、ONになっている
          種別のいずれかに該当する現場だけ出す（OR絞り込み） */
       if (filter === "genba" && genbaTypeActive()) return genbaTypeMatch(e);
+      /* 配信の種別（YouTube／ショート／生配信／SSS／MV・performance／
+         ドキュメンタリー／ラジオ／そのほか）で絞り込み中は、ONに
+         なっている種別のいずれかに該当する配信だけ出す（OR絞り込み） */
+      if (filter === "sns" && snsTypeActive()) return snsTypeMatch(e);
       return true;
     }));
   }
@@ -8764,6 +8793,8 @@
   var magMemberBtns = magMemberBox ? magMemberBox.querySelectorAll("button") : [];
   var genbaSub = document.getElementById("genbaSubFilters");
   var genbaSubBtns = genbaSub ? genbaSub.querySelectorAll("button") : [];
+  var snsSub = document.getElementById("snsSubFilters");
+  var snsSubBtns = snsSub ? snsSub.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -8787,6 +8818,15 @@
     var show = (filter === "genba" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
     genbaSub.hidden = !show;
     genbaSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", genbaTypes[x.getAttribute("data-gtype")] ? "true" : "false"); });
+  }
+  /* 配信サブチップは、配信フィルタ選択中でタグ絞り込み表示・
+     カレンダー日選択表示でないときだけ出す。現場サブチップと
+     同じ独立トグルで、aria-pressed は現在のON/OFF状態をそのまま反映する。 */
+  function syncSnsSub(){
+    if (!snsSub) return;
+    var show = (filter === "sns" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    snsSub.hidden = !show;
+    snsSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", snsTypes[x.getAttribute("data-stype")] ? "true" : "false"); });
   }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
@@ -8813,6 +8853,7 @@
   function renderList(){
     syncMagSub();
     syncGenbaSub();
+    syncSnsSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
        専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
        それ以外では両方とも隠しておく */
@@ -8832,6 +8873,7 @@
       if (magSub) magSub.hidden = true;
       if (magMemberBox) magMemberBox.hidden = true;
       if (genbaSub) genbaSub.hidden = true;
+      if (snsSub) snsSub.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9604,6 +9646,7 @@
       magFeatures = {};
       magMembers = {};
       genbaTypes = {};
+      snsTypes = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -9636,6 +9679,15 @@
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-gtype");
       genbaTypes[v] = !genbaTypes[v];
+      renderList();
+    });
+  });
+  /* 配信サブチップ：各チップ独立トグル（複数ON可）。ONの種別は
+     ORで絞り込み、全部OFFなら配信全件表示に戻る */
+  snsSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-stype");
+      snsTypes[v] = !snsTypes[v];
       renderList();
     });
   });
