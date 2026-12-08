@@ -275,6 +275,7 @@
   .cal .cell.blank{background:transparent;border:none;cursor:default;}
   .cal .cell.has{border-color:var(--line);background:var(--paper-dim);cursor:pointer;}
   .cal .cell.has:hover{border-color:var(--gold);}
+  .cal .cell.has:active{border-color:var(--gold-dark);filter:brightness(.97);}
   .cal .cal-num{font-size:14px;font-weight:500;line-height:1.2;}
   .cal .cell.has .cal-num{font-weight:900;}
   .cal .cal-icons{
@@ -7974,6 +7975,11 @@
   var filter = "all";
   var showPast = false;
   var showFar = false;
+  /* 月カレンダーの日タップで選択中の日付（"YYYY-MM-DD"）。
+     設定中はメインリストがその日1日分だけの表示になる。
+     フィルタ等の他の状態には触らないので、解除すればタップ前の
+     表示（タブ・絞り込み状態）へそのまま戻る。 */
+  var calSelDate = null;
   var dayList = document.getElementById("dayList");
   var pastBar = document.getElementById("pastBar");
   var snsTabsBar = document.getElementById("snsTabsBar");
@@ -8499,6 +8505,20 @@
       .map(function(x){ return x.id; });
   }
 
+  /* 月カレンダーの日タップ用：その日に該当するエントリIDを
+     カテゴリ絞り込みに関係なく全カテゴリから集める。
+     date がその日と一致するものに加え、dateEnd を持つ期間エントリは
+     期間内（開始日〜終了日）のすべての日で該当とする。 */
+  function idsForCalDate(iso){
+    var out = [];
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id]; if(!e) return;
+      if (e.date === iso) out.push(id);
+      else if (e.dateEnd && e.date < iso && iso <= e.dateEnd) out.push(id);
+    });
+    return out;
+  }
+
   function matchingIds(day){
     return sortDayIds(day.ids.filter(function(id){
       var e = ENTRIES[id]; if(!e) return false;
@@ -8551,6 +8571,30 @@
     /* 「今日のSNS」表示中はスケジュール用カレンダーを隠し、
        SNS専用ミニカレンダーだけが見える構成にする */
     if (schedCal) schedCal.hidden = (filter === "todaysns" && !programFilter && !magFilter && !coverFilter && !cmFilter);
+    if (calSelDate){
+      /* 月カレンダーで選んだ日だけの表示：カテゴリ絞り込みの状態に
+         関係なく、その日の全カテゴリをメインリストと同じ
+         「日付見出し＋カード」形式で1日分だけ出す。
+         「今日に戻る」で calSelDate を解除すると、タップ前の
+         タブ・絞り込み状態の通常リストに戻る。 */
+      if (magSub) magSub.hidden = true;
+      if (taskSection) taskSection.hidden = true;
+      if (pastBar) pastBar.hidden = true;
+      if (pastCals) pastCals.hidden = true;
+      if (schedCal) schedCal.hidden = false;
+      var calToday = todayStr();
+      var calIds = sortDayIds(idsForCalDate(calSelDate));
+      var calDay = { date: calSelDate, dow: dowOfIso(calSelDate), ids: calIds };
+      var calHtml = '<div class="prog-bar"><h2>' + snsDateLabel(calSelDate) + 'の予定</h2>'
+        + '<button type="button" class="prog-clear" id="clearCalDayBtn">↩ 今日に戻る</button></div>';
+      if (calIds.length) calHtml += dayHTML(calDay, calIds, calToday);
+      else calHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
+      dayList.innerHTML = calHtml;
+      bindDetailButtons(dayList);
+      var clearCalBtn = document.getElementById("clearCalDayBtn");
+      if (clearCalBtn) clearCalBtn.addEventListener("click", function(){ calSelDate = null; renderList(); });
+      return;
+    }
     if (programFilter){
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
@@ -9013,6 +9057,7 @@
      全期間・日付順で表示し、解除で通常表示に戻る。
      カテゴリチップを選んだときも解除される。 */
   function setProgramFilter(name){
+    calSelDate = null;
     programFilter = name || null;
     if (programFilter){ magFilter = null; coverFilter = false; cmFilter = false; }
     if (programFilter){
@@ -9027,6 +9072,7 @@
   /* 雑誌ハッシュタグの切り替え：番組タグと同じ挙動（全期間・日付順、
      解除ボタンまたはカテゴリチップで解除）。番組タグとは相互排他。 */
   function setMagFilter(name){
+    calSelDate = null;
     magFilter = name || null;
     if (magFilter){ programFilter = null; coverFilter = false; cmFilter = false; }
     if (magFilter){
@@ -9042,6 +9088,7 @@
      タグをタップすると、雑誌フィルタ＋その項目だけをONにした
      絞り込み表示になる。他のタグ絞り込みとは相互排他。 */
   function setFeatureFilter(v){
+    calSelDate = null;
     magFeatures = {};
     if (v) magFeatures[v] = true;
     if (v){
@@ -9057,6 +9104,7 @@
      （全期間・日付順、解除ボタンまたはカテゴリチップで解除）。
      他のタグとは相互排他。 */
   function setCoverFilter(on){
+    calSelDate = null;
     coverFilter = !!on;
     if (coverFilter){ programFilter = null; magFilter = null; cmFilter = false; }
     if (coverFilter){
@@ -9072,6 +9120,7 @@
      （全期間・日付順、解除ボタンまたはカテゴリチップで解除）。
      他のタグとは相互排他。 */
   function setCmFilter(on){
+    calSelDate = null;
     cmFilter = !!on;
     if (cmFilter){ programFilter = null; magFilter = null; coverFilter = false; }
     if (cmFilter){
@@ -9263,6 +9312,7 @@
       cmFilter = false;
       magFeatures = {};
       showFar = false;
+      calSelDate = null;
       filter = b.getAttribute("data-filter");
       if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
@@ -9280,8 +9330,9 @@
   });
   /* ---------- Month calendar: 1ヶ月表示＋前月／後月切り替え（Mon-start） ----------
      画面下部は今月（Asia/Tokyo）を初期表示にし、データのある月の範囲で
-     前月／後月へ自由に移動できる。日タップでその日の先頭エントリの
-     詳細を開く挙動は従来どおり。「<<<」（過去表示）側の過去月
+     前月／後月へ自由に移動できる。予定のある日をタップすると、
+     メインリストがその日1日分だけの表示（全カテゴリ）に切り替わり、
+     「今日に戻る」ボタンでタップ前の表示に戻る。「<<<」（過去表示）側の過去月
      カレンダーも同じ1ヶ月切替形式で、今月より前のデータ月だけを辿る。
      セルの赤い点は廃止し、その日のカテゴリアイコン（重複なし）を
      日付の下に小さく並べる。カテゴリなしのCDデビューだけは 🎉。 */
@@ -9292,7 +9343,7 @@
     Object.keys(ENTRIES).forEach(function(id){ if(ENTRIES[id]) (byDate[ENTRIES[id].date] = byDate[ENTRIES[id].date] || []).push(id); });
     /* dateEnd のあるエントリ（公演期間など）は、期間中の全ての日にも
        そのエントリがあるものとして展開する（アイコン表示・現場日の
-       金色背景・タップで詳細を開く挙動が期間全日に効く） */
+       金色背景・タップでの一覧表示が期間全日に効く） */
     Object.keys(ENTRIES).forEach(function(id){
       var e = ENTRIES[id];
       if (!e || !e.dateEnd || e.dateEnd <= e.date) return;
@@ -9349,7 +9400,7 @@
         var ids = byDate[iso];
         if (ids){
           var hasGenba = ids.some(function(id){ return ENTRIES[id] && ENTRIES[id].cat === "genba"; });
-          html += '<button type="button" class="cell has'+(hasGenba?" genba-day":"")+(iso===today?" today-cell":"")+'" data-cal-day="'+iso+'" aria-label="'+mo+'月'+d+'日：'+esc(ENTRIES[ids[0]].title)+' の詳細を開く">'
+          html += '<button type="button" class="cell has'+(hasGenba?" genba-day":"")+(iso===today?" today-cell":"")+'" data-cal-day="'+iso+'" aria-label="'+mo+'月'+d+'日の予定一覧を見る（'+ids.length+'件）">'
             + '<span class="cal-num">'+d+'</span>'
             + '<span class="cal-icons" aria-hidden="true">'+dayIcons(iso)+'</span></button>';
         } else {
@@ -9425,8 +9476,12 @@
         });
         wrap.querySelectorAll("[data-cal-day]").forEach(function(c){
           c.addEventListener("click", function(){
-            var ids = byDate[c.getAttribute("data-cal-day")];
-            if (ids && ids.length) openDetail(ids[0]);
+            var iso = c.getAttribute("data-cal-day");
+            var ids = byDate[iso];
+            if (!ids || !ids.length) return;
+            calSelDate = iso;
+            renderList();
+            window.scrollTo(0,0);
           });
         });
       }
