@@ -411,6 +411,18 @@
   /* 一覧カードの項目タグ：ソロ＝ローズピンク／レポのみ＝ラベンダー紫 */
   .feature-label.solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
   .feature-label.live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
+  /* 生配信アーカイブありラベル：既存バッジと喧嘩しない控えめなスレート系ピル */
+  .archive-label{
+    font-size:11px;font-weight:800;letter-spacing:.03em;
+    color:#42545c;background:#eef3f3;border:1px solid #c3d4d6;
+    border-radius:999px;padding:2px 9px;white-space:nowrap;
+  }
+  .archive-box{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#eef3f3;border:1px solid #c3d4d6;border-radius:10px;
+    padding:10px 14px;margin-top:14px;font-size:14px;
+  }
+  .archive-box a{font-weight:900;color:#2f4f57;}
   /* 詳細ページの項目チップ：一覧カードと同じ項目色に統一 */
   .ptag.feat-solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
   .ptag.feat-live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
@@ -7319,6 +7331,7 @@
       status:"ok",
       meta:"Debut Single『KEY TERUYA2 〜キテルヤツ〜』",
       notes:[],
+      archive:"https://www.youtube.com/watch?v=ppWGyr7qYo8",
       posts:[
         { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2121574114548650468", text:"", date:"" },
         { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2121949822446166231", text:"", date:"" }
@@ -7771,6 +7784,7 @@
       form:"KEY TO LIT公式YouTube",
       meta:"",
       notes:[],
+      archive:"https://www.youtube.com/watch?v=gNkYm0L1vI8",
       posts:[
         { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2113254701248717138", text:"", date:"" },
         { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2113276691783057511", text:"", date:"" }
@@ -8122,7 +8136,9 @@
     { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130142826944201194", text:"", date:"2026年12月8日", postedAt:"2026-12-08T12:30:00+09:00" },
     { label:"Star Song Special公式X", url:"https://x.com/Storm_FILM_/status/2130150377551241598", text:"", date:"2026年12月8日", postedAt:"2026-12-08T13:00:00+09:00" },
     { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130188165365596517", text:"", date:"2026年12月8日", postedAt:"2026-12-08T15:30:10+09:00" },
-    { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130210773037375671", text:"", date:"2026年12月8日", postedAt:"2026-12-08T17:00:00+09:00" }
+    { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130210773037375671", text:"", date:"2026年12月8日", postedAt:"2026-12-08T17:00:00+09:00" },
+    { label:"anan公式X", url:"https://x.com/anan_mag/status/2130225889426493932", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:00:04+09:00" },
+    { label:"anan公式X", url:"https://x.com/anan_mag/status/2130230274361344183", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:17:29+09:00" }
   ];
 
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
@@ -8462,6 +8478,13 @@
     });
     return html;
   }
+  /* 生配信アーカイブ：エントリの任意フィールド archive（アーカイブ
+     動画/ページのURL）がある場合だけ、一覧カードに控えめなピル
+     ラベル「アーカイブあり」を出す。無いエントリには何も出さない。 */
+  function archiveLabelHTML(e){
+    if (!e || !e.archive) return "";
+    return '<span class="archive-label">アーカイブあり</span>';
+  }
   /* 雑誌サブチップのON/OFF状態（キー："cover"／"solo"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
      全部OFFのときは雑誌全件表示。 */
@@ -8667,6 +8690,7 @@
       +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
       +   tagHTML(e)
       +   featureLabelsHTML(e)
+      +   archiveLabelHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+esc(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+metaLine+'</span>' : '')
@@ -9268,6 +9292,22 @@
         videoHtml = '<p class="src-note">動画：<a href="'+e.video+'" target="_blank" rel="noopener">YouTubeで見る</a></p>';
       }
     }
+    /* 「アーカイブ」セクション：archive フィールドがある場合だけ出す。
+       YouTube のURLなら video と同じ形式でプレーヤーを埋め込み
+       「YouTubeで開く」リンクを付け、それ以外のURLなら
+       「アーカイブを見る」リンクを表示する。 */
+    var archiveHtml = "";
+    if (e.archive){
+      var aym = /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(e.archive);
+      if (aym){
+        var aIsShorts = e.archive.indexOf("/shorts/") !== -1;
+        archiveHtml = '<h3>アーカイブ</h3>'
+          + '<iframe class="video-frame'+(aIsShorts ? ' video-frame-shorts' : '')+'" src="https://www.youtube.com/embed/'+aym[1]+'" title="アーカイブ動画" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+          + '<p class="video-open"><a href="'+e.archive+'" target="_blank" rel="noopener">YouTubeで開く</a></p>';
+      } else {
+        archiveHtml = '<p class="archive-box"><span class="archive-label">アーカイブあり</span><a href="'+e.archive+'" target="_blank" rel="noopener">アーカイブを見る</a></p>';
+      }
+    }
     var pageHtml = e.pageUrl ? '<p class="src-note">公式ページ：<a href="'+e.pageUrl+'" target="_blank" rel="noopener">'+esc(e.pageLabel || "公式ページ")+'</a></p>' : "";
     /* TVer：公開中のみ視聴リンク＋終了日時を表示（終了後は自動で消える）。
        複数パート（tverUrls）の場合は全パートのリンクを並べる。 */
@@ -9298,6 +9338,7 @@
       + featureTagHTML(e)
       + coverTagHTML(e)
       + cmTagHTML(e)
+      + archiveLabelHTML(e)
       + '</div>'
       + '<h2>'+(id === DEBUT_ID ? '<span aria-hidden="true">🎉 </span>' : '')+esc(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
@@ -9312,6 +9353,7 @@
       + tverHtml
       + postHtml
       + videoHtml
+      + archiveHtml
       + pageHtml
       + '</div>';
     armEmbedTimers(detailCard);
