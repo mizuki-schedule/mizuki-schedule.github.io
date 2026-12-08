@@ -172,6 +172,25 @@
   #blogSubFilters button[data-btype="kimagure"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
   #blogSubFilters button[data-btype="seizon"][aria-pressed="true"]{background:#f6c6cd;border-color:#b94a5a;color:#4a1220;box-shadow:inset 0 0 0 1px #b94a5a;}
   #blogSubFilters button[data-btype="kimagure"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+  /* タスク小項目チップ行：大項目行のすぐ下に続け、区切り線は重ねない */
+  .mag-sub.task-phase-row{border-top:none;margin-top:4px;padding-top:0;gap:4px;}
+  /* 小項目チップは大項目チップより一段小さくする */
+  #taskPhaseFilters button{padding:2px 8px;font-size:9.5px;min-height:24px;line-height:1.4;}
+  /* タスク小項目チップの色分け（ブログのコラムチップと同じ淡色方式）：
+     締切（申込締切・支払締切）＝薄い赤／申込開始＝薄い青／入金開始＝
+     薄いピンク／当落発表＝金色。一般販売と大項目チップは既定色のまま。
+     OFFは淡色、ONは少し濃く＋濃い枠＋内側シャドウで差を出す。
+     汎用の金ONルールより後に書いてこちらを優先させる。 */
+  #taskPhaseFilters button[data-tphase="deadline"],
+  #taskPhaseFilters button[data-tphase="paydeadline"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
+  #taskPhaseFilters button[data-tphase="start"]{background:#eaf2fd;border-color:#bfd4f2;color:#243b5c;}
+  #taskPhaseFilters button[data-tphase="paystart"]{background:#fdf1f7;border-color:#f3c6dc;color:#74324f;}
+  #taskPhaseFilters button[data-tphase="touraku"]{background:#faf3e0;border-color:#e3cd8f;color:#7a5a00;}
+  #taskPhaseFilters button[data-tphase="deadline"][aria-pressed="true"],
+  #taskPhaseFilters button[data-tphase="paydeadline"][aria-pressed="true"]{background:#f6c6cd;border-color:#b94a5a;color:#4a1220;box-shadow:inset 0 0 0 1px #b94a5a;}
+  #taskPhaseFilters button[data-tphase="start"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
+  #taskPhaseFilters button[data-tphase="paystart"][aria-pressed="true"]{background:#f7c3dc;border-color:#c24b84;color:#571231;box-shadow:inset 0 0 0 1px #c24b84;}
+  #taskPhaseFilters button[data-tphase="touraku"][aria-pressed="true"]{background:#ecd28a;border-color:#96702a;color:#4a3805;box-shadow:inset 0 0 0 1px #96702a;}
   /* ブログのコラム名ピル（一覧カードのmeta・詳細で共用）：チップと同じ色分け */
   .blog-col{
     display:inline-block;padding:1px 9px;border-radius:999px;
@@ -658,6 +677,18 @@
         <button type="button" data-gdtype="disc" aria-pressed="false">円盤</button>
         <button type="button" data-gdtype="other" aria-pressed="false">ほか</button>
       </div>
+      <div class="mag-sub" id="taskTypeFilters" role="group" aria-label="タスクの大項目で絞り込み" hidden>
+        <button type="button" data-ttype="ticket" aria-pressed="false">チケット</button>
+        <button type="button" data-ttype="other" aria-pressed="false">ほか</button>
+      </div>
+      <div class="mag-sub task-phase-row" id="taskPhaseFilters" role="group" aria-label="タスクの小項目で絞り込み" hidden>
+        <button type="button" data-tphase="start" aria-pressed="false">申込開始</button>
+        <button type="button" data-tphase="deadline" aria-pressed="false">申込締切</button>
+        <button type="button" data-tphase="touraku" aria-pressed="false">当落発表</button>
+        <button type="button" data-tphase="paystart" aria-pressed="false">入金開始</button>
+        <button type="button" data-tphase="paydeadline" aria-pressed="false">支払締切</button>
+        <button type="button" data-tphase="general" aria-pressed="false">一般販売</button>
+      </div>
     </div>
 
     <div id="pastBar" hidden>
@@ -949,7 +980,7 @@
       ]
     },
     "event-apply": {
-      date:"2026-12-08", dow:"火", time:"13:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-12-08", dow:"火", time:"13:00 受付開始", cat:"task", catLabel:"タスク", ttype:"other", tphase:"start",
       title:"デビューシングル発売記念イベント＆ハイタッチ会（応募開始）", sp:"",
       place:"",
       form:"応募 12/8（火）13:00 〜 12/15（火）23:59",
@@ -961,7 +992,7 @@
       ]
     },
     "countdown-apply": {
-      date:"2026-12-01", dow:"火", time:"11:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-12-01", dow:"火", time:"11:00 受付開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"start",
       title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』チケット申込", sp:"",
       place:"東京ドーム（12/31）",
       form:"FC会員先行（抽選）申込 12/1（火）11:00 〜 12/3（木）12:00",
@@ -970,7 +1001,7 @@
       notes:["当落発表：12/18（金）"]
     },
     "countdown-touraku": {
-      date:"2026-12-18", dow:"金", time:"当落発表", cat:"task", catLabel:"タスク",
+      date:"2026-12-18", dow:"金", time:"当落発表", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"paystart",
       title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』当落発表・お支払い手続き開始", sp:"",
       place:"",
       form:"FC会員チケット 当落発表・お支払い手続き開始",
@@ -979,7 +1010,7 @@
       notes:[]
     },
     "countdown-pay-deadline": {
-      date:"2026-12-21", dow:"月", time:"23:59 締切", cat:"task", catLabel:"タスク",
+      date:"2026-12-21", dow:"月", time:"23:59 締切", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"paydeadline",
       title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』お支払い手続き締切（23:59まで）", sp:"",
       place:"",
       form:"お支払い手続き締切（全決済共通）",
@@ -988,7 +1019,7 @@
       notes:["クレカ／PayPayは手続き完了後即時決済", "Pay-easy／コンビニ決済は12/21（月）23:59までに手続きし、翌日12/22（火）までに入金が必要"]
     },
     "fc-join": {
-      date:"2026-12-02", dow:"水", time:"12:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-12-02", dow:"水", time:"12:00 受付開始", cat:"task", catLabel:"タスク", ttype:"other",
       title:"KEY TO LIT ファンクラブ 新規入会受付開始", sp:"",
       place:"FAMILY CLUB",
       form:"入会金1,000円・年会費4,000円",
@@ -1123,7 +1154,8 @@
       meta:"デビュー日 電波ジャック",
       notes:[],
       posts:[
-        { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2129863489539969513", text:"📺⌇メディア出演情報 12/9(水) CDデビュー当日の電波ジャックが決定！⚡️📡 朝から夜まで、#KEYTOLIT と一緒にデビュー日を楽しみましょう🤝✨ #️⃣キテレツCDデビュー でぜひ盛り上げてください！ ※生放送のため内容が変更となる場合がございます。 #KEYTOLIT_キテルヤツ", date:"2026年12月7日" }
+        { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2129863489539969513", text:"📺⌇メディア出演情報 12/9(水) CDデビュー当日の電波ジャックが決定！⚡️📡 朝から夜まで、#KEYTOLIT と一緒にデビュー日を楽しみましょう🤝✨ #️⃣キテレツCDデビュー でぜひ盛り上げてください！ ※生放送のため内容が変更となる場合がございます。 #KEYTOLIT_キテルヤツ", date:"2026年12月7日" },
+        { label:"ZIP!公式X", url:"https://x.com/ZIP_TV/status/2130251109793173537", text:"", date:"" }
       ]
     },
     "nonstop-1209": {
@@ -1135,7 +1167,44 @@
       meta:"デビュー日 電波ジャック",
       notes:[],
       posts:[
-        { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2129863489539969513", text:"📺⌇メディア出演情報 12/9(水) CDデビュー当日の電波ジャックが決定！⚡️📡 朝から夜まで、#KEYTOLIT と一緒にデビュー日を楽しみましょう🤝✨ #️⃣キテレツCDデビュー でぜひ盛り上げてください！ ※生放送のため内容が変更となる場合がございます。 #KEYTOLIT_キテルヤツ", date:"2026年12月7日" }
+        { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2129863489539969513", text:"📺⌇メディア出演情報 12/9(水) CDデビュー当日の電波ジャックが決定！⚡️📡 朝から夜まで、#KEYTOLIT と一緒にデビュー日を楽しみましょう🤝✨ #️⃣キテレツCDデビュー でぜひ盛り上げてください！ ※生放送のため内容が変更となる場合がございます。 #KEYTOLIT_キテルヤツ", date:"2026年12月7日" },
+        { label:"ノンストップ！公式X", url:"https://x.com/nonstop_fujitv/status/2130243260086141012", text:"", date:"" }
+      ]
+    },
+    "mezamashi-1209": {
+      date:"2026-12-09", dow:"水", time:"5:25 – 8:14", cat:"tv", catLabel:"TV",
+      title:"『めざましテレビ』", sp:"",
+      place:"フジテレビ系",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"",
+      notes:[],
+      posts:[
+        { label:"めざましテレビ公式X", url:"https://x.com/cx_mezamashi/status/2130244973576757468", text:"", date:"" }
+      ]
+    },
+    "newsevery-1209": {
+      date:"2026-12-09", dow:"水", time:"15:50 – 19:00", cat:"tv", catLabel:"TV",
+      title:"『news every.』", sp:"",
+      place:"日本テレビ系",
+      form:"KEY TO LIT（全員）",
+      status:"ok",
+      meta:"インタビュー",
+      notes:[],
+      posts:[
+        { label:"news every.公式X", url:"https://x.com/ntvnewsevery/status/2130255095518646632", text:"", date:"" }
+      ]
+    },
+    "asadesu-1209": {
+      date:"2026-12-09", dow:"水", time:"6:00 – 8:00", cat:"tv", catLabel:"TV",
+      title:"『アサデス。』", sp:"",
+      place:"KBC九州朝日放送",
+      form:"KEY TO LIT",
+      status:"ok",
+      meta:"",
+      notes:[],
+      posts:[
+        { label:"アサデス。公式X", url:"https://x.com/asadesu0600/status/2130226379430240310", text:"", date:"" }
       ]
     },
     "dayday-1209": {
@@ -1234,6 +1303,23 @@
       tverAdded:"2026-12-08 06:15",
       posts:[
         { label:"キテレツキテル！公式X", url:"https://x.com/tx_ktl/status/2128437669248286969", text:"#キテレツキテル！ 収録の様子をお届け📸 ㊗️次回はキテレツイワウ！デビュー直前SP🎉 12月9日のCDデビューを前に #道枝駿佑 さん(#なにわ男子)や超大物ゲストがサプライズで祝福🎂 12月7日(月)深夜24:30〜放送！", date:"2026年12月3日" }
+      ]
+    },
+    "debut-event-1208": {
+      date:"2026-12-08", dow:"火", time:"", cat:"genba", catLabel:"現場", gtype:"other",
+      title:"デビュー記念イベント", sp:"",
+      place:"雅叙園東京",
+      form:"KEY TO LIT（全員）",
+      status:"ok",
+      meta:"鏡開き",
+      notes:[],
+      posts:[
+        { label:"ORICON公式X", url:"https://x.com/oricon/status/2130245165982093734", text:"", date:"" },
+        { label:"Oggi公式X", url:"https://x.com/oggi_jp/status/2130255394559942681", text:"", date:"" },
+        { label:"ENCOUNT公式X", url:"https://x.com/encountofficial/status/2130249078160409038", text:"", date:"" },
+        { label:"日刊スポーツ公式X", url:"https://x.com/nikkansports/status/2130249296171929772", text:"", date:"" },
+        { label:"ViVi公式X", url:"https://x.com/vivi_magazine/status/2130244247802822807", text:"", date:"" },
+        { label:"ORICON公式X", url:"https://x.com/oricon/status/2130252215566897392", text:"", date:"" }
       ]
     },
     "mezamashi-1208": {
@@ -1649,7 +1735,7 @@
 
     },
     "rose-advance": {
-      date:"2026-01-27", dow:"火", time:"12:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-01-27", dow:"火", time:"12:00 受付開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"start",
       title:"Musical『ローズ』公式サイト先行受付開始", sp:"",
       place:"",
       form:"公式サイト先行受付",
@@ -1776,7 +1862,7 @@
       ]
     },
     "gypsy-osaka-2nd": {
-      date:"2026-03-06", dow:"金", time:"12:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-03-06", dow:"金", time:"12:00 受付開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"start",
       title:"Musical『GYPSY』大阪公演 公式サイト2次先行受付開始", sp:"",
       place:"",
       form:"公式サイト2次先行受付",
@@ -1785,7 +1871,7 @@
       notes:[]
     },
     "gypsy-general": {
-      date:"2026-03-07", dow:"土", time:"10:00 発売開始", cat:"task", catLabel:"タスク",
+      date:"2026-03-07", dow:"土", time:"10:00 発売開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"general",
       title:"Musical『GYPSY』一般発売開始", sp:"",
       place:"",
       form:"東京・愛知・福岡公演",
@@ -1986,7 +2072,7 @@
       ]
     },
     "tour-fc-0507": {
-      date:"2026-05-07", dow:"木", time:"11:00 受付開始", cat:"task", catLabel:"タスク",
+      date:"2026-05-07", dow:"木", time:"11:00 受付開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"start",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』FC先行申込", sp:"",
       place:"",
       form:"申込 5/7（木）11:00 〜 5/12（火）12:00",
@@ -2008,7 +2094,7 @@
       ]
     },
     "gypsy-osaka-general": {
-      date:"2026-05-10", dow:"日", time:"10:00 発売開始", cat:"task", catLabel:"タスク",
+      date:"2026-05-10", dow:"日", time:"10:00 発売開始", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"general",
       title:"Musical『GYPSY』大阪公演 一般発売開始", sp:"",
       place:"",
       form:"一般発売",
@@ -3976,7 +4062,7 @@
 
     },
     "gypsy-touraku-0122": {
-      date:"2026-01-22", dow:"木", time:"当落発表", cat:"task", catLabel:"タスク",
+      date:"2026-01-22", dow:"木", time:"当落発表", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"touraku",
       title:"Musical『GYPSY』当落発表", sp:"",
       place:"",
       form:"チケット申込の当落発表",
@@ -4058,7 +4144,7 @@
       notes:[]
     },
     "gypsy-nyukin-0126": {
-      date:"2026-01-26", dow:"月", time:"23:00 まで", cat:"task", catLabel:"タスク",
+      date:"2026-01-26", dow:"月", time:"23:00 まで", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"paydeadline",
       title:"Musical『GYPSY』入金締切", sp:"",
       place:"",
       form:"チケット代金の入金締切",
@@ -7912,7 +7998,7 @@
       ]
     },
     "gypsy-senko-0208": {
-      date:"2026-02-08", dow:"日", time:"受付最終日", cat:"task", catLabel:"タスク",
+      date:"2026-02-08", dow:"日", time:"受付最終日", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"deadline",
       title:"Musical『GYPSY』公式サイト先行受付最終日", sp:"",
       place:"",
       form:"公式サイト先行",
@@ -7920,7 +8006,7 @@
       notes:[]
     },
     "tour-fc-shimekiri-0512": {
-      date:"2026-05-12", dow:"火", time:"12:00 申込締切", cat:"task", catLabel:"タスク",
+      date:"2026-05-12", dow:"火", time:"12:00 申込締切", cat:"task", catLabel:"タスク", ttype:"ticket", tphase:"deadline",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』FC先行申込締切", sp:"",
       place:"",
       form:"申込 5/7（木）11:00 〜 5/12（火）12:00",
@@ -8052,7 +8138,7 @@
       ]
     },
     "event-apply-deadline": {
-      date:"2026-12-15", dow:"火", time:"23:59 締切", cat:"task", catLabel:"タスク",
+      date:"2026-12-15", dow:"火", time:"23:59 締切", cat:"task", catLabel:"タスク", ttype:"other", tphase:"deadline",
       title:"デビューシングル発売記念イベント＆ハイタッチ会 応募締切（23:59まで）", sp:"",
       place:"",
       form:"応募 12/8（火）13:00 〜 12/15（火）23:59",
@@ -8174,7 +8260,18 @@
     { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130188165365596517", text:"", date:"2026年12月8日", postedAt:"2026-12-08T15:30:10+09:00" },
     { label:"KEY TO LIT公式X", url:"https://x.com/KEYTOLIT_UM/status/2130210773037375671", text:"", date:"2026年12月8日", postedAt:"2026-12-08T17:00:00+09:00" },
     { label:"anan公式X", url:"https://x.com/anan_mag/status/2130225889426493932", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:00:04+09:00" },
-    { label:"anan公式X", url:"https://x.com/anan_mag/status/2130230274361344183", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:17:29+09:00" }
+    { label:"anan公式X", url:"https://x.com/anan_mag/status/2130230274361344183", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:17:29+09:00" },
+    { label:"ORICON公式X", url:"https://x.com/oricon/status/2130245165982093734", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:16:40+09:00" },
+    { label:"ORICON公式X", url:"https://x.com/oricon/status/2130252215566897392", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:44:41+09:00" },
+    { label:"Oggi公式X", url:"https://x.com/oggi_jp/status/2130255394559942681", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:57:18+09:00" },
+    { label:"ENCOUNT公式X", url:"https://x.com/encountofficial/status/2130249078160409038", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:32:13+09:00" },
+    { label:"日刊スポーツ公式X", url:"https://x.com/nikkansports/status/2130249296171929772", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:33:04+09:00" },
+    { label:"ViVi公式X", url:"https://x.com/vivi_magazine/status/2130244247802822807", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:13:01+09:00" },
+    { label:"ZIP!公式X", url:"https://x.com/ZIP_TV/status/2130251109793173537", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:40:17+09:00" },
+    { label:"ノンストップ！公式X", url:"https://x.com/nonstop_fujitv/status/2130243260086141012", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:09:05+09:00" },
+    { label:"めざましテレビ公式X", url:"https://x.com/cx_mezamashi/status/2130244973576757468", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:15:54+09:00" },
+    { label:"news every.公式X", url:"https://x.com/ntvnewsevery/status/2130255095518646632", text:"", date:"2026年12月8日", postedAt:"2026-12-08T19:56:07+09:00" },
+    { label:"アサデス。公式X", url:"https://x.com/asadesu0600/status/2130226379430240310", text:"", date:"2026年12月8日", postedAt:"2026-12-08T18:02:01+09:00" }
   ];
 
   /* Flat day list: WEEKS order preserved; entries not in WEEKS are merged
@@ -8624,6 +8721,34 @@
     return !!goodsTypes[e.gdtype];
   }
 
+  /* タスクサブチップ（2段）のON/OFF状態。
+     1段目＝大項目（キー："ticket"＝チケット／"other"＝ほか、分類は
+     エントリの ttype フィールド）、2段目＝小項目（キー："start"＝
+     申込開始／"deadline"＝申込締切／"touraku"＝当落発表／"paystart"＝
+     入金開始／"paydeadline"＝支払締切／"general"＝一般販売、分類は
+     エントリの tphase フィールド）。どちらも各チップは独立トグルで、
+     段内は複数ONのときOR絞り込み、全部OFFならその段では絞らない。
+     最終判定は大項目と小項目のAND（大項目で対象を絞り、その中で
+     小項目ONがあれば該当フェーズのみ）。tphase を持たない fc-join は、
+     小項目が1つでもONのときは表示されない。いずれもフィルター専用で、
+     カード・詳細へのバッジ表示はしない。 */
+  var taskTypes = {};
+  function taskTypeActive(){
+    return !!(taskTypes.ticket || taskTypes.other);
+  }
+  function taskTypeMatch(e){
+    if (!taskTypeActive()) return true;
+    return !!taskTypes[e.ttype];
+  }
+  var taskPhases = {};
+  function taskPhaseActive(){
+    return !!(taskPhases.start || taskPhases.deadline || taskPhases.touraku || taskPhases.paystart || taskPhases.paydeadline || taskPhases.general);
+  }
+  function taskPhaseMatch(e){
+    if (!taskPhaseActive()) return true;
+    return !!taskPhases[e.tphase];
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -8886,6 +9011,9 @@
       /* グッズの種別（写真／グッズ／CD／円盤／ほか）で絞り込み中は、ONに
          なっている種別のいずれかに該当するグッズだけ出す（OR絞り込み） */
       if (filter === "goods" && goodsTypeActive()) return goodsTypeMatch(e);
+      /* タスクの2段サブチップ（大項目 ttype／小項目 tphase）で
+         絞り込み中は、大項目と小項目のANDで該当するタスクだけ出す */
+      if (filter === "task" && (taskTypeActive() || taskPhaseActive())) return taskTypeMatch(e) && taskPhaseMatch(e);
       return true;
     }));
   }
@@ -8911,6 +9039,10 @@
   var blogSubBtns = blogSub ? blogSub.querySelectorAll("button") : [];
   var goodsSub = document.getElementById("goodsSubFilters");
   var goodsSubBtns = goodsSub ? goodsSub.querySelectorAll("button") : [];
+  var taskTypeSub = document.getElementById("taskTypeFilters");
+  var taskTypeSubBtns = taskTypeSub ? taskTypeSub.querySelectorAll("button") : [];
+  var taskPhaseSub = document.getElementById("taskPhaseFilters");
+  var taskPhaseSubBtns = taskPhaseSub ? taskPhaseSub.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -8962,6 +9094,25 @@
     goodsSub.hidden = !show;
     goodsSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", goodsTypes[x.getAttribute("data-gdtype")] ? "true" : "false"); });
   }
+  /* タスクサブチップ（2段：大項目／小項目）：大項目はタスクフィルタ
+     選択中でタグ絞り込み表示・カレンダー日選択表示でないときに出す。
+     小項目はそれに加えて大項目「チケット」がONのときだけ出す
+     （チケットOFF＝全部OFF／「ほか」だけONのときは行自体を隠す）。
+     チケットがOFFなら小項目の選択はリセットし、絞り込みが残らない
+     ようにする。他のサブチップと同じ独立トグルで、aria-pressed は
+     現在のON/OFF状態をそのまま反映する。 */
+  function syncTaskSub(){
+    var show = (filter === "task" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    if (!taskTypes.ticket && taskPhaseActive()) taskPhases = {};
+    if (taskTypeSub){
+      taskTypeSub.hidden = !show;
+      taskTypeSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskTypes[x.getAttribute("data-ttype")] ? "true" : "false"); });
+    }
+    if (taskPhaseSub){
+      taskPhaseSub.hidden = !(show && !!taskTypes.ticket);
+      taskPhaseSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskPhases[x.getAttribute("data-tphase")] ? "true" : "false"); });
+    }
+  }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
   function farToggleHTML(){
@@ -8990,6 +9141,7 @@
     syncSnsSub();
     syncBlogSub();
     syncGoodsSub();
+    syncTaskSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
        専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
        それ以外では両方とも隠しておく */
@@ -9012,6 +9164,8 @@
       if (snsSub) snsSub.hidden = true;
       if (blogSub) blogSub.hidden = true;
       if (goodsSub) goodsSub.hidden = true;
+      if (taskTypeSub) taskTypeSub.hidden = true;
+      if (taskPhaseSub) taskPhaseSub.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9812,6 +9966,8 @@
       snsTypes = {};
       blogTypes = {};
       goodsTypes = {};
+      taskTypes = {};
+      taskPhases = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -9871,6 +10027,28 @@
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-gdtype");
       goodsTypes[v] = !goodsTypes[v];
+      renderList();
+    });
+  });
+  /* タスク大項目チップ：各チップ独立トグル（複数ON可）。ONの大項目は
+     ORで絞り込み、全部OFFならタスク全件表示に戻る。
+     「チケット」をOFFに戻したら小項目の選択もリセットする
+     （小項目の行はチケットONのときだけ表示されるため） */
+  taskTypeSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-ttype");
+      taskTypes[v] = !taskTypes[v];
+      if (v === "ticket" && !taskTypes.ticket) taskPhases = {};
+      renderList();
+    });
+  });
+  /* タスク小項目チップ：各チップ独立トグル（複数ON可）。ONの小項目は
+     ORで絞り込み、全部OFFなら小項目では絞らない。大項目との併用時は
+     ANDで効く（renderList→matchingIds 側で判定） */
+  taskPhaseSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-tphase");
+      taskPhases[v] = !taskPhases[v];
       renderList();
     });
   });
