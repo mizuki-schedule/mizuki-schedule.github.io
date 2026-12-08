@@ -168,6 +168,10 @@
   /* テレビのソロチップ（出演形態行の先頭）：雑誌の項目チップ「ソロ」と
      同じローズ系にする。OFFは淡いローズ背景、ONは少し濃く＋濃い枠＋
      内側シャドウで、メンバーチップのON/OFFの差の付け方に合わせる */
+  /* テレビの出演形態行（ソロ〜グループの6チップ）は文字と余白を小さくして
+     必ず1段（1行）に収める。雑誌のメンバー行には影響させない */
+  #tvMemberFilters{flex-wrap:nowrap;gap:4px;}
+  #tvMemberFilters button{padding:2px 5px;font-size:9px;min-height:24px;line-height:1.4;white-space:nowrap;}
   #tvMemberFilters button[data-member="solo"]{background:#fdf1f4;border-color:#f0c3d2;color:#5c2a3a;}
   #tvMemberFilters button[data-member="solo"][aria-pressed="true"]{background:#f3b8cd;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
   /* ブログサブチップ：コラム別の色分け（生存確認＝薄い赤／気まぐれ法蓮草＝薄い緑）。
@@ -1932,7 +1936,7 @@
 
     },
     "chotag-0321": {
-      date:"2026-03-21", dow:"土", time:"14:00 – 16:00", cat:"tv", catLabel:"TV", tvtype:"music",
+      date:"2026-03-21", dow:"土", time:"14:00 – 16:00", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『超タッグ祭』", sp:"",
       place:"TBS系",
       form:"KEY TO LIT",
@@ -1971,7 +1975,7 @@
       ]
     },
     "kaikai-0403": {
-      date:"2026-04-03", dow:"金", time:"24:45 – 25:15", cat:"tv", catLabel:"TV", tvtype:"music",
+      date:"2026-04-03", dow:"金", time:"24:45 – 25:15", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『界隈×界隈2026！春の「ライブ配信界隈」祭り』", sp:"",
       place:"フジテレビ系",
       form:"KEY TO LIT",
@@ -1984,7 +1988,7 @@
 
     },
     "karaoke-0410": {
-      date:"2026-04-10", dow:"金", time:"19:25 – 21:54", cat:"tv", catLabel:"TV", tvtype:"music",
+      date:"2026-04-10", dow:"金", time:"19:25 – 21:54", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"other",
       title:"『THEカラオケ★バトル U-18歌うま王座決定戦2026』", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2207,7 +2211,7 @@
       ]
     },
     "kiteretsu-sp1": {
-      date:"2026-06-13", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"drama",
+      date:"2026-06-13", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル!?』第1話", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
@@ -2234,7 +2238,7 @@
       ]
     },
     "kiteretsu-sp2": {
-      date:"2026-06-20", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"drama",
+      date:"2026-06-20", dow:"土", time:"25:25 – 26:10", cat:"tv", catLabel:"TV", tvtype:"variety", tvsub:"kite",
       title:"『キテレツキテル!?』最終話", sp:"",
       place:"テレビ東京系",
       form:"KEY TO LIT",
