@@ -144,7 +144,7 @@
   .mag-sub[hidden]{display:none;}
   .mag-sub button{
     border-radius:999px;border:1px solid var(--line);
-    background:var(--paper);color:var(--ink-soft);padding:4px 12px;font-size:11.5px;font-weight:700;min-height:32px;
+    background:var(--paper);color:var(--ink-soft);padding:4px 12px;font-size:10.5px;font-weight:700;min-height:32px;
   }
   .mag-sub button[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);}
   /* 項目ごとの色：ソロ＝ローズピンク／レポのみ＝ラベンダー紫（表紙✨は金のまま） */
@@ -611,14 +611,14 @@
         <button type="button" data-gtype="other" aria-pressed="false">ほか</button>
       </div>
       <div class="mag-sub" id="snsSubFilters" role="group" aria-label="配信の種別で絞り込み" hidden>
-        <button type="button" data-stype="youtube" aria-pressed="false">YouTube</button>
-        <button type="button" data-stype="shorts" aria-pressed="false">ショート</button>
+        <button type="button" data-stype="radio" aria-pressed="false">ラジオ</button>
         <button type="button" data-stype="live" aria-pressed="false">生配信</button>
         <button type="button" data-stype="sss" aria-pressed="false">SSS</button>
-        <button type="button" data-stype="mv" aria-pressed="false">MV/performance</button>
         <button type="button" data-stype="doc" aria-pressed="false">ドキュメンタリー</button>
-        <button type="button" data-stype="radio" aria-pressed="false">ラジオ</button>
         <button type="button" data-stype="other" aria-pressed="false">そのほか</button>
+        <button type="button" data-stype="youtube" aria-pressed="false">YouTube</button>
+        <button type="button" data-stype="shorts" aria-pressed="false">ショート</button>
+        <button type="button" data-stype="mv" aria-pressed="false">MV/performance</button>
       </div>
     </div>
 
