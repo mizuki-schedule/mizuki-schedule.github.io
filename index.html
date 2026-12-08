@@ -651,6 +651,13 @@
         <button type="button" data-btype="seizon" aria-pressed="false">みずきの生存確認</button>
         <button type="button" data-btype="kimagure" aria-pressed="false">気まぐれ法蓮草</button>
       </div>
+      <div class="mag-sub" id="goodsSubFilters" role="group" aria-label="グッズの種別で絞り込み" hidden>
+        <button type="button" data-gdtype="photo" aria-pressed="false">写真</button>
+        <button type="button" data-gdtype="goods" aria-pressed="false">グッズ</button>
+        <button type="button" data-gdtype="cd" aria-pressed="false">CD</button>
+        <button type="button" data-gdtype="disc" aria-pressed="false">円盤</button>
+        <button type="button" data-gdtype="other" aria-pressed="false">ほか</button>
+      </div>
     </div>
 
     <div id="pastBar" hidden>
@@ -1144,7 +1151,7 @@
       ]
     },
     "cd-debut-1209": {
-      date:"2026-12-09", dow:"水", time:"", cat:"", catLabel:"",
+      date:"2026-12-09", dow:"水", time:"", cat:"goods", catLabel:"グッズ", gdtype:"cd",
       title:"CDデビュー『KEY TERUYA2 〜キテルヤツ〜』発売", sp:"",
       place:"",
       form:"",
@@ -1381,7 +1388,7 @@
       ]
     },
     "countdown-goods-1229": {
-      date:"2026-12-29", dow:"火", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-12-29", dow:"火", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『COUNTDOWN CONCERT 2026-2027 STARTO to WORLD』オフィシャルグッズ", sp:"",
       place:"ファミクラストア（オンライン）",
       form:"KEY TO LIT",
@@ -1394,7 +1401,7 @@
       ]
     },
     "greeting1-1217": {
-      date:"2026-12-17", dateEnd:"2027-01-31", dow:"木", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-12-17", dateEnd:"2027-01-31", dow:"木", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"『Holiday Greeting Collection 2026-2027』第1弾 THE BEST EDITION（ミニフォト）", sp:"",
       place:"ファミクラストア（店舗・オンライン）",
       form:"KEY TO LIT",
@@ -1407,7 +1414,7 @@
       ]
     },
     "greeting2-1229": {
-      date:"2026-12-29", dateEnd:"2027-01-31", dow:"火", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-12-29", dateEnd:"2027-01-31", dow:"火", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"『Holiday Greeting Collection 2026-2027』第2弾 Greetingうちわ・ミニうちわ・ましかくフォト", sp:"",
       place:"ファミクラストア（店舗・オンライン）",
       form:"KEY TO LIT",
@@ -1420,7 +1427,7 @@
       ]
     },
     "greeting-end-0131": {
-      date:"2027-01-31", dow:"日", time:"23:59 販売終了", cat:"goods", catLabel:"グッズ",
+      date:"2027-01-31", dow:"日", time:"23:59 販売終了", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"『Holiday Greeting Collection 2026-2027』販売終了", sp:"",
       place:"ファミクラストア（店舗・オンライン）",
       form:"KEY TO LIT",
@@ -4097,7 +4104,7 @@
 
     },
     "starfes-goods-0129": {
-      date:"2026-01-29", dow:"木", time:"発売日", cat:"goods", catLabel:"グッズ",
+      date:"2026-01-29", dow:"木", time:"発売日", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"『ジュニア STAR to FESTIVAL 2026』グッズオフショット発売", sp:"",
       place:"",
       form:"ファミクラストア（店舗・オンライン）",
@@ -7828,7 +7835,7 @@
       notes:[]
     },
     "tour-goods-offshot-0711": {
-      date:"2026-07-11", dow:"土", time:"販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-07-11", dow:"土", time:"販売開始", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』グッズオフショット販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -7840,7 +7847,7 @@
       ]
     },
     "profile-offshot-0727": {
-      date:"2026-07-27", dow:"月", time:"販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-07-27", dow:"月", time:"販売開始", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"プロフィール写真撮影オフショット2026夏 販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -7848,7 +7855,7 @@
       notes:[]
     },
     "tour-goods-1010": {
-      date:"2026-10-10", dow:"土", time:"19:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-10-10", dow:"土", time:"19:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』オフィシャルグッズ", sp:"",
       place:"ファミクラストア（MERCH MARKET）",
       form:"KEY TO LIT",
@@ -7862,7 +7869,7 @@
       ]
     },
     "tour-goods-1016": {
-      date:"2026-10-16", dow:"金", time:"23:00 販売終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-10-16", dow:"金", time:"23:00 販売終了", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』オフィシャルグッズ", sp:"",
       place:"ファミクラストア（MERCH MARKET）",
       form:"KEY TO LIT",
@@ -7875,7 +7882,7 @@
       ]
     },
     "famiclub-goods-1126": {
-      date:"2026-11-26", dow:"木", time:"販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-11-26", dow:"木", time:"販売開始", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"ジュニア ファミクラストアオリジナルグッズ販売開始", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -7888,7 +7895,7 @@
       ]
     },
     "calendar-2027-1201": {
-      date:"2026-12-01", dow:"火", time:"予約開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-12-01", dow:"火", time:"予約開始", cat:"goods", catLabel:"グッズ", gdtype:"other",
       title:"『KEY TO LITカレンダー2027-2028』予約開始", sp:"",
       place:"",
       form:"",
@@ -7921,7 +7928,7 @@
       notes:[]
     },
     "offshot-end-1015": {
-      date:"2026-10-15", dow:"木", time:"販売終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-10-15", dow:"木", time:"販売終了", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"オフショット販売終了", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -7929,7 +7936,7 @@
       notes:[]
     },
     "famiclub-goods-end-1130": {
-      date:"2026-11-30", dow:"月", time:"23:59 販売終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-11-30", dow:"月", time:"23:59 販売終了", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"ジュニア ファミクラストアオリジナルグッズ販売終了", sp:"",
       place:"",
       form:"ファミクラストア",
@@ -7938,7 +7945,7 @@
       notes:[]
     },
     "tour-goods-0611": {
-      date:"2026-06-11", dow:"木", time:"12:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-06-11", dow:"木", time:"12:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』オフィシャルグッズ", sp:"",
       place:"ファミクラストア（MERCH MARKET）",
       form:"KEY TO LIT",
@@ -7951,7 +7958,7 @@
       ]
     },
     "tour-goods-0617": {
-      date:"2026-06-17", dow:"水", time:"23:00 販売終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-06-17", dow:"水", time:"23:00 販売終了", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『KEY TO LIT Arena Tour 2026 NEO CLASSICS』オフィシャルグッズ", sp:"",
       place:"ファミクラストア（MERCH MARKET）",
       form:"KEY TO LIT",
@@ -7964,7 +7971,7 @@
       ]
     },
     "wakeup-bd-0318": {
-      date:"2026-03-18", dow:"水", time:"23:59 受付終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-03-18", dow:"水", time:"23:59 受付終了", cat:"goods", catLabel:"グッズ", gdtype:"disc",
       title:"『KEY TO LIT Arena Tour 2025 WAKE UP THE FOOL』Blu-ray&DVD", sp:"",
       place:"ファミクラストア（オンライン）",
       form:"KEY TO LIT",
@@ -7978,7 +7985,7 @@
       ]
     },
     "hapinui-0604": {
-      date:"2026-06-04", dow:"木", time:"販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-06-04", dow:"木", time:"販売開始", cat:"goods", catLabel:"グッズ", gdtype:"goods",
       title:"『はぴぬいcollection』", sp:"",
       place:"ファミクラストア（店舗・オンライン）",
       form:"ACEes／KEY TO LIT／B&ZAI",
@@ -7991,7 +7998,7 @@
       ]
     },
     "starfes-bd-0813": {
-      date:"2026-08-13", dow:"木", time:"23:59 受付終了", cat:"goods", catLabel:"グッズ",
+      date:"2026-08-13", dow:"木", time:"23:59 受付終了", cat:"goods", catLabel:"グッズ", gdtype:"disc",
       title:"『ジュニア STAR to FESTIVAL 2026』Blu-ray&DVD", sp:"",
       place:"ファミクラストア（オンライン）",
       form:"ジュニア",
@@ -8006,7 +8013,7 @@
       ]
     },
     "kitekare-deadline": {
-      date:"2027-01-25", dow:"月", time:"予約締切", cat:"goods", catLabel:"グッズ",
+      date:"2027-01-25", dow:"月", time:"予約締切", cat:"goods", catLabel:"グッズ", gdtype:"other",
       title:"『KEY TO LIT calendar 2027.4→2028.3『KEY2YOU』』予約締切", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -8019,7 +8026,7 @@
       ]
     },
     "kitekare-release": {
-      date:"2027-03-19", dow:"金", time:"発売日", cat:"goods", catLabel:"グッズ",
+      date:"2027-03-19", dow:"金", time:"発売日", cat:"goods", catLabel:"グッズ", gdtype:"other",
       title:"『KEY TO LIT calendar 2027.4→2028.3『KEY2YOU』』発売", sp:"",
       place:"",
       form:"KEY TO LIT",
@@ -8032,7 +8039,7 @@
       ]
     },
     "famikura-photo-1209": {
-      date:"2026-12-09", dow:"水", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ",
+      date:"2026-12-09", dow:"水", time:"10:00 販売開始", cat:"goods", catLabel:"グッズ", gdtype:"photo",
       title:"ファミクラストア 新写真（『KEY TERUYA2 ～キテルヤツ〜』MV＆ジャケ写オフショット）販売開始", sp:"",
       place:"ファミクラストア",
       form:"KEY TO LIT",
@@ -8601,6 +8608,22 @@
     return !!blogTypes[e.btype];
   }
 
+  /* グッズサブチップのON/OFF状態（キー："photo"＝写真／"goods"＝
+     グッズ／"cd"＝CD／"disc"＝円盤（Blu-ray&DVD）／"other"＝ほか
+     （カレンダー含む））。現場・配信・ブログのサブチップと同じく
+     各チップは独立トグルで、複数ONのときはOR絞り込み、全部OFFなら
+     グッズ全件表示。分類はエントリの gdtype フィールドで判定し、
+     フィルター専用（カード・詳細への表示はしない）。
+     CDデビュー（cd-debut-1209）は gdtype:"cd" でCDチップに入る。 */
+  var goodsTypes = {};
+  function goodsTypeActive(){
+    return !!(goodsTypes.photo || goodsTypes.goods || goodsTypes.cd || goodsTypes.disc || goodsTypes.other);
+  }
+  function goodsTypeMatch(e){
+    if (!goodsTypeActive()) return true;
+    return !!goodsTypes[e.gdtype];
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -8860,6 +8883,9 @@
       /* ブログの種別（みずきの生存確認／気まぐれ法蓮草）で絞り込み中は、ONに
          なっている種別のいずれかに該当するブログだけ出す（OR絞り込み） */
       if (filter === "blog" && blogTypeActive()) return blogTypeMatch(e);
+      /* グッズの種別（写真／グッズ／CD／円盤／ほか）で絞り込み中は、ONに
+         なっている種別のいずれかに該当するグッズだけ出す（OR絞り込み） */
+      if (filter === "goods" && goodsTypeActive()) return goodsTypeMatch(e);
       return true;
     }));
   }
@@ -8883,6 +8909,8 @@
   var snsSubBtns = snsSub ? snsSub.querySelectorAll("button") : [];
   var blogSub = document.getElementById("blogSubFilters");
   var blogSubBtns = blogSub ? blogSub.querySelectorAll("button") : [];
+  var goodsSub = document.getElementById("goodsSubFilters");
+  var goodsSubBtns = goodsSub ? goodsSub.querySelectorAll("button") : [];
   /* 雑誌サブチップ（表紙✨／ソロ／レポのみ）は、雑誌フィルタ
      選択中でタグ絞り込み表示でないときだけ出す。各チップは独立
      トグルなので、aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -8925,6 +8953,15 @@
     blogSub.hidden = !show;
     blogSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", blogTypes[x.getAttribute("data-btype")] ? "true" : "false"); });
   }
+  /* グッズサブチップは、グッズフィルタ選択中でタグ絞り込み表示・
+     カレンダー日選択表示でないときだけ出す。ブログサブチップと
+     同じ独立トグルで、aria-pressed は現在のON/OFF状態をそのまま反映する。 */
+  function syncGoodsSub(){
+    if (!goodsSub) return;
+    var show = (filter === "goods" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    goodsSub.hidden = !show;
+    goodsSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", goodsTypes[x.getAttribute("data-gdtype")] ? "true" : "false"); });
+  }
   /* 30日より先の開閉ボタン（閉じているときは一覧下部に、開いている
      ときは先の予定の上下に出して再折りたたみできるようにする） */
   function farToggleHTML(){
@@ -8952,6 +8989,7 @@
     syncGenbaSub();
     syncSnsSub();
     syncBlogSub();
+    syncGoodsSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
        専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
        それ以外では両方とも隠しておく */
@@ -8973,6 +9011,7 @@
       if (genbaSub) genbaSub.hidden = true;
       if (snsSub) snsSub.hidden = true;
       if (blogSub) blogSub.hidden = true;
+      if (goodsSub) goodsSub.hidden = true;
       if (taskSection) taskSection.hidden = true;
       if (pastBar) pastBar.hidden = true;
       if (pastCals) pastCals.hidden = true;
@@ -9217,6 +9256,10 @@
        （または過去表示中）だけ行ごと表示する */
     pastBar.hidden = !(hasPast || showPast);
     if (pastCals) pastCals.hidden = !showPast;
+    /* 過去表示中は過去専用カレンダーだけを出し、下部の通常の
+       月カレンダー（#schedCal）は隠す（両方が出ると同じカレンダーが
+       2つ並んで見えるため）。今日に戻れば通常カレンダーが戻る */
+    if (schedCal) schedCal.hidden = showPast;
     bindDetailButtons(dayList);
     dayList.querySelectorAll(".js-far-toggle").forEach(function(b){
       b.addEventListener("click", function(){ showFar = !showFar; renderList(); });
@@ -9768,6 +9811,7 @@
       genbaTypes = {};
       snsTypes = {};
       blogTypes = {};
+      goodsTypes = {};
       showFar = false;
       calSelDate = null;
       filter = b.getAttribute("data-filter");
@@ -9821,6 +9865,15 @@
       renderList();
     });
   });
+  /* グッズサブチップ：各チップ独立トグル（複数ON可）。ONの種別は
+     ORで絞り込み、全部OFFならグッズ全件表示に戻る */
+  goodsSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-gdtype");
+      goodsTypes[v] = !goodsTypes[v];
+      renderList();
+    });
+  });
   /* ---------- Month calendar: 1ヶ月表示＋前月／後月切り替え（Mon-start） ----------
      画面下部は今月（Asia/Tokyo）を初期表示にし、データのある月の範囲で
      前月／後月へ自由に移動できる。予定のある日をタップすると、
@@ -9828,7 +9881,7 @@
      「今日に戻る」ボタンでタップ前の表示に戻る。「<<<」（過去表示）側の過去月
      カレンダーも同じ1ヶ月切替形式で、今月より前のデータ月だけを辿る。
      セルの赤い点は廃止し、その日のカテゴリアイコン（重複なし）を
-     日付の下に小さく並べる。カテゴリなしのCDデビューだけは 🎉。 */
+     日付の下に小さく並べる。CDデビューだけは 🎉 で示す。 */
   (function buildCalendars(){
     var bottom = document.getElementById("calendars");
     if(!bottom) return;
@@ -9866,14 +9919,15 @@
     var dows = ["月","火","水","木","金","土","日"];
     var CAT_ORDER = ["tv","mag","genba","sns","blog","goods","task"];
     /* その日のアイコン列：カテゴリごとに1個だけ（重複なし）。
-       カテゴリなしエントリ（CDデビュー）がある日は 🎉 を1つ付ける */
+       CDデビュー（DEBUT_ID）がある日は、グッズ扱いでも 🎉 を1つ付ける */
     function dayIcons(iso){
       var ids = byDate[iso];
       if (!ids) return "";
       var seen = {}, debut = false;
       ids.forEach(function(id){
         var c = ENTRIES[id].cat;
-        if (c && CAT_ICONS[c]) seen[c] = true;
+        if (id === DEBUT_ID) debut = true;
+        else if (c && CAT_ICONS[c]) seen[c] = true;
         else if (!c) debut = true;
       });
       var s = "";
