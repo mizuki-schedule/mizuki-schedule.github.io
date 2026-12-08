@@ -105,8 +105,13 @@
   }
   /* 上部操作行（通常一覧のみ）：左端に控えめな「<<<」ボタンだけを置く。
      SNSビューではこの行自体を出さない（<<<はSNS欄に不要）。 */
-  #pastBar{margin:0 0 12px;}
+  #pastBar{margin:0 0 12px;display:flex;align-items:center;gap:10px;}
   #pastBar[hidden]{display:none;}
+  /* 「今日に戻る」ボタン行の右端に出す表示中件数（控えめに） */
+  .list-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;white-space:nowrap;}
+  .prog-bar .list-count{margin-left:0;}
+  .sns-back-row{position:relative;}
+  .sns-back-row .list-count{position:absolute;right:2px;top:50%;transform:translateY(-50%);margin-left:0;}
   .past-btn{
     border:1px solid var(--gold-dark);background:var(--paper);color:var(--red-deep);
     font-size:11.5px;font-weight:800;padding:3px 9px;min-height:28px;
@@ -147,6 +152,19 @@
   .mag-sub button[data-mfeature="live"][aria-pressed="true"]{background:#6f4fa3;color:#fff;border-color:#6f4fa3;}
   /* メンバーチップ行：項目チップのすぐ下に続け、区切り線は重ねない */
   .mag-sub.mag-members{border-top:none;margin-top:6px;padding-top:0;}
+  /* メンバーチップ：ひと回り小さく（5つすべて） */
+  .mag-sub.mag-members{gap:5px;}
+  .mag-sub.mag-members button{padding:2px 9px;font-size:10.5px;min-height:26px;line-height:1.4;}
+  /* メンバーチップ OFF：薄めのメンバーカラー背景（グループは現状のまま） */
+  .mag-sub.mag-members button[data-member="iwasaki"]{background:#fcfcfc;border-color:#dcd6d8;color:#3d2f33;}
+  .mag-sub.mag-members button[data-member="nakamura"]{background:#fdeef3;border-color:#f0c3d2;color:#5c2a3a;}
+  .mag-sub.mag-members button[data-member="igari"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
+  .mag-sub.mag-members button[data-member="sasaki"]{background:#eaf2fd;border-color:#bfd4f2;color:#243b5c;}
+  /* メンバーチップ ON：色を少し濃く＋枠線を濃くしてOFFとの差をはっきり出す */
+  .mag-sub.mag-members button[data-member="iwasaki"][aria-pressed="true"]{background:#ececec;border-color:#8f8a8d;color:#241a1c;box-shadow:inset 0 0 0 1px #8f8a8d;}
+  .mag-sub.mag-members button[data-member="nakamura"][aria-pressed="true"]{background:#f9c9da;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
+  .mag-sub.mag-members button[data-member="igari"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+  .mag-sub.mag-members button[data-member="sasaki"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
 
   /* ---------- Day blocks ---------- */
   .day{
@@ -591,6 +609,7 @@
 
     <div id="pastBar" hidden>
       <button type="button" id="showPastBtn" class="past-btn">&lt;&lt;&lt;</button>
+      <span class="list-count" id="pastCount"></span>
     </div>
 
     <div id="snsTabsBar" hidden>
@@ -8669,7 +8688,8 @@
       var calIds = sortDayIds(idsForCalDate(calSelDate));
       var calDay = { date: calSelDate, dow: dowOfIso(calSelDate), ids: calIds };
       var calHtml = '<div class="prog-bar"><h2>' + snsDateLabel(calSelDate) + 'の予定</h2>'
-        + '<button type="button" class="prog-clear" id="clearCalDayBtn">↩ 今日に戻る</button></div>';
+        + '<button type="button" class="prog-clear" id="clearCalDayBtn">↩ 今日に戻る</button>'
+        + '<span class="list-count">' + calIds.length + '件</span></div>';
       if (calIds.length) calHtml += dayHTML(calDay, calIds, calToday);
       else calHtml += '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
       dayList.innerHTML = calHtml;
@@ -8802,7 +8822,7 @@
         }
         snsHtml += '</section>';
         if (!isTodaySel){
-          snsHtml += '<div class="sns-back-row"><button type="button" class="sns-back-btn" id="snsBackToday">↩ 今日に戻る</button></div>';
+          snsHtml += '<div class="sns-back-row"><button type="button" class="sns-back-btn" id="snsBackToday">↩ 今日に戻る</button><span class="list-count">' + snsItems.length + '件</span></div>';
         }
         snsHtml += snsCalHTML();
       }
@@ -8816,7 +8836,7 @@
     var startDate = today;
     var pastStart = yesterdayStr();
     var html = "";
-    var hasPast = false, shownCount = 0;
+    var hasPast = false, shownCount = 0, entryCount = 0;
     if (showPast){
       var pastDays = DAYS.filter(function(day){ return day.date <= pastStart; }).slice().reverse();
       pastDays.forEach(function(day){
@@ -8827,6 +8847,7 @@
           if (filter === "all" || day.date !== pastStart) return;
         }
         shownCount++;
+        entryCount += shown.length;
         html += dayHTML(day, shown, today);
       });
     } else {
@@ -8834,7 +8855,7 @@
          「さらに先を確認」ボタンで開閉できる折りたたみに分ける
          （期間テキストは出さない）。過去ビューは従来どおり全件。 */
       var farLimit = addDaysStr(today, 29);
-      var nearHtml = "", farHtml = "", farCount = 0;
+      var nearHtml = "", farHtml = "", farCount = 0, farEntryCount = 0;
       DAYS.forEach(function(day){
         var shown = matchingIds(day);
         if (day.date < startDate){
@@ -8848,23 +8869,31 @@
         }
         if (day.date > farLimit){
           farCount++;
+          farEntryCount += shown.length;
           farHtml += dayHTML(day, shown, today);
           return;
         }
         shownCount++;
+        entryCount += shown.length;
         nearHtml += dayHTML(day, shown, today);
       });
       html = nearHtml;
       if (farCount > 0){
         shownCount += farCount;
         html += farToggleHTML();
-        if (showFar) html += farHtml + farToggleHTML();
+        if (showFar){
+          entryCount += farEntryCount;
+          html += farHtml + farToggleHTML();
+        }
       }
     }
     if (shownCount === 0) html = '<section class="day"><div class="day-body"><p class="empty">なし</p></div></section>';
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
     pastBtn.textContent = showPast ? "今日に戻る" : "<<<";
+    /* ボタン行の右端に、現在表示中のエントリ件数を出す */
+    var pastCountEl = document.getElementById("pastCount");
+    if (pastCountEl) pastCountEl.textContent = entryCount + "件";
     /* 通常一覧の操作行は「<<<」ボタンだけ。過去があるとき
        （または過去表示中）だけ行ごと表示する */
     pastBar.hidden = !(hasPast || showPast);
