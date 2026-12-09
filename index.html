@@ -178,6 +178,9 @@
      生存確認＝薄い赤／シェフの気まぐれ法蓮草＝薄い水色）。
      OFFは淡い背景、ONはメンバーチップと同じく少し濃く＋枠線を濃く＋内側シャドウで差を出す。
      汎用の金ONルールより後に書いてこちらを優先させる。 */
+  /* ブログのサブチップ4つは文字と余白を少し小さくし、折り返さず横一列に収める */
+  #blogSubFilters{flex-wrap:nowrap;gap:4px;}
+  #blogSubFilters button{padding:2px 5px;font-size:9px;min-height:24px;line-height:1.4;white-space:nowrap;}
   #blogSubFilters button[data-btype="old"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
   #blogSubFilters button[data-btype="cho"]{background:#fdf8e1;border-color:#e8d98a;color:#6b5a00;}
   #blogSubFilters button[data-btype="seizon"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
@@ -7886,7 +7889,7 @@
       title:"『超猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"CDデビュー記念・全員一斉更新",
+      meta:"みずきの生存確認",
       notes:[],
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2130499029075468292", text:"", date:"2026年12月9日" }
