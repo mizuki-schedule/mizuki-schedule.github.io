@@ -174,13 +174,18 @@
   #tvMemberFilters button{padding:2px 5px;font-size:9px;min-height:24px;line-height:1.4;white-space:nowrap;}
   #tvMemberFilters button[data-member="solo"]{background:#fdf1f4;border-color:#f0c3d2;color:#5c2a3a;}
   #tvMemberFilters button[data-member="solo"][aria-pressed="true"]{background:#f3b8cd;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
-  /* ブログサブチップ：コラム別の色分け（生存確認＝薄い赤／気まぐれ法蓮草＝薄い緑）。
+  /* ブログサブチップ：4チップの色分け（猛読法蓮草＝薄い緑／超猛読法蓮草＝薄い金色っぽい黄色／
+     生存確認＝薄い赤／シェフの気まぐれ法蓮草＝薄い水色）。
      OFFは淡い背景、ONはメンバーチップと同じく少し濃く＋枠線を濃く＋内側シャドウで差を出す。
      汎用の金ONルールより後に書いてこちらを優先させる。 */
+  #blogSubFilters button[data-btype="old"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
+  #blogSubFilters button[data-btype="cho"]{background:#fdf8e1;border-color:#e8d98a;color:#6b5a00;}
   #blogSubFilters button[data-btype="seizon"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
-  #blogSubFilters button[data-btype="kimagure"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
+  #blogSubFilters button[data-btype="chef"]{background:#e6f4f7;border-color:#a9d3de;color:#1d4e5e;}
+  #blogSubFilters button[data-btype="old"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+  #blogSubFilters button[data-btype="cho"][aria-pressed="true"]{background:#f2df8a;border-color:#b89a2a;color:#4a3d00;box-shadow:inset 0 0 0 1px #b89a2a;}
   #blogSubFilters button[data-btype="seizon"][aria-pressed="true"]{background:#f6c6cd;border-color:#b94a5a;color:#4a1220;box-shadow:inset 0 0 0 1px #b94a5a;}
-  #blogSubFilters button[data-btype="kimagure"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+  #blogSubFilters button[data-btype="chef"][aria-pressed="true"]{background:#9fd8e8;border-color:#2b7f9e;color:#0e3547;box-shadow:inset 0 0 0 1px #2b7f9e;}
   /* タスク小項目チップ行：大項目行のすぐ下に続け、区切り線は重ねない */
   .mag-sub.task-phase-row{border-top:none;margin-top:4px;padding-top:0;gap:4px;}
   /* 小項目チップは大項目チップより一段小さくする（テレビの小項目行も同じ） */
@@ -226,7 +231,7 @@
     border:1px solid transparent;white-space:nowrap;
   }
   .blog-col-seizon{background:#fdeef0;border-color:#eec3c9;color:#8c2f3e;}
-  .blog-col-kimagure{background:#e9f5ec;border-color:#bcdcc4;color:#2f5b33;}
+  .blog-col-chef{background:#e6f4f7;border-color:#a9d3de;color:#1d5b6e;}
 
   /* ---------- Day blocks ---------- */
   .day{
@@ -703,8 +708,10 @@
         <button type="button" data-stype="other" aria-pressed="false">そのほか</button>
       </div>
       <div class="mag-sub" id="blogSubFilters" role="group" aria-label="ブログの種別で絞り込み" hidden>
+        <button type="button" data-btype="old" aria-pressed="false">猛読法蓮草</button>
+        <button type="button" data-btype="cho" aria-pressed="false">超猛読法蓮草</button>
         <button type="button" data-btype="seizon" aria-pressed="false">みずきの生存確認</button>
-        <button type="button" data-btype="kimagure" aria-pressed="false">気まぐれ法蓮草</button>
+        <button type="button" data-btype="chef" aria-pressed="false">シェフの気まぐれ法蓮草</button>
       </div>
       <div class="mag-sub" id="goodsSubFilters" role="group" aria-label="グッズの種別で絞り込み" hidden>
         <button type="button" data-gdtype="photo" aria-pressed="false">写真</button>
@@ -3968,11 +3975,11 @@
 
     },
     "horenso-0103": {
-      date:"2026-01-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0104": {
@@ -3997,11 +4004,11 @@
       video:"https://www.youtube.com/watch?v=Qnd2yIIajgE"
     },
     "horenso-0104": {
-      date:"2026-01-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0106": {
@@ -4028,11 +4035,11 @@
       ]
     },
     "horenso-0110": {
-      date:"2026-01-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0111": {
@@ -4057,11 +4064,11 @@
       video:"https://www.youtube.com/watch?v=SeMsbMYcLoE"
     },
     "horenso-0111": {
-      date:"2026-01-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0113": {
@@ -4088,11 +4095,11 @@
       ]
     },
     "horenso-0117": {
-      date:"2026-01-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0118": {
@@ -4117,11 +4124,11 @@
       video:"https://www.youtube.com/watch?v=8GqY6LUHDzY"
     },
     "horenso-0118": {
-      date:"2026-01-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0120": {
@@ -4206,11 +4213,11 @@
       ]
     },
     "horenso-0124": {
-      date:"2026-01-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0125": {
@@ -4235,11 +4242,11 @@
       video:"https://www.youtube.com/watch?v=Zfm8H04sEDg"
     },
     "horenso-0125": {
-      date:"2026-01-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "gypsy-nyukin-0126": {
@@ -4314,11 +4321,11 @@
       ]
     },
     "horenso-0131": {
-      date:"2026-01-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-01-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0201": {
@@ -4343,11 +4350,11 @@
       video:"https://www.youtube.com/watch?v=nlnSX7t5zwk"
     },
     "horenso-0201": {
-      date:"2026-02-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "eventgo-0202": {
@@ -4448,11 +4455,11 @@
       ]
     },
     "horenso-0207": {
-      date:"2026-02-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yt-0208": {
@@ -4477,11 +4484,11 @@
       video:"https://www.youtube.com/shorts/IUOLug3R8v0"
     },
     "horenso-0208": {
-      date:"2026-02-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0210": {
@@ -4535,11 +4542,11 @@
       ]
     },
     "horenso-0214": {
-      date:"2026-02-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0215": {
@@ -4564,11 +4571,11 @@
       video:"https://www.youtube.com/watch?v=WGbwP5gIc58"
     },
     "horenso-0215": {
-      date:"2026-02-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0217": {
@@ -4595,11 +4602,11 @@
       ]
     },
     "horenso-0221": {
-      date:"2026-02-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "tvlife-0306": {
@@ -4628,11 +4635,11 @@
       video:"https://www.youtube.com/watch?v=QXxIIbPOU7Q"
     },
     "horenso-0222": {
-      date:"2026-02-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0224": {
@@ -4710,11 +4717,11 @@
       ]
     },
     "horenso-0228": {
-      date:"2026-02-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-02-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0301": {
@@ -4739,11 +4746,11 @@
       video:"https://www.youtube.com/watch?v=Hwe5VMw-Q18"
     },
     "horenso-0301": {
-      date:"2026-03-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "cheer-67": {
@@ -4792,11 +4799,11 @@
       ]
     },
     "horenso-0307": {
-      date:"2026-03-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yt-0308": {
@@ -4812,11 +4819,11 @@
       video:"https://www.youtube.com/watch?v=AaaveWWM9nE"
     },
     "horenso-0308": {
-      date:"2026-03-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0310": {
@@ -4831,11 +4838,11 @@
       ]
     },
     "horenso-0314": {
-      date:"2026-03-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0315": {
@@ -4860,11 +4867,11 @@
       video:"https://www.youtube.com/watch?v=AvV9AInATuQ"
     },
     "horenso-0315": {
-      date:"2026-03-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0317": {
@@ -4879,11 +4886,11 @@
       ]
     },
     "horenso-0321": {
-      date:"2026-03-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "myojo-202605": {
@@ -4920,11 +4927,11 @@
       video:"https://www.youtube.com/watch?v=qgKzFZiSRtY"
     },
     "horenso-0322": {
-      date:"2026-03-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0324": {
@@ -4962,11 +4969,11 @@
 
     },
     "horenso-0328": {
-      date:"2026-03-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0329": {
@@ -4991,11 +4998,11 @@
       video:"https://www.youtube.com/watch?v=h5K2hlLI3RU"
     },
     "horenso-0329": {
-      date:"2026-03-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-03-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0331": {
@@ -5022,11 +5029,11 @@
       ]
     },
     "horenso-0404": {
-      date:"2026-04-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0405": {
@@ -5051,11 +5058,11 @@
       video:"https://www.youtube.com/watch?v=joRzjQhLG7M"
     },
     "horenso-0405": {
-      date:"2026-04-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0407": {
@@ -5070,11 +5077,11 @@
       ]
     },
     "horenso-0411": {
-      date:"2026-04-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "mini-202605": {
@@ -5112,11 +5119,11 @@
       video:"https://www.youtube.com/watch?v=g5LoK6w5-rk"
     },
     "horenso-0412": {
-      date:"2026-04-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0414": {
@@ -5131,11 +5138,11 @@
       ]
     },
     "horenso-0418": {
-      date:"2026-04-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0419": {
@@ -5160,11 +5167,11 @@
       video:"https://www.youtube.com/watch?v=dbmZdsnk0WY"
     },
     "horenso-0419": {
-      date:"2026-04-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0420": {
@@ -5238,11 +5245,11 @@
       ]
     },
     "horenso-0425": {
-      date:"2026-04-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0426": {
@@ -5267,11 +5274,11 @@
       video:"https://www.youtube.com/watch?v=Atwz-9X-aCc"
     },
     "horenso-0426": {
-      date:"2026-04-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-04-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0428": {
@@ -5370,11 +5377,11 @@
       ]
     },
     "horenso-0502": {
-      date:"2026-05-02", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-02", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0503": {
@@ -5399,11 +5406,11 @@
       video:"https://www.youtube.com/watch?v=1dcZw20RTOE"
     },
     "horenso-0503": {
-      date:"2026-05-03", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-03", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0505": {
@@ -5418,11 +5425,11 @@
       ]
     },
     "horenso-0509": {
-      date:"2026-05-09", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-09", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0510": {
@@ -5447,11 +5454,11 @@
       video:"https://www.youtube.com/watch?v=CZyOU_wnmQY"
     },
     "horenso-0510": {
-      date:"2026-05-10", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-10", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0512": {
@@ -5466,11 +5473,11 @@
       ]
     },
     "horenso-0516": {
-      date:"2026-05-16", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-16", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0517": {
@@ -5495,11 +5502,11 @@
       video:"https://www.youtube.com/watch?v=CCdc5_vcVVg"
     },
     "horenso-0517": {
-      date:"2026-05-17", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-17", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0519": {
@@ -5560,11 +5567,11 @@
       ]
     },
     "horenso-0523": {
-      date:"2026-05-23", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-23", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0524": {
@@ -5589,11 +5596,11 @@
       video:"https://www.youtube.com/watch?v=B_FSuxP0sdg"
     },
     "horenso-0524": {
-      date:"2026-05-24", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-24", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0526": {
@@ -5633,11 +5640,11 @@
 
     },
     "horenso-0530": {
-      date:"2026-05-30", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-30", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0531": {
@@ -5662,11 +5669,11 @@
       video:"https://www.youtube.com/watch?v=qDbJIKa8SXg"
     },
     "horenso-0531": {
-      date:"2026-05-31", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-05-31", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0602": {
@@ -5681,11 +5688,11 @@
       ]
     },
     "horenso-0606": {
-      date:"2026-06-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0607": {
@@ -5710,11 +5717,11 @@
       video:"https://www.youtube.com/watch?v=r8TvOeGHJ2M"
     },
     "horenso-0607": {
-      date:"2026-06-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0609": {
@@ -5742,11 +5749,11 @@
       ]
     },
     "horenso-0613": {
-      date:"2026-06-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0614": {
@@ -5771,11 +5778,11 @@
       video:"https://www.youtube.com/watch?v=jl13aV2izqQ"
     },
     "horenso-0614": {
-      date:"2026-06-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0616": {
@@ -5803,11 +5810,11 @@
       ]
     },
     "horenso-0620": {
-      date:"2026-06-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0621": {
@@ -5832,11 +5839,11 @@
       video:"https://www.youtube.com/watch?v=rq5WuAb7iBQ"
     },
     "horenso-0621": {
-      date:"2026-06-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "myojo-202608": {
@@ -5915,11 +5922,11 @@
       ]
     },
     "horenso-0627": {
-      date:"2026-06-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0628": {
@@ -5944,11 +5951,11 @@
       video:"https://www.youtube.com/watch?v=ijL2INUo-fk"
     },
     "horenso-0628": {
-      date:"2026-06-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-06-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0630": {
@@ -5963,11 +5970,11 @@
       ]
     },
     "horenso-0704": {
-      date:"2026-07-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0705": {
@@ -6004,11 +6011,11 @@
       video:"https://www.youtube.com/watch?v=bDBxwekN90Y"
     },
     "horenso-0705": {
-      date:"2026-07-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "musical-mag-202607": {
@@ -6060,11 +6067,11 @@
       ]
     },
     "horenso-0711": {
-      date:"2026-07-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0712": {
@@ -6089,11 +6096,11 @@
       video:"https://www.youtube.com/watch?v=x282XSR3p_E"
     },
     "horenso-0712": {
-      date:"2026-07-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0714": {
@@ -6121,11 +6128,11 @@
 
     },
     "horenso-0718": {
-      date:"2026-07-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "sportsrealive-0718": {
@@ -6149,11 +6156,11 @@
       video:"https://www.youtube.com/watch?v=s6Lyl03_k7c"
     },
     "horenso-0719": {
-      date:"2026-07-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yt-0720": {
@@ -6200,11 +6207,11 @@
       notes:[]
     },
     "horenso-0725": {
-      date:"2026-07-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0726": {
@@ -6229,11 +6236,11 @@
       video:"https://www.youtube.com/watch?v=Pr4E6k4rkv8"
     },
     "horenso-0726": {
-      date:"2026-07-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-07-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0728": {
@@ -6248,11 +6255,11 @@
       ]
     },
     "horenso-0801": {
-      date:"2026-08-01", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-01", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0802": {
@@ -6277,11 +6284,11 @@
       video:"https://www.youtube.com/watch?v=sxpBcS-168k"
     },
     "horenso-0802": {
-      date:"2026-08-02", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-02", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0804": {
@@ -6296,11 +6303,11 @@
       ]
     },
     "horenso-0808": {
-      date:"2026-08-08", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-08", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0809": {
@@ -6325,11 +6332,11 @@
       video:"https://www.youtube.com/watch?v=tDJIkLKqvbQ"
     },
     "horenso-0809": {
-      date:"2026-08-09", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-09", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0811": {
@@ -6344,11 +6351,11 @@
       ]
     },
     "horenso-0815": {
-      date:"2026-08-15", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-15", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0816": {
@@ -6373,11 +6380,11 @@
       video:"https://www.youtube.com/watch?v=en7E_MLVJ3g"
     },
     "horenso-0816": {
-      date:"2026-08-16", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-16", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0818": {
@@ -6417,11 +6424,11 @@
       ]
     },
     "horenso-0822": {
-      date:"2026-08-22", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-22", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "wppn-0822": {
@@ -6454,11 +6461,11 @@
       video:"https://www.youtube.com/watch?v=iROul4K0Bqc"
     },
     "horenso-0823": {
-      date:"2026-08-23", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-23", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0825": {
@@ -6525,11 +6532,11 @@
       ]
     },
     "horenso-0829": {
-      date:"2026-08-29", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-29", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yt-0830": {
@@ -6545,11 +6552,11 @@
       video:"https://www.youtube.com/watch?v=57V50MOYeno"
     },
     "horenso-0830": {
-      date:"2026-08-30", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-08-30", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0901": {
@@ -6656,11 +6663,11 @@
       ebook:"電子版",
     },
     "horenso-0905": {
-      date:"2026-09-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0906": {
@@ -6685,11 +6692,11 @@
       video:"https://www.youtube.com/watch?v=ratQy509oqE"
     },
     "horenso-0906": {
-      date:"2026-09-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0908": {
@@ -6753,11 +6760,11 @@
       ]
     },
     "horenso-0912": {
-      date:"2026-09-12", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-12", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0913": {
@@ -6782,11 +6789,11 @@
       video:"https://www.youtube.com/watch?v=Oxfwx4TRfuQ"
     },
     "horenso-0913": {
-      date:"2026-09-13", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-13", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "aera-gappei-0921": {
@@ -6814,11 +6821,11 @@
       ]
     },
     "horenso-0919": {
-      date:"2026-09-19", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-19", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-0920": {
@@ -6843,11 +6850,11 @@
       video:"https://www.youtube.com/watch?v=mshqq5NXdqo"
     },
     "horenso-0920": {
-      date:"2026-09-20", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-20", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0922": {
@@ -6901,11 +6908,11 @@
       ]
     },
     "horenso-0926": {
-      date:"2026-09-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "onvoice-5": {
@@ -6956,11 +6963,11 @@
       video:"https://www.youtube.com/watch?v=p4-gmSHUNnM"
     },
     "horenso-0927": {
-      date:"2026-09-27", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-09-27", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-0929": {
@@ -6999,11 +7006,11 @@
       ]
     },
     "horenso-1003": {
-      date:"2026-10-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-1004": {
@@ -7028,11 +7035,11 @@
       video:"https://www.youtube.com/watch?v=Kyhj4Uw20zs"
     },
     "horenso-1004": {
-      date:"2026-10-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1006": {
@@ -7069,11 +7076,11 @@
       ]
     },
     "horenso-1010": {
-      date:"2026-10-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yt-1011": {
@@ -7089,11 +7096,11 @@
       video:"https://www.youtube.com/watch?v=z12U3ZWckqU"
     },
     "horenso-1011": {
-      date:"2026-10-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1013": {
@@ -7143,11 +7150,11 @@
       ]
     },
     "horenso-1017": {
-      date:"2026-10-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-1018": {
@@ -7172,11 +7179,11 @@
       video:"https://www.youtube.com/watch?v=ezml2ECpqHM"
     },
     "horenso-1018": {
-      date:"2026-10-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "shuichi-1018": {
@@ -7262,11 +7269,11 @@
       ]
     },
     "horenso-1024": {
-      date:"2026-10-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-1025": {
@@ -7291,11 +7298,11 @@
       video:"https://www.youtube.com/watch?v=RaXiQnXFw-g"
     },
     "horenso-1025": {
-      date:"2026-10-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "goodmorning-1026": {
@@ -7394,11 +7401,11 @@
       ]
     },
     "horenso-1031": {
-      date:"2026-10-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-10-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "birthday-instalive-1031": {
@@ -7432,11 +7439,11 @@
       video:"https://www.youtube.com/watch?v=IZN1evTXHYw"
     },
     "horenso-1101": {
-      date:"2026-11-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1103": {
@@ -7451,11 +7458,11 @@
       ]
     },
     "horenso-1107": {
-      date:"2026-11-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-1108": {
@@ -7480,11 +7487,11 @@
       video:"https://www.youtube.com/watch?v=V8VfNHbKz2E"
     },
     "horenso-1108": {
-      date:"2026-11-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1110": {
@@ -7499,11 +7506,11 @@
       ]
     },
     "horenso-1114": {
-      date:"2026-11-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "yts-1115": {
@@ -7543,11 +7550,11 @@
       ]
     },
     "horenso-1115": {
-      date:"2026-11-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1117": {
@@ -7573,11 +7580,11 @@
       ]
     },
     "horenso-1121": {
-      date:"2026-11-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "sns-open-1022": {
@@ -7676,11 +7683,11 @@
       video:"https://www.youtube.com/shorts/TtwUjGxk2hU"
     },
     "horenso-1122": {
-      date:"2026-11-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "ktl-ch-1122": {
@@ -7707,11 +7714,11 @@
       ]
     },
     "horenso-1128": {
-      date:"2026-11-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "ktls-1129": {
@@ -7724,11 +7731,11 @@
       video:"https://www.youtube.com/shorts/-TBoEYKw4yY"
     },
     "horenso-1129": {
-      date:"2026-11-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-11-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "ktl-ch-1129": {
@@ -7846,19 +7853,19 @@
       ]
     },
     "horenso-1205": {
-      date:"2026-12-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-12-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "horenso-1206": {
-      date:"2026-12-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"kimagure",
+      date:"2026-12-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
       title:"『猛読法蓮草』", sp:"",
       place:"",
       form:"公式ブログ",
-      meta:"気まぐれ法蓮草",
+      meta:"シェフの気まぐれ法蓮草",
       notes:[]
     },
     "seizon-1208": {
@@ -7871,6 +7878,1419 @@
       posts:[
         { label:"FAMILY CLUB web公式X", url:"https://x.com/FCweb_info/status/2130272763458043934", text:"", date:"" }
       ]
+    },
+    "chef-1212": {
+      date:"2026-12-12", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1213": {
+      date:"2026-12-13", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1215": {
+      date:"2026-12-15", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1219": {
+      date:"2026-12-19", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1220": {
+      date:"2026-12-20", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1222": {
+      date:"2026-12-22", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1226": {
+      date:"2026-12-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1227": {
+      date:"2026-12-27", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1229": {
+      date:"2026-12-29", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0102": {
+      date:"2027-01-02", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0103": {
+      date:"2027-01-03", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0105": {
+      date:"2027-01-05", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0109": {
+      date:"2027-01-09", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0110": {
+      date:"2027-01-10", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0112": {
+      date:"2027-01-12", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0116": {
+      date:"2027-01-16", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0117": {
+      date:"2027-01-17", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0119": {
+      date:"2027-01-19", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0123": {
+      date:"2027-01-23", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0124": {
+      date:"2027-01-24", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0126": {
+      date:"2027-01-26", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0130": {
+      date:"2027-01-30", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0131": {
+      date:"2027-01-31", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0202": {
+      date:"2027-02-02", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0206": {
+      date:"2027-02-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0207": {
+      date:"2027-02-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0209": {
+      date:"2027-02-09", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0213": {
+      date:"2027-02-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0214": {
+      date:"2027-02-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0216": {
+      date:"2027-02-16", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0220": {
+      date:"2027-02-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0221": {
+      date:"2027-02-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0223": {
+      date:"2027-02-23", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0227": {
+      date:"2027-02-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0228": {
+      date:"2027-02-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0302": {
+      date:"2027-03-02", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0306": {
+      date:"2027-03-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0307": {
+      date:"2027-03-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0309": {
+      date:"2027-03-09", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0313": {
+      date:"2027-03-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0314": {
+      date:"2027-03-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0316": {
+      date:"2027-03-16", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0320": {
+      date:"2027-03-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0321": {
+      date:"2027-03-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0323": {
+      date:"2027-03-23", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0327": {
+      date:"2027-03-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0328": {
+      date:"2027-03-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0330": {
+      date:"2027-03-30", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0403": {
+      date:"2027-04-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0404": {
+      date:"2027-04-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0406": {
+      date:"2027-04-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0410": {
+      date:"2027-04-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0411": {
+      date:"2027-04-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0413": {
+      date:"2027-04-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0417": {
+      date:"2027-04-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0418": {
+      date:"2027-04-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0420": {
+      date:"2027-04-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0424": {
+      date:"2027-04-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0425": {
+      date:"2027-04-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0427": {
+      date:"2027-04-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0501": {
+      date:"2027-05-01", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0502": {
+      date:"2027-05-02", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0504": {
+      date:"2027-05-04", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0508": {
+      date:"2027-05-08", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0509": {
+      date:"2027-05-09", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0511": {
+      date:"2027-05-11", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0515": {
+      date:"2027-05-15", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0516": {
+      date:"2027-05-16", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0518": {
+      date:"2027-05-18", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0522": {
+      date:"2027-05-22", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0523": {
+      date:"2027-05-23", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0525": {
+      date:"2027-05-25", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0529": {
+      date:"2027-05-29", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0530": {
+      date:"2027-05-30", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0601": {
+      date:"2027-06-01", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0605": {
+      date:"2027-06-05", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0606": {
+      date:"2027-06-06", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0608": {
+      date:"2027-06-08", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0612": {
+      date:"2027-06-12", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0613": {
+      date:"2027-06-13", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0615": {
+      date:"2027-06-15", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0619": {
+      date:"2027-06-19", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0620": {
+      date:"2027-06-20", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0622": {
+      date:"2027-06-22", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0626": {
+      date:"2027-06-26", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0627": {
+      date:"2027-06-27", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0629": {
+      date:"2027-06-29", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0703": {
+      date:"2027-07-03", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0704": {
+      date:"2027-07-04", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0706": {
+      date:"2027-07-06", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0710": {
+      date:"2027-07-10", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0711": {
+      date:"2027-07-11", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0713": {
+      date:"2027-07-13", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0717": {
+      date:"2027-07-17", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0718": {
+      date:"2027-07-18", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0720": {
+      date:"2027-07-20", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0724": {
+      date:"2027-07-24", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0725": {
+      date:"2027-07-25", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0727": {
+      date:"2027-07-27", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0731": {
+      date:"2027-07-31", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0801": {
+      date:"2027-08-01", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0803": {
+      date:"2027-08-03", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0807": {
+      date:"2027-08-07", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0808": {
+      date:"2027-08-08", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0810": {
+      date:"2027-08-10", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0814": {
+      date:"2027-08-14", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0815": {
+      date:"2027-08-15", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0817": {
+      date:"2027-08-17", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0821": {
+      date:"2027-08-21", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0822": {
+      date:"2027-08-22", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0824": {
+      date:"2027-08-24", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0828": {
+      date:"2027-08-28", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0829": {
+      date:"2027-08-29", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0831": {
+      date:"2027-08-31", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0904": {
+      date:"2027-09-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0905": {
+      date:"2027-09-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0907": {
+      date:"2027-09-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0911": {
+      date:"2027-09-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0912": {
+      date:"2027-09-12", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0914": {
+      date:"2027-09-14", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0918": {
+      date:"2027-09-18", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0919": {
+      date:"2027-09-19", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0921": {
+      date:"2027-09-21", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-0925": {
+      date:"2027-09-25", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-0926": {
+      date:"2027-09-26", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-0928": {
+      date:"2027-09-28", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1002": {
+      date:"2027-10-02", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1003": {
+      date:"2027-10-03", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1005": {
+      date:"2027-10-05", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1009": {
+      date:"2027-10-09", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1010": {
+      date:"2027-10-10", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1012": {
+      date:"2027-10-12", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1016": {
+      date:"2027-10-16", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1017": {
+      date:"2027-10-17", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1019": {
+      date:"2027-10-19", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1023": {
+      date:"2027-10-23", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1024": {
+      date:"2027-10-24", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1026": {
+      date:"2027-10-26", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1030": {
+      date:"2027-10-30", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1031": {
+      date:"2027-10-31", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1102": {
+      date:"2027-11-02", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1106": {
+      date:"2027-11-06", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1107": {
+      date:"2027-11-07", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1109": {
+      date:"2027-11-09", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1113": {
+      date:"2027-11-13", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1114": {
+      date:"2027-11-14", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1116": {
+      date:"2027-11-16", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1120": {
+      date:"2027-11-20", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1121": {
+      date:"2027-11-21", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1123": {
+      date:"2027-11-23", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1127": {
+      date:"2027-11-27", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1128": {
+      date:"2027-11-28", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1130": {
+      date:"2027-11-30", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1204": {
+      date:"2027-12-04", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "chef-1205": {
+      date:"2027-12-05", dow:"日", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
+    },
+    "seizon-1207": {
+      date:"2027-12-07", dow:"火", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"seizon",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"みずきの生存確認",
+      notes:[],
+      posts:[]
+    },
+    "chef-1211": {
+      date:"2027-12-11", dow:"土", time:"21:00", cat:"blog", catLabel:"ブログ", btype:"chef",
+      title:"『超猛読法蓮草』", sp:"",
+      place:"",
+      form:"公式ブログ",
+      meta:"シェフの気まぐれ法蓮草",
+      notes:[],
+      posts:[]
     },
     "betsucomi-202701": {
       date:"2026-12-11", dow:"金", time:"発売日", cat:"mag", catLabel:"雑誌",
@@ -8820,19 +10240,27 @@
     return !!snsTypes[e.stype];
   }
 
-  /* ブログサブチップのON/OFF状態（キー："seizon"＝みずきの生存確認
-     （火曜）／"kimagure"＝気まぐれ法蓮草（土日）。ブログ全体の
-     タイトルは『猛読法蓮草』で、コラム名は各エントリの meta に入る）。
-     現場・配信サブチップと同じく各チップは独立トグルで、複数ONの
-     ときはOR絞り込み、全部OFFならブログ全件表示。分類はエントリの
-     btype フィールドで判定する。 */
+  /* ブログサブチップのON/OFF状態（4チップ）。キーのうち
+     "old"＝タイトル『猛読法蓮草』／"cho"＝タイトル『超猛読法蓮草』は
+     エントリの title で判定し、"seizon"＝みずきの生存確認（火曜）／
+     "chef"＝シェフの気まぐれ法蓮草（土日）はコラム名（各エントリの
+     meta）に対応する btype フィールドで判定する。各チップは独立
+     トグルで、タイトル同士・コラム同士はOR、タイトルとコラムの
+     間はANDで絞り込み、全部OFFならブログ全件表示。 */
   var blogTypes = {};
   function blogTypeActive(){
-    return !!(blogTypes.seizon || blogTypes.kimagure);
+    return !!(blogTypes.old || blogTypes.cho || blogTypes.seizon || blogTypes.chef);
   }
   function blogTypeMatch(e){
     if (!blogTypeActive()) return true;
-    return !!blogTypes[e.btype];
+    if (blogTypes.old || blogTypes.cho){
+      var titleOk = (blogTypes.old && e.title === "『猛読法蓮草』") || (blogTypes.cho && e.title === "『超猛読法蓮草』");
+      if (!titleOk) return false;
+    }
+    if (blogTypes.seizon || blogTypes.chef){
+      if (!blogTypes[e.btype]) return false;
+    }
+    return true;
   }
 
   /* グッズサブチップのON/OFF状態（キー："photo"＝写真／"goods"＝
@@ -9013,11 +10441,11 @@
     return m;
   }
   /* ブログのコラム名ピル：btype で色分けする（seizon＝薄い赤／
-     kimagure＝薄い緑）。一覧カード・詳細で共用し、他のカテゴリの
+     chef＝薄い水色）。一覧カード・詳細で共用し、他のカテゴリの
      meta 表示には使わない。 */
   function blogColHTML(e){
     if (!e || e.cat !== "blog" || !e.meta) return "";
-    var cls = e.btype === "seizon" ? "blog-col-seizon" : (e.btype === "kimagure" ? "blog-col-kimagure" : "");
+    var cls = e.btype === "seizon" ? "blog-col-seizon" : (e.btype === "chef" ? "blog-col-chef" : "");
     return '<span class="blog-col'+(cls ? ' '+cls : '')+'">'+esc(e.meta)+'</span>';
   }
   /* 一覧カード下部のHTML。雑誌は上記の1行表記、ブログはコラム名を
@@ -9206,8 +10634,8 @@
          ドキュメンタリー／ラジオ／そのほか）で絞り込み中は、ONに
          なっている種別のいずれかに該当する配信だけ出す（OR絞り込み） */
       if (filter === "sns" && snsTypeActive()) return snsTypeMatch(e);
-      /* ブログの種別（みずきの生存確認／気まぐれ法蓮草）で絞り込み中は、ONに
-         なっている種別のいずれかに該当するブログだけ出す（OR絞り込み） */
+      /* ブログのサブチップ（タイトル2種／コラム2種）で絞り込み中は、
+         blogTypeMatch（グループ内OR・グループ間AND）に該当するブログだけ出す */
       if (filter === "blog" && blogTypeActive()) return blogTypeMatch(e);
       /* グッズの種別（写真／グッズ／CD／円盤／ほか）で絞り込み中は、ONに
          なっている種別のいずれかに該当するグッズだけ出す（OR絞り込み） */
@@ -9839,7 +11267,7 @@
         + '<span class="tver-end">'+esc(tverEndLabel(e))+'</span></p>';
     }
     /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する。
-       ブログは meta がコラム名（タイトルは全件『猛読法蓮草』）なので、
+       ブログは meta がコラム名（タイトルは『猛読法蓮草』／『超猛読法蓮草』）なので、
        「コラム」行として色付きピルで表示し、タイトルと合わせて読めるようにする */
     var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd>'+esc(e.meta)+'</dd>' : "";
     if (e.cat === "blog" && e.meta) metaHtml = '<dt>コラム</dt><dd>'+blogColHTML(e)+'</dd>';
@@ -10265,8 +11693,8 @@
       renderList();
     });
   });
-  /* ブログサブチップ：各チップ独立トグル（複数ON可）。ONの種別は
-     ORで絞り込み、全部OFFならブログ全件表示に戻る */
+  /* ブログサブチップ：各チップ独立トグル（複数ON可）。絞り込みは
+     blogTypeMatch（グループ内OR・グループ間AND）、全部OFFならブログ全件表示に戻る */
   blogSubBtns.forEach(function(b){
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-btype");
