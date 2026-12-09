@@ -213,6 +213,8 @@
      そのほか（other）はデフォルト（無彩色）のまま。 */
   #snsSubFilters{gap:4px;}
   #snsSubFilters button{padding:2px 8px;font-size:9.5px;min-height:24px;line-height:1.4;}
+  /* ドキュメンタリーの直後で強制改行し、YouTubeを必ず2段目の先頭にする（画面幅によらず固定） */
+  #snsSubFilters .chip-break{flex:0 0 100%;height:0;margin:0;padding:0;}
   #snsSubFilters button[data-stype="radio"]{background:#fdf8e1;border-color:#e8d98a;color:#6b5a00;}
   #snsSubFilters button[data-stype="live"]{background:#fdeef0;border-color:#eec3c9;color:#6b2a32;}
   #snsSubFilters button[data-stype="sss"]{background:#efe9fa;border-color:#cbbde8;color:#4a3570;}
@@ -705,9 +707,10 @@
         <button type="button" data-stype="live" aria-pressed="false">生配信</button>
         <button type="button" data-stype="sss" aria-pressed="false">SSS</button>
         <button type="button" data-stype="doc" aria-pressed="false">ドキュメンタリー</button>
+        <span class="chip-break" aria-hidden="true"></span>
         <button type="button" data-stype="youtube" aria-pressed="false">YouTube</button>
-        <button type="button" data-stype="shorts" aria-pressed="false">ショート</button>
-        <button type="button" data-stype="mv" aria-pressed="false">MV/performance</button>
+        <button type="button" data-stype="shorts" aria-pressed="false">short</button>
+        <button type="button" data-stype="mv" aria-pressed="false">MV／Perf</button>
         <button type="button" data-stype="other" aria-pressed="false">そのほか</button>
       </div>
       <div class="mag-sub" id="blogSubFilters" role="group" aria-label="ブログの種別で絞り込み" hidden>
