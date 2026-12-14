@@ -38,7 +38,9 @@
     --tag-goods:#9c5f9e;
     --tag-tver:#0f4c5c;
     --shadow:0 2px 6px rgba(23,10,12,.10),0 10px 24px rgba(23,10,12,.08);
-    --radius:14px;
+    --radius:16px;
+    --radius-sm:12px;
+    --radius-xs:8px;
     --font-main:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
   }
   /* 背景は端末のダークモード設定によらず、明るい赤タータンで統一 */
@@ -60,7 +62,7 @@
   img,svg{max-width:100%;}
   button{font-family:inherit;cursor:pointer;min-height:44px;}
   a{color:var(--red-bright);}
-  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--radius-xs);}
 
   .wrap{max-width:880px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left));}
 
@@ -68,7 +70,6 @@
   header{
     background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,243,245,.95));
     color:var(--ink);
-    border-bottom:2px solid var(--red-bright);
     box-shadow:0 2px 12px rgba(142,18,32,.12);
     position:relative;
   }
@@ -92,20 +93,20 @@
 
   /* ---------- Toolbar (week nav + filters in one flat bar) ---------- */
   .toolbar{
-    background:var(--paper);border:1px solid var(--line);border-radius:12px;
-    padding:8px 10px 10px;margin:14px 0 16px;
+    background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:10px 10px 12px;margin:16px 0 18px;
   }
 
   /* ---------- Week nav ---------- */
   .section-head{
-    display:flex;align-items:baseline;gap:10px;margin:26px 2px 12px;color:var(--head-ink);
+    display:flex;align-items:baseline;gap:10px;margin:28px 2px 14px;color:var(--head-ink);
   }
   .section-head h2{
     font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.05em;
   }
   /* 上部操作行（通常一覧のみ）：左端に控えめな「<<<」ボタンだけを置く。
      SNSビューではこの行自体を出さない（<<<はSNS欄に不要）。 */
-  #pastBar{margin:0 0 12px;display:flex;align-items:center;gap:10px;}
+  #pastBar{margin:0 0 14px;display:flex;align-items:center;gap:10px;}
   #pastBar[hidden]{display:none;}
   /* 「今日に戻る」ボタン行の右端に出す表示中件数（控えめに） */
   .list-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;white-space:nowrap;}
@@ -115,15 +116,15 @@
   .past-btn{
     border:1px solid var(--gold-dark);background:var(--paper);color:var(--red-deep);
     font-size:11.5px;font-weight:800;padding:3px 9px;min-height:28px;
-    border-radius:8px;box-shadow:0 1px 3px rgba(23,10,12,.07);letter-spacing:.02em;
+    border-radius:var(--radius-xs);box-shadow:0 1px 3px rgba(23,10,12,.07);letter-spacing:.02em;
   }
   .past-btn:hover{border-color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
   /* SNSビュー内の切替タブ行：<<<の行とは混ぜず、SNSビュー専用の行に出す */
-  #snsTabsBar{margin:0 0 12px;display:flex;align-items:center;}
+  #snsTabsBar{margin:0 0 14px;display:flex;align-items:center;}
   #snsTabsBar[hidden]{display:none;}
 
   /* ---------- さらに先（30日より先の折りたたみ） ---------- */
-  .far-toggle{margin:2px 0 14px;text-align:center;}
+  .far-toggle{margin:4px 0 16px;text-align:center;}
   .far-btn{
     background:var(--paper);border:1px solid var(--gold-dark);color:var(--ink);
     border-radius:999px;padding:10px 28px;font-size:14px;font-weight:800;
@@ -140,7 +141,7 @@
   .filters button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
 
   /* ---------- Magazine sub-filters （表紙✨／ソロ／レポのみ） ---------- */
-  .mag-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+  .mag-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
   .mag-sub[hidden]{display:none;}
   .mag-sub button{
     border-radius:999px;border:1px solid var(--line);
@@ -242,12 +243,12 @@
 
   /* ---------- Day blocks ---------- */
   .day{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;
+    background:var(--paper);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;
     display:flex;flex-direction:column;
   }
   .day-head{
-    display:flex;align-items:center;gap:12px;padding:12px 16px 4px;
+    display:flex;align-items:center;gap:12px;padding:16px 18px 4px;
   }
   .badge{
     width:52px;height:52px;border-radius:50%;flex:0 0 auto;
@@ -263,9 +264,9 @@
   .day-head .sat{color:#2c4d8f;} .day-head .sun{color:var(--red-bright);}
   .today-flag{
     margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:900;
-    letter-spacing:.12em;padding:5px 10px;border-radius:6px;border:1px solid var(--gold);
+    letter-spacing:.12em;padding:5px 10px;border-radius:var(--radius-xs);border:1px solid var(--gold);
   }
-  .day-body{padding:6px 10px 12px 10px;}
+  .day-body{padding:4px 12px 12px 12px;}
   .empty{
     color:var(--ink-soft);opacity:.75;font-size:13px;padding:10px 8px 4px;margin:0;
   }
@@ -273,12 +274,11 @@
   /* ---------- Entry cards ---------- */
   .entry{
     display:flex;width:100%;text-align:left;gap:0;align-items:stretch;
-    background:transparent;border:none;border-bottom:1px solid var(--line);
-    padding:0;color:inherit;border-radius:8px;min-height:44px;
+    background:transparent;border:none;
+    padding:0;color:inherit;border-radius:var(--radius-sm);min-height:44px;
   }
-  .entry:last-child{border-bottom:none;}
-  .entry .sash{flex:0 0 6px;background:linear-gradient(180deg,var(--red-bright),var(--sash) 60%,var(--red-deep));border-radius:3px;margin:12px 0 12px 4px;}
-  .entry .e-main{flex:1;padding:12px 10px 12px 12px;min-width:0;}
+  .entry .sash{flex:0 0 6px;background:linear-gradient(180deg,var(--red-bright),var(--sash) 60%,var(--red-deep));border-radius:3px;margin:14px 0 14px 6px;}
+  .entry .e-main{flex:1;padding:14px 10px 14px 14px;min-width:0;}
   .entry:hover .e-title{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;}
   .e-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .e-time{font-weight:900;font-size:15px;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
@@ -292,44 +292,44 @@
   .tag.goods{background:var(--tag-goods);}
   .tag.tver{background:var(--tag-tver);}
   .status{
-    font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;letter-spacing:.05em;
+    font-size:11px;font-weight:900;padding:3px 9px;border-radius:var(--radius-xs);letter-spacing:.05em;
   }
   .status.ok{background:#eef3ea;color:#2f5b33;border:1px solid #b9cfb2;}
   .status.check{background:#fdf3d7;color:#7a5a00;border:1px solid #e0c26a;}
-  .e-title{font-size:16px;font-weight:700;line-height:1.5;margin-top:4px;overflow-wrap:break-word;}
+  .e-title{font-size:16px;font-weight:700;line-height:1.5;margin-top:5px;overflow-wrap:break-word;}
   .e-title .sp{color:var(--red-bright);font-weight:900;}
 
   /* ---------- CDデビュー特別表示（2026-12-09 のみ） ---------- */
   .entry.debut{
     background:linear-gradient(135deg,#fdf3d0 0%,#fdeef2 55%,#fbdfe8 100%);
     border:2px solid var(--gold);
-    border-radius:10px;
+    border-radius:var(--radius-sm);
     box-shadow:0 2px 10px rgba(195,154,69,.35);
     margin:2px 0 6px;
   }
   .entry.debut .sash{background:linear-gradient(180deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));}
   .entry.debut .e-title{font-size:17.5px;font-weight:900;}
   .entry.debut .debut-mark{font-size:.95em;}
-  .e-meta{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.6;overflow-wrap:break-word;}
+  .e-meta{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.6;overflow-wrap:break-word;}
   .e-arrow{align-self:center;padding:0 8px;color:var(--gold-dark);font-size:18px;flex:0 0 auto;}
 
   /* ---------- Deadline panel ---------- */
   .panel{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:18px;margin-bottom:12px;position:relative;overflow:hidden;
+    background:var(--paper);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-bottom:16px;position:relative;overflow:hidden;
   }
   .panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--red-bright),var(--red-deep));}
   .panel h3{font-family:var(--font-main);margin:0 0 8px;font-size:17px;}
   .panel p{margin:0;}
   .deadline-big{
     display:flex;gap:12px;align-items:center;flex-wrap:wrap;
-    background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:10px;padding:12px 14px;margin:10px 0;
+    background:var(--paper-dim);border-radius:var(--radius-sm);padding:14px 16px;margin:12px 0;
   }
   .deadline-big .when{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;}
 
   /* ---------- Month calendar ---------- */
-  .month{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 12px;}
-  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .month{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 14px;}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;}
   .cal-ym{font-family:var(--font-main);margin:0;font-size:17px;font-weight:800;white-space:nowrap;}
   .cal-nav-btn{
     border:1px solid var(--line);background:var(--paper);color:var(--ink);
@@ -346,8 +346,8 @@
   button.cal-ym:hover{border-color:var(--gold);background:var(--paper-dim);}
   button.cal-ym .cal-ym-caret{font-size:10px;color:var(--gold-dark);line-height:1;}
   .cal-picker{
-    border:1px solid var(--line);background:var(--paper-dim);border-radius:10px;
-    padding:10px;margin:-2px 0 12px;
+    background:var(--paper-dim);border-radius:var(--radius-sm);
+    padding:12px;margin:-2px 0 14px;
   }
   .cal-picker-note{font-size:11px;font-weight:700;color:var(--ink-soft);margin:0 2px 8px;letter-spacing:.03em;}
   .cal-picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
@@ -362,12 +362,12 @@
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
   .cal .dow-h{text-align:center;font-size:11px;font-weight:900;color:var(--ink-soft);padding:4px 0;letter-spacing:.1em;}
   .cal .cell{
-    position:relative;min-height:54px;border-radius:8px;border:1px solid transparent;
+    position:relative;min-height:54px;border-radius:var(--radius-sm);border:1px solid transparent;
     background:transparent;color:var(--ink);font-size:14px;font-weight:500;padding:4px 1px 3px;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
   }
   .cal .cell.blank{background:transparent;border:none;cursor:default;}
-  .cal .cell.has{border-color:var(--line);background:var(--paper-dim);cursor:pointer;}
+  .cal .cell.has{background:var(--paper-dim);cursor:pointer;}
   .cal .cell.has:hover{border-color:var(--gold);}
   .cal .cell.has:active{border-color:var(--gold-dark);filter:brightness(.97);}
   .cal .cal-num{font-size:14px;font-weight:500;line-height:1.2;}
@@ -387,8 +387,8 @@
   .cal .cell.genba-day.today-cell{border-color:var(--red);}
   /* 凡例＋フッターはチェック柄に直置きせず、白い角丸カードにまとめる */
   .cal-foot-card{
-    background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:14px 16px;margin-top:12px;
+    background:rgba(255,255,255,.94);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;margin-top:14px;
   }
   .cal-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--ink-soft);margin:0;line-height:1.7;}
   .cal-legend .lg-item{white-space:nowrap;}
@@ -421,13 +421,13 @@
   .back-btn{
     display:inline-flex;align-items:center;gap:8px;margin:18px 0 12px;
     background:var(--paper);color:var(--ink);border:1px solid var(--gold-dark);
-    border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;
+    border-radius:var(--radius-sm);padding:10px 18px;font-size:14px;font-weight:700;
     box-shadow:var(--shadow);
   }
-  .detail-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .detail-card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
   .detail-hero{
     background:linear-gradient(180deg,#ffffff,#fdf1f3);color:var(--ink);
-    padding:20px;border-bottom:2px solid #f3c3c9;position:relative;
+    padding:22px;position:relative;
   }
   .detail-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red-bright);}
   .detail-hero .e-top .e-time{color:var(--ink);}
@@ -435,11 +435,10 @@
   /* CDデビュー詳細：お祝い配色（金枠＋淡い金〜ピンク） */
   .detail-hero.debut-hero{
     background:linear-gradient(135deg,#fdf3d0 0%,#fdeef2 55%,#fbdfe8 100%);
-    border-bottom:2px solid var(--gold);
   }
   .detail-hero.debut-hero::before{background:linear-gradient(180deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));}
   .detail-hero .place{font-size:13.5px;color:var(--ink-soft);}
-  .detail-body{padding:18px 20px 22px;}
+  .detail-body{padding:20px 22px 24px;}
   .detail-body h3{
     font-family:var(--font-main);font-size:16px;margin:20px 0 8px;
     border-left:5px solid var(--sash);padding-left:10px;
@@ -463,7 +462,7 @@
   .video-frame{display:block;width:100%;max-width:550px;height:auto;aspect-ratio:16/9;margin:0 auto;border:0;}
   .video-frame-shorts{max-width:340px;aspect-ratio:9/16;}
   .video-open{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:4px 0 14px;}
-  .post-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;}
+  .post-card{border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;padding:16px;}
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
   .post-card p{margin:6px 0 8px;font-size:14px;line-height:1.8;}
   .post-card .post-date{font-size:12px;color:var(--ink-soft);}
@@ -501,14 +500,21 @@
   }
   .archive-box{
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    background:#eef3f3;border:1px solid #c3d4d6;border-radius:10px;
-    padding:10px 14px;margin-top:14px;font-size:14px;
+    background:#eef3f3;border-radius:var(--radius-sm);
+    padding:12px 16px;margin-top:14px;font-size:14px;
+  }
+  /* FC配信終了ラベル（今日の欄の締め切りカードのみ）：FCコンテンツ
+     チップと同じ淡いティールで、カテゴリタグと喧嘩しないピルにする */
+  .fc-end-label{
+    font-size:11px;font-weight:900;letter-spacing:.03em;
+    color:#20584d;background:#e3f2ef;border:1px solid #a8d1c7;
+    border-radius:999px;padding:2px 9px;white-space:nowrap;
   }
   .archive-box a{font-weight:900;color:#2f4f57;}
   /* 詳細ページの項目チップ：一覧カードと同じ項目色に統一 */
   .ptag.feat-solo{color:#a11344;background:#fde7ef;border-color:#eda3bf;}
   .ptag.feat-live{color:#553c8a;background:#efe9fa;border-color:#bda8e0;}
-  .prog-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 2px 12px;}
+  .prog-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 2px 14px;}
   .prog-bar h2{font-family:var(--font-main);font-size:21px;margin:0;color:var(--head-ink);letter-spacing:.03em;}
   .prog-clear{
     margin-left:auto;background:var(--paper);color:var(--ink);
@@ -516,10 +522,10 @@
     padding:6px 14px;font-size:12.5px;font-weight:700;min-height:36px;
     box-shadow:var(--shadow);
   }
-  .sns-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
+  .sns-panel{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px;}
   .sns-panel .post-embed:last-child{margin-bottom:0;}
-  .sns-date-sep{font-size:13px;font-weight:900;color:var(--ink-soft);letter-spacing:.05em;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line);}
-  .sns-panel .sns-date-sep:first-child{margin-top:0;padding-top:0;border-top:0;}
+  .sns-date-sep{font-size:13px;font-weight:900;color:var(--ink-soft);letter-spacing:.05em;margin:20px 0 12px;}
+  .sns-panel .sns-date-sep:first-child{margin-top:0;}
 
   /* ---------- SNS archive mini calendar ----------
      「今日のSNS」表示中だけ出す専用カレンダー。スケジュール用
@@ -529,9 +535,9 @@
   .sns-arch{
     margin-top:14px;max-width:430px;margin-left:auto;margin-right:auto;
     background:linear-gradient(155deg,#f4eefb 0%,#fdeef3 55%,#fdf6ec 100%);
-    border:1.5px dashed #d3a8c8;border-radius:18px;
+    border:1.5px dashed #d3a8c8;border-radius:var(--radius);
     box-shadow:0 3px 12px rgba(196,140,175,.20);
-    padding:14px 14px 10px;
+    padding:16px 14px 12px;
   }
   .sns-arch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
   .sns-arch-head h3{font-family:var(--font-main);font-size:15.5px;margin:0;color:#8a4a72;letter-spacing:.03em;}
@@ -546,7 +552,7 @@
   .sns-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
   .sns-cal .dow-h{text-align:center;font-size:10.5px;font-weight:900;color:#b08aa8;padding:3px 0;letter-spacing:.08em;}
   .sns-cal .cell{
-    position:relative;height:40px;border-radius:11px;border:1px solid transparent;
+    position:relative;height:40px;border-radius:var(--radius-sm);border:1px solid transparent;
     background:transparent;color:var(--ink);font-size:13px;font-weight:500;padding:0;
     display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;
   }
@@ -563,19 +569,19 @@
     padding:9px 22px;font-size:13.5px;font-weight:900;min-height:42px;cursor:pointer;
     box-shadow:0 2px 8px rgba(196,140,175,.25);font-family:inherit;
   }
-  .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border:1px dashed var(--gold-dark);border-radius:8px;padding:8px 12px;display:inline-block;margin-top:12px;}
+  .ebook-note{font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-dim);border-radius:var(--radius-sm);padding:10px 14px;display:inline-block;margin-top:12px;}
 
   /* ---------- TVer ----------
      公開中（tverEnd 未経過）のTVエントリだけに出る。
      一覧カード：タグ＋「TVerで見る」リンク＋終了日時。
      詳細ページ：視聴リンクのボックス。 */
-  .tver-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;}
+  .tver-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:12.5px;}
   .tver-link{font-weight:900;color:var(--tag-tver);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
   .tver-end{color:var(--ink-soft);font-size:11.5px;font-weight:700;}
   .tver-box{
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    background:#eef6f7;border:1px solid #bcd8dc;border-radius:10px;
-    padding:10px 14px;margin-top:14px;font-size:14px;
+    background:#eef6f7;border-radius:var(--radius-sm);
+    padding:12px 16px;margin-top:14px;font-size:14px;
   }
   .tver-box a{font-weight:900;color:var(--tag-tver);}
   .tver-box .tver-end{font-size:12.5px;}
@@ -591,11 +597,11 @@
   }
   .sns-tabs button[aria-pressed="true"]{background:var(--gold);color:#241a05;}
   .tver-panel{
-    background:var(--paper);border:1px solid var(--line);
-    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 8px;margin-bottom:12px;
+    background:var(--paper);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 10px;margin-bottom:16px;
   }
   .tver-panel h3{font-family:var(--font-main);font-size:15px;margin:0 0 4px;color:var(--head-ink);letter-spacing:.03em;}
-  .tver-row{padding:8px 0;border-top:1px dashed var(--line);}
+  .tver-row{padding:11px 0;}
   .tver-name{font-size:13.5px;font-weight:700;line-height:1.5;overflow-wrap:break-word;}
   .tver-meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.55;}
   .tver-watch{
@@ -637,13 +643,13 @@
   @media (max-width:480px){
     .header-in{padding-top:5px;padding-bottom:5px;}
     h1 .name-sub{letter-spacing:.06em;margin-left:6px;}
-    .month{padding:12px 10px 10px;}
+    .month{padding:14px 10px 12px;}
     .cal{gap:3px;}
-    .panel{padding:14px 14px 14px 18px;}
-    .detail-hero{padding:16px;}
-    .detail-body{padding:16px;}
-    .day-head{padding:10px 12px 8px;}
-    .day-body{padding:4px 6px 10px 6px;}
+    .panel{padding:16px 16px 16px 20px;}
+    .detail-hero{padding:18px;}
+    .detail-body{padding:18px;}
+    .day-head{padding:14px 14px 4px;}
+    .day-body{padding:4px 8px 10px 8px;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -1523,16 +1529,65 @@
     return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
   }
 
-  function entryHTML(id){
+  /* FCコンテンツの配信終了（締め切り）カード：
+     メイン一覧の「今日」（Asia/Tokyo当日）の欄にだけ、その日が
+     streamEnd（"YYYY-MM-DD HH:MM"）の日付であるFCコンテンツ
+     （cat:"sns"・stype:"fc"）を「HH:MMまで」＋「配信終了」ラベルで
+     出す。未来・過去の日付欄、月カレンダーの印、カレンダー日選択・
+     タグ絞り込み表示には増やさない。TVer終了（tverEnd）は対象外で、
+     タスク締切は date＝締切日で通常どおり出る。
+     一覧の項目は通常はエントリID（文字列）、締め切りカードだけ
+     { id, fcEndTime } で表す。タップ時は元のエントリ詳細を開く。 */
+  function itemId(item){ return typeof item === "string" ? item : item.id; }
+  function fcStreamEnd(e){
+    if (!e || e.cat !== "sns" || e.stype !== "fc") return null;
+    var m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(e.streamEnd || "");
+    return m ? { date:m[1], time:m[2] } : null;
+  }
+  /* 締め切りカードは「すべて」と「配信」でのみ出す。配信サブチップで
+     絞り込み中は、FCコンテンツがONのときだけ出す（他stypeのみの
+     ときは出さない）。 */
+  function fcEndVisible(){
+    if (filter === "all") return true;
+    if (filter !== "sns") return false;
+    return !snsTypeActive() || !!snsTypes.fc;
+  }
+  /* 今日の表示項目に、その日が配信終了日のFCコンテンツを足して
+     同日内ソートし直す（終了時刻で時刻ありの並びに入る）。
+     エントリ自体の date も今日で通常カードが出ている場合は、
+     二重に出さず通常カードに「配信終了 HH:MMまで」を付ける。 */
+  function withFcEndCards(shown, today){
+    if (!fcEndVisible()) return shown;
+    var out = shown.slice();
+    Object.keys(ENTRIES).forEach(function(id){
+      var end = fcStreamEnd(ENTRIES[id]);
+      if (!end || end.date !== today) return;
+      var i = out.indexOf(id);
+      if (i !== -1) out[i] = { id:id, fcEndTime:end.time, fcEndSameDay:true };
+      else out.push({ id:id, fcEndTime:end.time });
+    });
+    return sortDayIds(out);
+  }
+
+  function entryHTML(item){
+    var id = itemId(item);
     var e = ENTRIES[id]; if(!e) return "";
+    var fcEndTime = typeof item === "string" ? null : item.fcEndTime;
+    var fcSameDay = typeof item !== "string" && !!item.fcEndSameDay;
+    var timeText = (fcEndTime && !fcSameDay) ? fcEndTime + "まで" : e.time;
+    var fcLabel = fcEndTime
+      ? '<span class="fc-end-label">配信終了'+(fcSameDay ? ' '+esc(fcEndTime)+'まで' : '')+'</span>'
+      : "";
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
     var metaLine = listMetaHTML(e);
     var debut = id === DEBUT_ID;
-    return '<button type="button" class="entry'+(debut ? ' debut' : '')+'" data-open-detail="'+id+'" aria-label="'+esc(e.title)+' の詳細を開く">'
+    var aria = esc(e.title) + (fcEndTime ? '（配信終了 '+esc(fcEndTime)+'まで）' : '') + ' の詳細を開く';
+    return '<button type="button" class="entry'+(debut ? ' debut' : '')+(fcEndTime ? ' fc-end' : '')+'" data-open-detail="'+id+'" aria-label="'+aria+'">'
       + '<span class="sash" aria-hidden="true"></span>'
       + '<span class="e-main">'
-      +   '<span class="e-top"><span class="e-time">'+esc(e.time)+'</span>'
+      +   '<span class="e-top"><span class="e-time">'+esc(timeText)+'</span>'
       +   tagHTML(e)
+      +   fcLabel
       +   featureLabelsHTML(e)
       +   archiveLabelHTML(e)
       +   '</span>'
@@ -1572,7 +1627,7 @@
       + '<div class="dow '+dowClass+'">'+dow+'曜日<span class="dow-sub">'+fd.m+'月'+fd.d+'日</span></div>'
       + (iso === today ? '<span class="today-flag">TODAY</span>' : '')
       + '</div><div class="day-body">';
-    shown.forEach(function(id){ html += entryHTML(id); });
+    shown.forEach(function(item){ html += entryHTML(item); });
     html += '</div></section>';
     return html;
   }
@@ -1584,6 +1639,15 @@
     var m = /(\d{1,2}):(\d{2})/.exec(e.time || "");
     return m ? parseInt(m[1],10) * 60 + parseInt(m[2],10) : null;
   }
+  /* 並びに使う時刻：FC配信終了カードは終了時刻、それ以外は開始時刻。
+     date も今日で通常カードに終了ラベルを付けた場合は開始時刻のまま。 */
+  function itemMinutes(item, e){
+    if (typeof item !== "string" && item.fcEndTime && !item.fcEndSameDay){
+      var m = /^(\d{2}):(\d{2})$/.exec(item.fcEndTime);
+      if (m) return parseInt(m[1],10) * 60 + parseInt(m[2],10);
+    }
+    return startMinutes(e);
+  }
   function dayGroup(e, mins){
     if (mins === null && e.cat === "mag") return 0;
     if (mins !== null) return 1;
@@ -1591,19 +1655,19 @@
   }
   /* CDデビュー（2026-12-09）は同日の一番上に固定表示する */
   var DEBUT_ID = "cd-debut-1209";
-  function sortDayIds(ids){
-    return ids.map(function(id, i){ return { id:id, i:i }; })
+  function sortDayIds(items){
+    return items.map(function(item, i){ return { item:item, id:itemId(item), i:i }; })
       .sort(function(a, b){
         if (a.id === DEBUT_ID && b.id !== DEBUT_ID) return -1;
         if (b.id === DEBUT_ID && a.id !== DEBUT_ID) return 1;
         var ea = ENTRIES[a.id], eb = ENTRIES[b.id];
-        var ma = startMinutes(ea), mb = startMinutes(eb);
+        var ma = itemMinutes(a.item, ea), mb = itemMinutes(b.item, eb);
         var ga = dayGroup(ea, ma), gb = dayGroup(eb, mb);
         if (ga !== gb) return ga - gb;
         if (ga === 1 && ma !== mb) return ma - mb;
         return a.i - b.i;
       })
-      .map(function(x){ return x.id; });
+      .map(function(x){ return x.item; });
   }
 
   /* 月カレンダーの日タップ用：その日に該当するエントリIDを
@@ -2032,6 +2096,7 @@
          （期間テキストは出さない）。過去ビューは従来どおり全件。 */
       var farLimit = addDaysStr(today, 29);
       var nearHtml = "", farHtml = "", farCount = 0, farEntryCount = 0, farShowTotal = 0, farHasPerf = false;
+      var todaySeen = false;
       DAYS.forEach(function(day){
         var shown = matchingIds(day);
         if (day.date < startDate){
@@ -2040,17 +2105,25 @@
              あれば、サブチップ結果に過去が無くてもボタンを出す） */
           if (dayHasCategoryEntry(day)) hasPast = true;
           return;
-        } else if (shown.length === 0){
+        }
+        if (day.date === today){
+          /* 今日の欄にだけ、今日が配信終了日のFCコンテンツを
+             締め切りカードとして足す（withFcEndCards 参照） */
+          todaySeen = true;
+          shown = withFcEndCards(shown, today);
+        }
+        if (shown.length === 0){
           /* Days with no matching entries are skipped — including today
              when a category is selected, so an empty TODAY section no
-             longer stays pinned at the top. */
+             longer stays pinned at the top. A today with only an FC
+             stream-end card still shows, since shown is not empty. */
           return;
         }
         if (day.date > farLimit){
           farCount++;
           farEntryCount += shown.length;
-          shown.forEach(function(id){
-            var pe = ENTRIES[id];
+          shown.forEach(function(item){
+            var pe = ENTRIES[itemId(item)];
             farShowTotal += showsOf(pe);
             if (isPerfEntry(pe)) farHasPerf = true;
           });
@@ -2059,13 +2132,23 @@
         }
         shownCount++;
         entryCount += shown.length;
-        shown.forEach(function(id){
-          var pe = ENTRIES[id];
+        shown.forEach(function(item){
+          var pe = ENTRIES[itemId(item)];
           showTotal += showsOf(pe);
           if (isPerfEntry(pe)) hasPerf = true;
         });
         nearHtml += dayHTML(day, shown, today);
       });
+      if (!todaySeen){
+        /* 今日の日付自体が DAYS に無く、FC配信終了だけある日でも
+           今日の欄を先頭に出す（該当カテゴリ表示時のみ） */
+        var todayShown = withFcEndCards([], today);
+        if (todayShown.length){
+          shownCount++;
+          entryCount += todayShown.length;
+          nearHtml = dayHTML({ date:today, dow:dowOfIso(today), ids:[] }, todayShown, today) + nearHtml;
+        }
+      }
       html = nearHtml;
       if (farCount > 0){
         shownCount += farCount;
