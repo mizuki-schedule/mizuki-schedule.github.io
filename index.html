@@ -8,7 +8,7 @@
 <title>井上瑞稀スケジュール</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light;
@@ -1459,6 +1459,16 @@ button.ptag:hover{border-color:var(--c-red);}
 .tver-box{background:rgba(162,8,6,.06);font-size:12px;padding:10px 12px;}
 .tver-box a{color:var(--c-red);}
 .tver-box .tver-end{font-size:10.5px;color:rgba(36,26,28,.7);}
+/* 2026-12-15 14:53 JST 本番変更：フォントを Kiwi Maru へ（第30弾モック採用）＋
+   日付見出しは「日にち ／ 曜日」。Kiwi Maru の実ウェイトは300/400/500のみで、
+   *{font-synthesis-weight:none;} のままなので700/800/900指定は実際の500、
+   500指定は500、400指定は400（疑似ボールドなし）。文字サイズ・余白・色は不変。
+   日付見出しは日にち16px（従来の曜日の大きさ）を主とし、／と曜日は12px
+   （時刻と同格、白85%・500のまま）。帯の高さ42pxは不変。 */
+:root{
+  --font-main:"Kiwi Maru","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+}
+.day-head .dow .dow-sub{font-size:12px;}
 </style>
 </head>
 <body>
@@ -1567,7 +1577,7 @@ button.ptag:hover{border-color:var(--c-red);}
     </div>
 
     <div id="pastBar" hidden>
-      <button type="button" id="showPastBtn" class="past-btn">&lt;&lt;&lt;</button>
+      <button type="button" id="showPastBtn" class="past-btn">昨日&lt;&lt;&lt;</button>
       <span class="list-count" id="pastCount"></span>
     </div>
 
@@ -2419,7 +2429,7 @@ button.ptag:hover{border-color:var(--c-red);}
     var dowClass = dow === "土" ? "sat" : (dow === "日" ? "sun" : "");
     var html = '<section class="day" aria-label="'+fd.m+'月'+fd.d+'日（'+dow+'）">';
     html += '<div class="day-head">'
-      + '<div class="dow '+dowClass+'"><span class="dow-name">'+dow+'曜日</span><span class="dow-sub">'+fd.m+'月'+fd.d+'日</span></div>'
+      + '<div class="dow '+dowClass+'"><span class="dow-name">'+fd.m+'月'+fd.d+'日</span><span class="dow-sub">／ '+dow+'曜日</span></div>'
       + (iso === today ? '<span class="today-flag">TODAY</span>' : '')
       + '</div><div class="day-body">';
     shown.forEach(function(item){ html += entryHTML(item); });
@@ -2956,7 +2966,7 @@ button.ptag:hover{border-color:var(--c-red);}
     }
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
-    pastBtn.textContent = showPast ? "今日に戻る" : "<<<";
+    pastBtn.textContent = showPast ? "今日に戻る" : "昨日<<<";
     /* ボタン行の右端に、現在表示中のエントリ件数を出す。
        ただし「すべて」タブでは件数を出さない（通常表示・過去表示とも）。
        カテゴリ絞り込み時だけ従来どおり表示する。
@@ -3518,12 +3528,12 @@ button.ptag:hover{border-color:var(--c-red);}
       });
     });
   }
-  /* "YYYY-MM-DD" → 「M月D日（曜）」の見出し用ラベル */
+  /* "YYYY-MM-DD" → 「M月D日 ／ ○曜日」の見出し用ラベル */
   function snsDateLabel(iso){
     var p = iso.split("-");
     var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
     var dows = ["日","月","火","水","木","金","土"];
-    return parseInt(p[1],10)+"月"+parseInt(p[2],10)+"日（"+dows[d.getUTCDay()]+"）";
+    return parseInt(p[1],10)+"月"+parseInt(p[2],10)+"日 ／ "+dows[d.getUTCDay()]+"曜日";
   }
 
   /* ---------- Past toggle & filters ---------- */
