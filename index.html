@@ -277,6 +277,14 @@
     background:transparent;border:none;
     padding:0;color:inherit;border-radius:var(--radius-sm);min-height:44px;
   }
+  /* 日付カード内の予定ごとの区切り線（最後の予定の下には出さない。
+     金枠のデビューカードは枠自体が区切りになるので重ねない。
+     余白を変えないよう、枠線ではなく重ねた線で出す） */
+  .day-body .entry{position:relative;}
+  .day-body .entry:not(:last-child):not(.debut)::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--line);
+  }
   .entry .sash{flex:0 0 6px;background:linear-gradient(180deg,var(--red-bright),var(--sash) 60%,var(--red-deep));border-radius:3px;margin:14px 0 14px 6px;}
   .entry .e-main{flex:1;padding:14px 10px 14px 14px;min-width:0;}
   .entry:hover .e-title{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;}
