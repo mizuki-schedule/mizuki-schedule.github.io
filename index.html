@@ -8,7 +8,7 @@
 <title>井上瑞稀スケジュール</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light;
@@ -663,6 +663,802 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
   }
+/* ============================================================
+   2026-12-15 ビジュアル刷新（本番反映）
+   Kaisei Decol／赤地に白い星／3色（赤 #a20806・白・墨 #241a1c＋不透明度、
+   メンバーものだけメンカラ）／余白・文字サイズ・カテゴリ欄・各カテゴリ
+   ページ・月カレンダー・詳細モーダル。
+   モック第2〜29弾の上書きを、決まった順のまま積んだもの
+   （不採用の第11・17・18弾と未決定案の不採用側は含まない）。
+   既存CSSの末尾に足す。星タイルはユーザー提供画像の1周期
+   （184x184 PNG、色未加工）を data URI で埋め込み。
+   ============================================================ */
+/* 2026-12-15 ビジュアル調整モック第2弾（未反映）
+   フォント：Kaisei Decol（第2弾時点はZen Maruだったが12:04にKaisei Decolへ差し替え済み。下の --font-main が正）
+   左右の基準線：画面端から12px／カード内側は14pxに統一
+   既存CSSの末尾に足す上書き。色・文言・機能・角丸・区切り線は不変。 */
+:root{
+  --font-main:"Kaisei Decol","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --page-gutter:12px;
+  --card-inset:14px;
+}
+
+/* 左右：ヘッダーと本文カードの端を同じ12pxに */
+.wrap{padding:0 max(var(--page-gutter),env(safe-area-inset-right)) 28px max(var(--page-gutter),env(safe-area-inset-left));}
+.header-in{padding-left:max(var(--page-gutter),env(safe-area-inset-left));padding-right:max(var(--page-gutter),env(safe-area-inset-right));}
+
+/* カテゴリ */
+.toolbar{padding:8px var(--card-inset);margin:10px 0 8px;}
+.filters{margin-top:0;}
+.filters button{padding:5px 9px;min-height:34px;}
+.mag-sub{margin-top:8px;}
+/* 内側14pxにしても元の段構成（雑誌メンバー1行など）を保つ分だけ横を詰める */
+.mag-sub.mag-members{gap:4px;}
+.mag-sub.mag-members button{padding:2px 8px;}
+#taskPhaseFilters button,#tvSubFilters button{padding:2px 7px;}
+#pastBar,#snsTabsBar{margin-bottom:8px;}
+.far-toggle{margin:2px 0 10px;}
+
+/* 見出し行：左右の2pxずらしをなくす */
+.section-head,.prog-bar{margin:18px 0 8px;}
+
+/* 日付カード：バッジ・赤バー・区切り線・TODAYの左右を14pxに統一 */
+.day{margin-bottom:10px;}
+.day-head{gap:10px;padding:10px var(--card-inset) 0;}
+.day-body{padding:2px var(--card-inset) 6px;}
+.empty{padding:8px 0 4px;}
+.entry .sash{margin:10px 0;}
+.entry .e-main{padding:10px 6px 10px 10px;}
+.e-top{gap:6px;}
+.e-title{margin-top:3px;line-height:1.4;}
+.e-meta{margin-top:3px;line-height:1.5;}
+.tver-line{margin-top:5px;}
+.e-arrow{padding:0 0 0 4px;}
+
+/* その他のカード類も同じ内側14px・間隔10pxに */
+.panel{padding:14px var(--card-inset) 14px 20px;margin-bottom:10px;}
+.deadline-big{padding:10px 12px;margin:8px 0;}
+.sns-panel{padding:var(--card-inset);margin-bottom:10px;}
+.sns-date-sep{margin:14px 0 8px;}
+.tver-panel{padding:12px var(--card-inset) 6px;margin-bottom:10px;}
+.tver-row{padding:9px 0;}
+.month{padding:var(--card-inset);}
+.cal-nav{margin-bottom:10px;}
+.cal-foot-card{padding:12px var(--card-inset);margin-top:10px;}
+.sns-arch{margin-top:10px;padding:12px 12px 10px;}
+
+
+/* 第3弾：文字サイズだけ全体的に一段階小さく（原則-1px、10.5px以下の小さいチップ類は-0.5px） */
+body{font-size:15px;}
+h1{font-size:clamp(15px,4.15vw,21px);}
+.sp-ic{font-size:13px;}
+.section-head h2{font-size:20px;}
+.list-count{font-size:11px;}
+.past-btn{font-size:10.5px;}
+.far-btn{font-size:13px;}
+.filters button{font-size:11.5px;}
+.mag-sub button{font-size:10px;}
+.mag-sub.mag-members button{font-size:10px;}
+#tvMemberFilters button{font-size:8.5px;}
+#blogSubFilters button{font-size:8.5px;}
+#taskPhaseFilters button, #tvSubFilters button{font-size:9px;}
+#snsSubFilters button{font-size:9px;}
+.blog-col{font-size:11px;}
+.badge .d{font-size:19px;}
+.badge .m{font-size:8.5px;}
+.day-head .dow{font-size:17px;}
+.day-head .dow .dow-sub{font-size:11px;}
+.today-flag{font-size:10px;}
+.empty{font-size:12px;}
+.e-time{font-size:14px;}
+.tag{font-size:10px;}
+.status{font-size:10px;}
+.e-title{font-size:15px;}
+.entry.debut .e-title{font-size:16.5px;}
+.e-meta{font-size:11.5px;}
+.e-arrow{font-size:17px;}
+.panel h3{font-size:16px;}
+.deadline-big .when{font-size:15px;}
+.cal-ym{font-size:16px;}
+.cal-nav-btn{font-size:12px;}
+button.cal-ym .cal-ym-caret{font-size:9.5px;}
+.cal-picker-note{font-size:10px;}
+.cal-pick-btn{font-size:11.5px;}
+.cal .dow-h{font-size:10px;}
+.cal .cell{font-size:13px;}
+.cal .cal-num{font-size:13px;}
+.cal .cal-icons{font-size:8.5px;}
+.cal-legend{font-size:11px;}
+footer{font-size:11.5px;}
+.modal-close{font-size:19px;}
+.back-btn{font-size:13px;}
+.detail-hero h2{font-size:22px;}
+.detail-hero .place{font-size:12.5px;}
+.detail-body h3{font-size:15px;}
+.detail-body p,.detail-body li{font-size:13.5px;}
+.kv{font-size:13px;}
+.src-note{font-size:11.5px;}
+.video-open{font-size:11.5px;}
+.post-card .post-label{font-size:11px;}
+.post-card p{font-size:13px;}
+.post-card .post-date{font-size:11px;}
+.ptag{font-size:10.5px;}
+.cover-label{font-size:10.5px;}
+.feature-label{font-size:10.5px;}
+.archive-label{font-size:10px;}
+.archive-box{font-size:13px;}
+.fc-end-label{font-size:10px;}
+.prog-bar h2{font-size:20px;}
+.prog-clear{font-size:11.5px;}
+.sns-date-sep{font-size:12px;}
+.sns-arch-head h3{font-size:14.5px;}
+.sns-arch-ym{font-size:12.5px;}
+.sns-arch-nav button{font-size:16px;}
+.sns-cal .dow-h{font-size:10px;}
+.sns-cal .cell{font-size:12px;}
+.sns-arch-note{font-size:10.5px;}
+.sns-back-btn{font-size:12.5px;}
+.ebook-note{font-size:12px;}
+.tver-line{font-size:11.5px;}
+.tver-end{font-size:10.5px;}
+.tver-box{font-size:13px;}
+.tver-box .tver-end{font-size:11.5px;}
+.sns-tabs button{font-size:11.5px;}
+.tver-panel h3{font-size:14px;}
+.tver-name{font-size:12.5px;}
+.tver-meta{font-size:10.5px;}
+.tver-watch{font-size:11px;}
+.tver-parts .tver-watch{font-size:10.5px;}
+.tver-none{font-size:11px;}
+.tver-urgent{font-size:11px;}
+.tver-new{font-size:10px;}
+@media (min-width:641px){.cal .cal-icons{font-size:9.5px;}}
+
+*{font-synthesis-weight:none;}
+
+/* 2026-12-15 第4弾：文字サイズをもう一回り小さく（未反映）
+   前回第3弾と同じ刻みを現在のサイズにもう1回分：原則-1px、10.5px以下の小さいチップ類は-0.5px。
+   h1は clamp(15px,4.15vw,21px) -> clamp(14px,3.9vw,20px)（390px幅で約16.2px->約15.2px）。
+   spacing-overrides.css（第2・第3弾）の後ろに足す上書き。フォントはKaisei Decol、余白・色・レイアウト・ヘッダーは不変。 */
+body{font-size:14px;}
+h1{font-size:clamp(14px,3.9vw,20px);}
+.sp-ic{font-size:12px;}
+.section-head h2{font-size:19px;}
+.list-count{font-size:10px;}
+.past-btn{font-size:10px;}
+.far-btn{font-size:12px;}
+.filters button{font-size:10.5px;}
+.mag-sub button{font-size:9.5px;}
+.mag-sub.mag-members button{font-size:9.5px;}
+#tvMemberFilters button{font-size:8px;}
+#blogSubFilters button{font-size:8px;}
+#taskPhaseFilters button, #tvSubFilters button{font-size:8.5px;}
+#snsSubFilters button{font-size:8.5px;}
+.blog-col{font-size:10px;}
+.badge .d{font-size:18px;}
+.badge .m{font-size:8px;}
+.day-head .dow{font-size:16px;}
+.day-head .dow .dow-sub{font-size:10px;}
+.today-flag{font-size:9.5px;}
+.empty{font-size:11px;}
+.e-time{font-size:13px;}
+.tag{font-size:9.5px;}
+.status{font-size:9.5px;}
+.e-title{font-size:14px;}
+.entry.debut .e-title{font-size:15.5px;}
+.e-meta{font-size:10.5px;}
+.e-arrow{font-size:16px;}
+.panel h3{font-size:15px;}
+.deadline-big .when{font-size:14px;}
+.cal-ym{font-size:15px;}
+.cal-nav-btn{font-size:11px;}
+button.cal-ym .cal-ym-caret{font-size:9px;}
+.cal-picker-note{font-size:9.5px;}
+.cal-pick-btn{font-size:10.5px;}
+.cal .dow-h{font-size:9.5px;}
+.cal .cell{font-size:12px;}
+.cal .cal-num{font-size:12px;}
+.cal .cal-icons{font-size:8px;}
+.cal-legend{font-size:10px;}
+footer{font-size:10.5px;}
+.modal-close{font-size:18px;}
+.back-btn{font-size:12px;}
+.detail-hero h2{font-size:21px;}
+.detail-hero .place{font-size:11.5px;}
+.detail-body h3{font-size:14px;}
+.detail-body p,.detail-body li{font-size:12.5px;}
+.kv{font-size:12px;}
+.src-note{font-size:10.5px;}
+.video-open{font-size:10.5px;}
+.post-card .post-label{font-size:10px;}
+.post-card p{font-size:12px;}
+.post-card .post-date{font-size:10px;}
+.ptag{font-size:10px;}
+.cover-label{font-size:10px;}
+.feature-label{font-size:10px;}
+.archive-label{font-size:9.5px;}
+.archive-box{font-size:12px;}
+.fc-end-label{font-size:9.5px;}
+.prog-bar h2{font-size:19px;}
+.prog-clear{font-size:10.5px;}
+.sns-date-sep{font-size:11px;}
+.sns-arch-head h3{font-size:13.5px;}
+.sns-arch-ym{font-size:11.5px;}
+.sns-arch-nav button{font-size:15px;}
+.sns-cal .dow-h{font-size:9.5px;}
+.sns-cal .cell{font-size:11px;}
+.sns-arch-note{font-size:10px;}
+.sns-back-btn{font-size:11.5px;}
+.ebook-note{font-size:11px;}
+.tver-line{font-size:10.5px;}
+.tver-end{font-size:10px;}
+.tver-box{font-size:12px;}
+.tver-box .tver-end{font-size:10.5px;}
+.sns-tabs button{font-size:10.5px;}
+.tver-panel h3{font-size:13px;}
+.tver-name{font-size:11.5px;}
+.tver-meta{font-size:10px;}
+.tver-watch{font-size:10px;}
+.tver-parts .tver-watch{font-size:10px;}
+.tver-none{font-size:10px;}
+.tver-urgent{font-size:10px;}
+.tver-new{font-size:9.5px;}
+@media (min-width:641px){.cal .cal-icons{font-size:9px;}}
+
+/* 2026-12-15 第5弾：日付カードの丸バッジをもう少し小さく（未反映）
+   spacing-overrides.css（第2・第3弾）＋font-size-smaller2.css（第4弾）の後ろに足す上書き。
+   丸は直径52px -> 44px（約15%小さく。金枠・外側リングの太さは不変）。
+   中の文字も合わせて：日 18px -> 16px、月 8px -> 7.5px、月の上余白 3px -> 2px。
+   それ以外（Kaisei Decol・余白・色・レイアウト・ヘッダー）は不変。 */
+.badge{width:44px;height:44px;}
+.badge .d{font-size:16px;}
+.badge .m{font-size:7.5px;margin-top:2px;}
+
+/* 2026-12-15 第6弾 共通分（未反映）：カテゴリをきゅっと＋予定左の赤い縦線を消す
+   spacing-overrides.css＋font-size-smaller2.css＋badge-smaller.css の後ろに足す上書き。
+   カテゴリ：文字10.5px・絵文字はそのまま、余白だけで詰めた。
+     toolbar内側 8px 14px -> 6px 8px／gap 2px -> 0／button padding 5px 9px -> 4px 3px／
+     min-height 34px -> 30px／絵文字と文字の間の空白 word-spacing:-3px／letter-spacing:-.02em。
+     390px幅で すべて〜タスクの8件が1段目（実測344.9px／内側350px）、今日のSNSだけ2段目。
+     9件横一列は実測404.7pxで内側350pxに入らない。
+   縦線：.sash を消し、本文左をカード内側14pxの基準線に揃える（金枠デビューカードだけ枠内10pxを残す）。
+   日付見出しの丸バッジ削除はHTML（dayHTML）側。詳細は header-title-only.md 第6弾。 */
+.toolbar{padding:6px 8px;}
+.filters{gap:0;}
+.filters button{padding:4px 3px;min-height:30px;white-space:nowrap;word-spacing:-3px;letter-spacing:-.02em;}
+.entry .sash{display:none;}
+.entry .e-main{padding-left:0;}
+.entry.debut .e-main{padding-left:10px;}
+
+/* 2026-12-15 第6弾A（未反映・未決定）：日付見出し行全体が塗りつぶしの帯
+   stage6-common.css の後ろに足す。色は丸バッジだった黒系 var(--black-2)、
+   曜日はバッジの日の色 #fff6e0、日付はバッジの月の色 var(--gold-light)、下に金の線2px。
+   TODAYは既存の赤＋金枠のまま（黒帯の上でも読める）。
+   土日は黒帯で読めるよう明るめに（土 #9db8e8／日 #f2a0a8）。並びは 曜日 日付 ... TODAY。 */
+.day-head{background:var(--black-2);border-bottom:2px solid var(--gold);padding:7px var(--card-inset);}
+.day-head .dow{color:#fff6e0;}
+.day-head .dow .dow-sub{color:var(--gold-light);}
+.day-head .sat{color:#9db8e8;}
+.day-head .sun{color:#f2a0a8;}
+
+/* 2026-12-15 第8弾 背景3（未反映・未決定）：赤地に白い星（ユーザー提供画像）
+   第6弾A（stage6-common.css＋stage6-a-dayhead-band.css）の後ろに足す。ページ背景だけ差し替え。
+   元画像：D0B7976E-F183-454A-BE4C-E281663A203A-photo-2BF02503-0533-4D75-82BB-EC969133CC02.jpg（1122x1732）。柄の繰り返し周期を実測（184px）し、
+   1周期分を切り出したタイル stage8-bg3-stars-tile.png（184x184、色は未加工）を使う。
+   background-size は56px（1周期＝56px）。前回チェックと同じ84pxでは星がまばらでカード間の余白にほとんど出なかったため、星が自然に見える密度に詰めた。
+   本番反映時は画像の扱い（base64埋め込み／別ファイル配置、容量）の検討が必要。 */
+body{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALgAAAC4CAIAAADfUbGQAAAhrklEQVR4nO2daZBk2VXf/+fc+5bca+u9umdpSzMjjYaZ0VijZQaBJOQBB0ZCIMtgW+HdEQ7ZEQ4cBr7YJgATDm9y2BhhsDFI4SBYDEJgEAJJY20jIcEszNKz9kx3V3dXdVVlVm7vvXvP8YeXmVXVXd2d3a2aGsP9xYuM7KzK97L6/fPcc88951z6xTRGIHA1eK8/QOD/D4JQAlMRhBKYiiCUwFQEoQSmIgglMBVBKIGpCEIJTEUQSmAqglACUxGEEpiKIJTAVAShBKYiCCUwFXa3L0BbnuvW56MfXKRUEQIAVpCO3ssKAOXruu292y+kl7yy0+e55LcCU7G7FoUAVhgBK1gnd46VWMAC9rTtKJhrs62+y9Wi2aobkCmkalLjiDKp2DSJUgENskLYmGo6EOcJQhCCjo+tly4PIzCCyMPIzuoJXJVdtyiXogQZWwW56Efg1fW1wqO9kUN64nwaRZkX2EgLFE48FEAcxwCyLCPa+b7T2A6VZmb0HGCF37W/6882uysULYcM2jZkCG3K4+KBB/CFtJqNoijE2l7uTCURJxEbjdiJqCiE4tiISJHncRRhuyaw04gzGc4k2JPrZdctitDm41bGL8hWs8LKjWoThodOHHNbhRObSz7c6Cy0msaxZfGDgSkQWVt4tZZU9ZJzXvaT7OjcBKZhd30UJZSex9hb2OpLCquwCkMnh1HxWbG+1jO11sziTUWz+VK/N2jWFu54/ZrKepEJGyip06qJKmTJFUZRHludEtbND7D1EArO7HWy69NjGd+hkvHtFKMgKKuO5KLCKgQwxTfd8nqNky889vht73jrv/nNX/uR//zR9cTYhX2rWd73auOEFJaNYdZCjIAUtEUcl36AyRG4bl6VOIqOrmJGMyApZyJWJq+AVVkVylnunnnhZLuQux548L0f+pBj4OjiD/3Xn37DA2931dpAwWkNZIvCe++ZNj9/KZeJp3KROHR8BK6PXRcKj7/uRkHjYSLaJpHy7hJASlybnTONxrne4JX2+vwdd9jbb8f8HCqVu975zmhhbsiG0opj7ue5E7VRNLlQ6X/s6IUEfdw4uy4UUhgVo+CxOIwwC2uhhkxsYyJTFJrn6gRq7NnORuPgIao3/vm//iksLuZ5jv37cfjQoXvvfv19bznT3VjJMttsDaFRrd7JM0RmmOeDPOfIptWKMg3yvJ/l5dWDFflmsbuzHlIwCcAsYIziXaRgZSEAVhTgiGMWFU8mI6JW81S/a+dbjUOHEMdxfV+eZXFaWe32H/rQB19+6lnpbLx85sxCNa3XK7XI5PnQJBGAwrm8KADU6rVKpdLpdHb1T/vzxu6H8BUE4ZEPwaUzK2BRLUSVjFgWihyJVxqYeLnIs1r13gfegdlZ2Ahp6tUgTeduux2NuVc22rX+4NCB/VkxPD/o+X63GpkkiYgoz3PvHYBi4HqDfhRFO0ZWgoG5PnbfmaXNSIkSFPDESpTWm6ZWp0pN0lqeVIamMoiSYZr2K9Fd3/7g+z/8N9GowcRr7Q2N4iwvVFmS+M3vfk/lyKG8mi4NukW1MrN4uOfzgcv7RZarN0lcazWTWtVDJ1GTyYLR9mWEwLXxaoTwlVQgDBYAYIA8cafbzYkkjpw1GWEIcJzkadqzfMc77q++7rhzmWHKcqm3KiKZt7D7D3zf3/5b/2vY+9Inf3N/NV3Ohsur5440Gka9917ywpMKw6RxhcmP3RRg4i8DuFpULnAZdlkoJDq6RepJSAHl0qjU5vcZ8UMmbyMPnzlXEA2ht91/37E33Z4PNrRStSaq15qqsFFiKPLr6zNHFx946L2P/dFXDyzMnH/ppYX6/u76qjAsG5PGRV4M221DZNlEY2M5UUkI4d8Ir8JajyhAYNbJQiA75vW11Q3viiiOWi1UK5poIdJn/OA//PsHv+VOZB5xCrZxbHrdQRJF1cSaahWGb7vn7n233PT8iadWl5cP3na8Qj5bX+0P8moSR0msquKFmSEQghkbEtawKHhD0K62vVASIVWCEAlswcaRLTjK2Q6ZJU7nFo++4Z57b7/n7v2Lh9N6o6hG0bEDUk3ZJN1+VmvNeYFXtZZd7tLEFhdWInHuwgX0Om5jo1hdPf3onzzxyCNPPPGEK7JKGlOeY5iloBQmEok8rMrEqIQo/nWzu0IBQJBCNIvjLhtXq7/loe9q3nzzmx54cN1LZWYuaTZz72vVBlcqKArUKmgmYIAYylv9Ce+VVFgFEAigChV4YGkFgyE0P33y+dRi/eypZ7/+jW/84R/a9U6lKJKhM4Vj8UwEGrGrf++fVXY5jgLUK3XE8Zn+YGWje+sb73rXh/8GDi+u93oHjh7zSWrSiim8KsAGWYHEgmikj+03lEhBJDCAgRm9yMKYP7h8+szC/v1HbroJvdX5244fv/vuShp/4Vd+PRUlq6xqyvGGiYggwaBcD7u8egx0B92l8+cLlx0+fLDZqveXz8EXMwf3o1ZlUjBsasAkKmLISXG5WQntBBhdN9x3yxGqRmCPegWNGhguLyAK8aMFBCIOhuTG2PXpMTM3mrUem3Prq1g6s3r+XNXl+cpKnFayPDegqFJRVmJDMbsss5cXyk6vgioWVYuiQF5kaxeSOPZra196+PNU5HBenESiooJxFpWhkE9+Pez6/1parURRxExGcf7M6c9/5jOrJ56NKwlcnsZxRFDvlFAOKf4aHU0FNFaHPJcc1UpSraCzduKxx4dr7cip8WoFpDAwBgbgUHVw3ey6Ren1eoPCoVo7sDC/NBh++pO/pWnlIWtbN90a3XQUTH44dMyKRJmclnPp6RFVT8xwGSRfe+GFr//e7z3yG79VFcSqCShmWBiMgsIq5UPg2tn1WU82zA8cPrDW75/d2KgfObzmpbZ49HxRfPdf//DbHnoIRxbF5ZRWNE0cqPCuGkU7l1nojsZGiNzGyrlGHBdLSx/71z958mtfx7nlVu5nQTUnKZihADuoByk8BaFcF7s+60kjNlDJsyqbGROdeuWV/qDoGvrKb//urbfeeqBaI2soTUkFun1CPM35VdDtNjjCueVv/P4fPPqZz804mTfxTKy00SNRIQ9mJYiqV3hoZDho5TrY9THbMLcvrFpB3Ub98ytHGo05pXmy55858cs//bHOMyfchXUoF50enMSWL6eUiTM7mfKICLIiO7eM5ZUv/cYnP/7vP1rtDm6utebVmkFWZY6ZDEhVvaoSYNgYc5nTB67CbvsowopywsEKo0zqSJkU1YSf/NIj/03/w53f9s63/uXvbC0eGWTDOE2u8fSaDLP/+MM//McPP3z74SP7jzQ6L7+Sdbv70qoVKRd3RplvYIBClsF182qUa7DCiAJi4IxYI44V3U63LvLiE09cGPSjVvNdH/y+SqXu8sLG0dVPOkHlo//yx7ovnbx930Fea58+v7xg430zc1Rk3kNYFBAapV1PysAC18GuDz1KKqO8EGUVqy7xPnVSJyzOzc1VqoO1NS1yFA7GeH+Na3aKP/3aV5MsS7JMOhtHZmYOtJqaDappPFYJdJxISyEZ5QZ4Fep64Fk8iwJl5Y5Rser2tZrt5eXu6mqzVv2L993nXK7DoYmu0cKpzNfrnfPLF5bO1qydbzRUXG8wKMR5UmfUMTwDAI1qAOjSWvbANLxKJaUAWAXKpGogRrjXXo9JqnFkiZqzs0hiGJNlmbXX9pFef/zWjV6/Njcb5+70Ky8303hmvrW63jaJKevXywRrqzDCgEhwZ6+LXR96PMNvlmAJUKbQSnt95eC+ffOzrchyMewhMrDw6q71/O973/uqtfTM0ik2WDiwYCLuD/ueULB43nRmN4sIv+l/4Z8Pdvf/TbbUcnoePS91U6nUuoPBmbNnm3PzUaMJT+vrnWq9qRDAYfNx8yCUOXKjg5RBvOFd4+CBgdLJs2edohDt9ovZhSbG2TBlxi7pqPAscH28KjmzYIUo4AnKEELBSFut5cHQRXF7MERURVSBauGQFV2iIraJtQYCePHe+9xbawHySlGciiDLCmNMzPboPfc+/Pu/nzdbkY06w5yGrpbEWXfICh3bj9EjEcqmB8GnvXZ2VyisTCoENcoEASAETyiIh4PeRpZrtdKYnXPDDEWBOGIm+KJSi/N2Z32jO9NsIU7MRl+yjOtNELMQPDitVGrpsD9ory5b7zNjnbEOLEq2zDpRJeUtfRIkLAfeILteABZ7kJbVX4wtg9FatxPPtN7wljc/8Fe+0y7uRxzFAtY8YeDcORoMZ9g+/7kv/sLP/Xxnbf0D3/OBb33Xu1GtIEk8k1SSqNlIanEaL6DfPjg3t9RsVQZ5YsVEkWFVdbjEeFyhrVfgquz60GOEaTM+izKRyLO05lq0b98dt7/u5puPYv3CQCWem7feytISe/fk5/7vpz/5qQunzhsnlbz43Z//hU/93P+474G3v/t7vmf+rjeYSgJy2cYG9/pxp63Doe/2hv1BUrgYFDGLqFNRhSfQWJ3XmsMQ2Mqr5KMIoCQYT4KUcGFtLbIwvoAUyPoVAMM+znfW//TJZ77y1Uc+/4WVF07aQhIymvthkR86fOTxT3+6f2Hlob/6vQfv+ZaBHw4MzR08jDyftUkjjqXbZ6+k4nLxUpAlAtPYgIynP0Er18muC8XTOOBVxt9YPEFIWs2qSZLYZVhfQ6OJwuWnlk48/uh///GfSPr9WpIeSavkVLIssTGn9bMnXzyweGTp8cd+4isP33b/m//a3/s78/e8CadPrT99Il9drYJgbGKEcqfqVYSMAY1reZQBURjQxV3jAlOy2+Ua7IkFm4WlY62wU7SzvDE/r0nFpHWxNvN6+rnn7jpySDqdXrtjiBvVmvc+zx2sMUl6rrNWRHbu6CFU0wu9jiR2f2uhkWPl+ZeKtc5sZKtQ613MZGOTSeEYAlICiTUK6w2gnkUpqOWa2f1FwZH/WKaaCEaLc5JESSVKJPer588MndYazXq9cSyK3JmlmTSJmIzhmWqy3unkxeDA/sOrnc6xfbOZaHdleSMbAFqtN/K17nKvkO5gJo3nGw2b5/nGhqqSAkqk5cyHywmPhuj9DbDrFkXAEz+hFIrw+AutjFGwlBRc9j2IpTA6mkgreBKg0/EisEwa5pS9M9SwshWxKrFXo0IQJSnn4Tq6Ope9FDBylYJFuWZ2e3osVjGJYYxSQza/2FtvmIcyQYzKlk6gUi7mTdzQ7Z1CRQkFQUmswqiCBFpOrhgkYwcFk6uTBpVcJ7srFKOwHkZlYgYUEB4tFipBx1E4ACBhFUebwY9xcTlPQu+s5WrRCFWARTZXcGSzDF15izNbalRCEOW62f04StkAUhkkqhACCTyX7XTKXsWbX3E/uuGjWLsBaKySMtLKyth0RVWIWDe1Ua5UT6zOSGfljzSE2m6I3Z8eM8oyiXLpeGu7+i3ouKl1aXnGJkRHHSXLbl7YdFBk85dLk7FlSwUBAyPHp/ROgkRunN0ViieAxQE79a7eNCpllAPlt1+5vLs8bjparhULoLR1EUDKJEseuzw61ovSppMz2pkDYApG5YbYZaGw5KxCox5/Roi3dHIjBaM0NmVUTpU2hTJxRSapT+X8VgnlTEoISsIe48GIR8lsWrZFuWQVMIRPboBXo3P1KHEVtDWTCFvW53jktBKN29FO1oZGvwkoaZmIshmYAUbDivLkn5Mzy5arB26cXU8ziPzkezxxS8cpksDmzHmcCF12aBLsMEyM2vZBSgmNzYZMcqcZjMklSPz2M4Rw242w62kGRnc2WpfeNt18vNI89pL46pYu51e7ROC6Cek8gakIQglMRRBKYCqCUAJTEYQSmIoglMBUBKEEpiIIJTAVQSiBqQhCCUxFEEpgKoJQAlMRhBKYiiCUwFQEoQSmIgglMBVBKIGpCEIJTEUQSmAqglACUxGEEpiKIJTAVAShBKYiCCUwFUEogakIQglMRRBKYCqCUAJTEYQSmIoglMBUBKEEpiIIJTAVQSiBqQhCCUxFEEpgKoJQAlMRhBKYiiCUwFQEoQSmIgglMBVBKIGpCEIJTEUQSmAqglACUxGEEpiKXd8qLjA9l9tTZNs+RASMt8Xa/hahLXvqAaNNg5VEabRZKylv3R5tzEXGYuftr4JF2WMIQhBQuVezeJaCUR6e4EcbR48OAa/3c1NJusPcK2bnF5yg2mwMXC6kgEaikZfIc+Q48hGrAYmQKqmQlpfQ0V57rFRuiMWkm8flJBEsyl5CACsTRJU9CyvL5o0a77o53kWzfENjtk5JUp23JLo6HPa8c4N+Y3520O2wQAg82qyRyl2vAICk3MMTpJdsasTjD1Ju/XvZPY6CUPYYI+UOvOVuqrzF7jO2bQhOANSg2pxdWr+w0u4vzM/WG3UyaPc2BhsbVSZf7tZoABUFY7zdNCuTggmkxNt3xho/V2zu+rozQSh7yWQrTmC0zx2NtkjcPgCU23sTAD5z/sKFIhvEJm81z7qi750hOrawkK+uETlTbtmoAERBgJIywU92gd7Uwk624wobrwWh7CXj7eQ3VTHZM57GN023/GZBHLdaWgy/+wPvv/fBtzUOH9JO+6P/6seef+bpQ0nFKDy7Lfs863gzTxqfdpv8Njca33apnQlC2UsUKMpN5bfPZXjLTSsl4kuhGH6lvZHPNB943/vN/jkYpZnmOrOdmy8GuRUVsBm/b+Kj8NjFucgDYQLGlx79hC7rpQSh7CVjBYy+26XrygIPbO7fSuX0B0oYWNjZhbnbbzMHDmLfLFo1kL7pne986rOfz04vJV6gMOKwuaHvaEtx1h2MllzL/pxherzHeJbykHKGDAiX09fRps2O4RjOwDEyw3Zh4d73vMc3Gmg0YYx0ut/x/d//9of+0sCYgixARqxRZmFgNK4p2NPmDsFbN4Leaj9k9DshjvKapJJEhqHiQGIjjmLDDCcFGSh8Lx8K4IlyEVNJneU7H3zg0J13cnMGxoJi3n+geezY277zu7RWjxvNSrUJYetNxVYitjZOukWWqaqxNkltnBobE4xXAhjKIAEEkPGTyxKGnr1F+u2eiTm1VkSL/lAE1tokqRRe03ojMWZQ5JGxIN3Ih1m1cfeD75g9fpxaTVijrARBs1FZXNx3/PiTn/7s6+LqYq1pvFeL5fVlGK5UUgcpXNHLhkYREcdkrDEigitOcy4iWJS9hADjEQusUKRkYAxZwwk46g/yC+sbnX620u53Cx0KFxzf9Zb7j993b/PQPlgLZlHKCw8bY9++f/QjPzp7y01twqovzg76fRhK6vtuujm3ZsjIiIaQTCUXyUVyvZLx2JFgUfYSUp6fn/HOFU6EkVSqQpR56eeuMr+w2u3aOCmUuFLt5sPKzPy73/8BzMzAmtwVbCMHeFEoxVEkzQYW5jbW1uebs4mXAaRb9PN2W42xMadVm7BNwVbEeGWvw263/AwMSDnVovIj7fxRg1D2EgXOXVjXcgLCTFY1ihxzHkU9oF+tVWdn8+Gwb22P2cwt1BYXEUXMrEQgYmZwyuKgPlqYvfs7vv2LvY3n1jqx80bA1UpfCoiLVDKSWDNTCOcOeU6qM2nVXGxWgo/y2oXjpGKShKI4U+3meV9FrKU0vTDITK22AXq5u2Gq1cM33/wX3nJ/cnQRzGxJyRQqXtgYBkcohPbP3/9d7z19bumFxx7N+7kppFWru3532D5PohBRpcRSZJK0kiZCkuflwlDJJWvRF0O/mMavwv9HYEc88cChsEbZ+DjykXVx4owdRmbx9Xfc+Zb77n77Oxq33IxmC1AtHCUxkgiR9VGcqRYKYygGUAytOI4YqyvS77PT4fnlpedeWjpx4rd/5eOJ99Z769Tm3uRFVDh2UiXDCh5ZERG6SkwlCGUvcWyLpNIVNY3asTfc/sa3vvXo7bdzc6Yjsu/oTRLbnDlttdTaghDPtOB9PhjYOEKaOmanICIjkDyLWYt8EBn1w34kBNH+qaXeyoVmxDrsZ6vt9qkz5559/pWnnl5+/sXu+XMzaSUSZRVgJJdtIdpLCELZS3K2WZysE733Qx+85z3fbt74RsSxjyJz8BByD2PBDC0HDicEEJk4UpSpJBAQK8p8JREFhFhJBSpQDydQhbE6zIkNXngBWYGTL//kRz7iVlb2VyqRuEiUIJNkBiUIyY5aCdPjPaafDYVx4uSLZqaFInOWzOFD7X43S+I8iryxYiOxVuOYIkuxFWI/9iTMWCUAyrU/gfVsvbHOxHlkB3G8buKNSl2UMLdfc4c4mT94KKlWPW/my024fDpKEMreQmJIYzZPPvboiUcfRRLbaiVbWakliYUyREREFUzEDGNBF89UNm8tKRERgYgYxCDDHIFrhocr59gwsgGy7Hd+9Vez7oYp82BULwrLXsGZDULZS1jRqte662sLtfr//NjP9p5/EWvtJLKmcEYFolAvIgJ1IK/ktgTKJikm2yBlEBExEYMsVDfa++dm3elX0O587nc+9dhXvnzmpZfqaUJwDGC8slOuUV/po35T//DAtUGKoj880Gr0L6zMRtGP/uOPbLz8MjodynN4tfCG2FhSMqO0WYxymi43RpBCVaEKURKFF+60sdHunjr1sZ/68ae/+pVTzz2zuDDr+l2jSnCsm1oZWZfLEISylzAQKXQ4rJNxq2u1wv/4D/2zZ7/8VXR7GA5QeCYYmqSYgMlc7pYREQBVhSi8QBycR15Y9Tj54v/5xC+d+Oojz3z9a7fs3y/9bi0yRh2r0HZlSBh6XpuQSgydieN85UIlL47VGkuPPflrP/NzT3zmD7DeRq+PPIcT8YJC1WNrMhwpoNums+VTVVUv6rzkDvlw7amnPv2Jj59/5ilZXb1130KcD6uGq5aNlqETBVSvtnSMMD3eWwiIjYXhXHm513PV+uwtN51YvSAzs//2E7+EZguzc0iSQtkpiI2JjLEKSJluMnIryuSVkUw81BvntPBwjvLhf/q7Hz7z6J/EuU+c543u/no9W2vXU7s9wEYAjPAVQinBouwxWuQ6HJosn4/TGUXv5dPN3PN6+x983wef+aM/kvU15HkEWKU0MW5YbPNOtliUwWDgnDPGkCjYSF6cfP6Ff/IDP/jC449XirzqfVXcbJIgG9RTy6qkoKtZka2EtZ69RQCwgCGsoyRFT1Qwr290fu9//8ZSu/2W97y3evgw5176PrYX3y+lUWK9tXaY9b1j47Xo9c689NLJE8+ffvHk65yrFi4WRF4jcZEIa5kXKTIOsmHsHU+ydy8lCGWPEQKRGhUWkLJCCtKhddWIv/HIl+eP3wzJ4QvDpsgLa5PLnSdJIpBYJsvWOmeIq3GSGI69xuIjj1gkErDCjNb/eGKNrhBnmxCEspco2JOAQR4GMCpWKFIXCdWSyjDmo8eOVKvpoNOuzCzYyOx8EoICWZFH1hoC1JsoOnTgYCraqKS2g8gjUjECVjGjWjKdvLekLAAIdT2vUZTgGKOCPi+sYDCpMLxhWVw8eOzmRaTRsD+sGJAxUN325R+FQBhAURRRFBV5hiKPnVarNW228v7QKIyCpTQk4yJTELZVl45c1R1KTscEoewlkyR7cuAyng4hECBJJb79zjfMzM8golqjDkPeCSbxEro4gT5OEwKJSGQMVKFUSytl8YcZez+sKBOqdbP2bFMYV3BQEGY9e4sCuUFu4HhU4CMkSiokhS/uefPdMwfmBS6upUIi8Ll3F719gvfeqS+8Y2YAcA5EEOVRsL/sVFC+bdTEYPRkp5KfSwkWZY8ZGQZlIXhix+zYOLanVy4s3noc8/sGvWEcC9QzR1pkXNYWi6Bc1VOGUUucDYuoZjxIVVE4yp0K5cXmnS9LwkpRTNKULnJjr2BRglD2EqOoFAwg8sxqVNnBZmyGHHNaz7gSD7U2u995Gg4KI6hGFkVedNa1n8VkoAZOQYwkriUWxFUbF4OCHNmk0T7XOXTkmHv6j70vVFGuFJpyiRlQ1YvK1v0VR5cw9OwlZRG5FTbCpCxkPRlPVmBm5/Y3GjNQxqCwMPWkVmGD/hBnz0eqL3zxix/53u//gbc/+Mn/8jN66gzW21jvIMsBRJG1aQpLtUb9jjvuMMYwMwwrE4g8wUM9FNuTCuSSIsKLCBZl7ykLSEmlLBM2IkZl6dTLGAwgki2fI46tidkDw/7H/91PPfO1R1aXVg7NLSzOLXz245/4w1/9lYXjN//TH/sXsevzsCrW2igFcdRKHvy2t/36p3555LVgXJdx0dUvO9HZRhDKXlLmmLGKEBjMKqxilGLxNy3Moz/A6mriPGar2OieevLEmaefevxTv3OgkrbYrjx9wpI9duigxPHSM8/87E/+xD3v+tZ7v/WBxvFbQQU6XcAcP37MGiqFoqpEUNXxFHtneVzOnQ1C2WOURMA0iogQwVlFJDpYXVl96ok5OJioc+LZz37ms488/MX2yZcPusysr9dtvK/VyrJsY+mMS+z+Zv25Lzx85sVn/uTLn3vrgw/ee//9UWNW2u3Oc89aceVcRrfHYS+VyRXGHYTV471FCZ4FgPVMAIt1TJnhgeU1KfbdevPZdruXF/VqIxsONfdN6C2VxK2uFf1hEsfVtOoYfe+7pGtwG6RFzJTEAo7jODZ2xqOyvFwrxpNqVWxr9zViq0KCRXlNoySkDHIEtqqxiB0MsrPnGpaiwsnKcly4WpLWCMONvss2DCGOInGDwSAjywutViuprA76QiyOuv1ubBOXF/1et5kkKqNVYjOVN7IzQSivFUZjEMSoRMJH5+Y6g741pmKYjbHGMqgY9sR4RxBBL+vHHEVGlaCDngzJb3STNOEo0t5gYbZio2qWQvJh2UWJiBSg8fQYevng2k6EoWcvGdXRUNkbcrOuc9T6hiY5ADxetJPcipJagREYISrbDJerwWU/LmWUfRKEAPUsWzs6XYHS2oSh57XLuDAHoFFu/ajgZov7OUpVYXEKT1CQEIhgZCSLUgwWAISEGSBVJZErrglPTxDKXkK6LeI50QqAsoBn1Fl0XKUhCisgJVIeL/WN0kpGsfkyTZ/ggbHcpko3wdX6uQWh7DE8/saP1nywqRWapImAQVKKwAhos4XkxYH1cgV4sjIMAsuW9JMbIAhlL6HR0v9knYWx9aYqoBiXFEPAOo76j96+xZaM0o6oLPhjHcdFiEA7RU2uVTpBKHtMeQvHBeKjF8d6maTFsx/3FKZxw/px4H/zVEYgBAP4shX+ZDj6ZhCE8hphqy1hGfUT5rGAqGxdDCAaba2wiaBMcwQBVqA0GoBobGA2G8tubRwK4FrsSlg9fg0xsS4YLwONH3XcUVplpz6wk3nN1gkOj9tWX3VleBqCRdlLFPA0siVbZkAjKeiWLsK8aRgu7kJeuiNidrAcOs5RumpDpasShLLHbKvXu/hmysRCXHmKW/7Q72QzdMvjjRCGnsBUBKEEpiIIJTAVQSiBqQhCCUxFEEpgKoJQAlMRhBKYiiCUwFQEoQSmIgglMBVBKIGpCEIJTEUQSmAqglACUxGEEpiKIJTAVAShBKYiCCUwFUEogakIQglMRRBKYCr+HwIvd4+SupneAAAAAElFTkSuQmCC") repeat 0 0/56px 56px;}
+
+/* 2026-12-15 第9弾（未反映）：星背景（暫定）＋絵文字を除いて3色まで
+   第6弾A＋stage8-bg3-stars.css の後ろに足す上書き。トップ画面の色だけ。
+   3色：赤 #a20806（星タイル stage8-bg3-stars-tile.png の最頻色を実測）／白 #ffffff／
+   墨 #241a1c（既存 --ink）。濃淡はこの3色の不透明度のみ（新しい色相なし）。
+   金・青・ティール・ピンク・ベージュ・紫・緑等はトップから排除。
+   曜日帯は黒をやめて赤地に白文字、TODAYは白地に赤文字。
+   上のヘッダーは柄が透けない白のsolid＋赤文字。
+   カテゴリチップの区別は塗り／白抜き（枠線）／淡い塗りで付ける：
+     TV＝赤塗り、配信＝墨塗り、現場＝墨塗り、雑誌＝赤の淡い塗り、ブログ＝白＋墨枠、
+     タスク＝墨の淡い塗り、グッズ＝白＋赤枠、TVer＝白＋赤枠。
+     枠線はレイアウトが動かないよう inset box-shadow で描く。
+   土日も白文字（3色内では色での区別はしない）。
+   トップ以外の画面（詳細・カレンダー・TVerパネル・SNS・絞り込み小タブ等）の色は未作業。 */
+:root{--c-red:#a20806;--c-white:#ffffff;--c-ink:#241a1c;}
+body{color:var(--c-ink);}
+a{color:var(--c-red);}
+:focus-visible{outline-color:var(--c-red);}
+
+/* 上のヘッダー：白solid＋赤文字（高さ・文字サイズは不変） */
+header{background:var(--c-white);color:var(--c-ink);box-shadow:0 2px 12px rgba(36,26,28,.18);}
+h1{color:var(--c-red);}
+
+/* カテゴリ */
+.toolbar{background:var(--c-white);box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.filters button{color:var(--c-ink);}
+.filters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);}
+.past-btn{border-color:var(--c-red);background:var(--c-white);color:var(--c-red);box-shadow:0 1px 3px rgba(36,26,28,.14);}
+.past-btn:hover{border-color:var(--c-red);}
+.list-count{color:rgba(36,26,28,.7);}
+.far-btn{background:var(--c-white);border-color:var(--c-red);color:var(--c-ink);box-shadow:0 2px 6px rgba(36,26,28,.14);}
+.section-head,.section-head h2,.prog-bar h2{color:var(--c-white);}
+
+/* 日付カードと曜日帯 */
+.day{background:var(--c-white);box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.day-head{background:var(--c-red);border-bottom:2px solid var(--c-red);}
+.day-head .dow,.day-head .sat,.day-head .sun{color:var(--c-white);}
+.day-head .dow .dow-sub{color:rgba(255,255,255,.85);}
+.today-flag{background:var(--c-white);color:var(--c-red);border-color:var(--c-white);}
+.day-body .entry:not(:last-child):not(.debut)::after{background:rgba(36,26,28,.16);}
+.empty{color:rgba(36,26,28,.7);}
+
+/* 予定 */
+.e-meta,.tver-end{color:rgba(36,26,28,.7);}
+.e-arrow{color:var(--c-red);}
+.e-title .sp{color:var(--c-red);}
+.entry:hover .e-title{text-decoration-color:var(--c-red);}
+.tver-link{color:var(--c-red);}
+.entry.debut{background:var(--c-white);border-color:var(--c-red);box-shadow:0 2px 10px rgba(162,8,6,.25);}
+
+/* チップ類（3色＋不透明度のみ） */
+.tag{color:var(--c-white);}
+.tag.tv{background:var(--c-red);}
+.tag.sns,.tag.genba{background:var(--c-ink);}
+.tag.mag{background:rgba(162,8,6,.12);color:var(--c-red);}
+.tag.task{background:rgba(36,26,28,.10);color:var(--c-ink);}
+.tag.blog{background:var(--c-white);color:var(--c-ink);box-shadow:inset 0 0 0 1.5px var(--c-ink);}
+.tag.goods,.tag.tver{background:var(--c-white);color:var(--c-red);box-shadow:inset 0 0 0 1.5px var(--c-red);}
+.fc-end-label{color:var(--c-red);background:rgba(162,8,6,.12);border-color:rgba(162,8,6,.35);}
+.status.ok{background:rgba(36,26,28,.08);color:var(--c-ink);border-color:rgba(36,26,28,.25);}
+.status.check{background:rgba(162,8,6,.12);color:var(--c-red);border-color:rgba(162,8,6,.35);}
+.blog-col-seizon,.blog-col-chef{background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);color:var(--c-red);}
+.cover-label,.feature-label,.feature-label.solo,.feature-label.live{color:var(--c-red);background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);}
+.archive-label{color:rgba(36,26,28,.75);background:rgba(36,26,28,.08);border-color:rgba(36,26,28,.22);}
+
+/* 2026-12-15 第10弾（未反映・採用未決定）：日付ヘッダー（赤帯）に白枠
+   第9弾 stage9-stars-3colors.css の後ろに足す上書き。
+   赤い星背景の上で赤帯の輪郭が出るよう、帯の外周に白2px。
+   上の角丸はカードと同じ --radius（16px）に合わせて、カードの角とずれないようにする。
+   下辺の白枠は白い本文と同化する（帯と本文の境目は赤の終わりで出る）。
+   padding は枠の分だけ引いて、文字の位置・帯の高さ（42px）・TODAYの位置を第9弾と同一に保つ
+   （第9弾：padding 7px 14px＋下border 2px → 今回：border 2px＋padding 5px 12px 7px）。
+   色は第9弾の3色（赤 #a20806／白 #ffffff／墨 #241a1c）のまま。 */
+.day-head{
+  border:2px solid var(--c-white);
+  border-radius:var(--radius) var(--radius) 0 0;
+  padding:5px calc(var(--card-inset) - 2px) 7px;
+}
+
+/* 2026-12-15 第13弾（未反映）：コンテンツ毎の区切り線をもっと細い赤の破線に
+   ユーザー指示：「もっと細く線　---- をほそーーーく」。
+   第10弾 stage10-dayhead-white-frame.css の後ろに足す上書きで、第12弾
+   （直径約3pxの丸い点・10px間隔の点線）を置き換える。
+   予定コンテンツ同士を分けている区切り線
+   （.day-body .entry:not(:last-child):not(.debut)::after）だけを、
+   丸い点ではなく「----」の細い破線に：線の太さ1px、ダッシュ4px＋空き3px（7px周期）、
+   赤 #a20806 の55%（rgba(162,8,6,.55)）。元の1px線と同じ位置（bottom:0）なので
+   余白・レイアウトは不変。
+   最後の予定の下に出さない・金枠デビューカードに重ねない既存ルールはセレクタごと維持。
+   日付ヘッダーは第10弾のまま（赤帯＋白枠2px）。色は3色（赤 #a20806／白 #ffffff／墨 #241a1c）のまま。 */
+.day-body .entry:not(:last-child):not(.debut)::after{
+  height:1px;bottom:0;background-color:transparent;
+  background-image:linear-gradient(to right,rgba(162,8,6,.55) 4px,transparent 4px);
+  background-size:7px 1px;background-repeat:repeat-x;background-position:left center;
+}
+
+/* 2026-12-15 第14弾（未反映）：カテゴリ選択ゾーンを詰める前に戻す
+   ユーザー指示：「カテゴリヘッダーのところぎゅってなりすぎだから戻していいよ」。
+   第13弾 stage13-entry-thin-dashed.css の後ろに足す上書き。
+   第6弾 stage6-common.css で詰めた分だけを、詰める前（spacing-overrides.css
+   ＝第2弾＋既存CSS）の値に戻す：
+     toolbar内側 6px 8px -> 8px var(--card-inset)（14px）／gap 0 -> 2px／
+     button padding 4px 3px -> 5px 9px／min-height 30px -> 34px／
+     white-space:nowrap・word-spacing:-3px・letter-spacing:-.02em は解除（normal）。
+   段構成は自然な折り返し（今日のSNSだけ下の段、にはこだわらない）。
+   色は第9弾の3色（選択中ピルは赤塗り）のまま。フォント・文字サイズ（カテゴリ10.5px）・
+   星背景・赤帯＋白枠・コンテンツ区切りの細い破線・左線なしは第13弾のまま。 */
+.toolbar{padding:8px var(--card-inset);}
+.filters{gap:2px;}
+.filters button{padding:5px 9px;min-height:34px;white-space:normal;word-spacing:normal;letter-spacing:normal;}
+
+/* 2026-12-15 第15弾2（未反映・未決定）：カテゴリチップは細い枠だけ
+   ユーザー指示：「カテゴリの色枠が渋滞してる」。
+   第14弾 stage14-categories-restored.css の後ろに足す上書き。
+   予定ごとのカテゴリチップ等（.tag／配信終了／status／表紙・特集・アーカイブ／
+   ブログコラムのピル）だけを軽くする。上のカテゴリ選択ゾーンは変えない。
+   文字サイズ・縦paddingは維持するので、時刻との並び・行高は不変。
+   色は第9弾の3色（赤 #a20806／白 #ffffff／墨 #241a1c）＋不透明度のみ。
+   塗りつぶしなしで、白地に1pxの細い枠（墨28%／TVだけ赤45%）＋文字。
+   TVだけ赤文字、その他（TVer・配信終了含む）は墨。左右paddingは9px→7px。
+   .tag の枠はレイアウトが動かないよう inset box-shadow で描く。 */
+.entry .tag{
+  background:var(--c-white);color:var(--c-ink);
+  box-shadow:inset 0 0 0 1px rgba(36,26,28,.28);
+  padding-left:7px;padding-right:7px;
+}
+.entry .fc-end-label,.entry .status,.entry .cover-label,
+.entry .feature-label,.entry .archive-label,.entry .blog-col{
+  background:var(--c-white);color:var(--c-ink);box-shadow:none;
+  border-color:rgba(36,26,28,.28);padding-left:7px;padding-right:7px;
+}
+.entry .tag.tv{color:var(--c-red);box-shadow:inset 0 0 0 1px rgba(162,8,6,.45);}
+
+/* 2026-12-15 第16弾（未反映）：チップは細い枠だけ、タスクとか終わるものだけ薄く色
+   ユーザー指示：「2でタスクとか終わるものだけ薄く色」。
+   第15弾2 stage15-2-chips-thin-outline.css（細い枠だけ・決定）の後ろに足す上書き。
+   薄く色を付けるのは予定カード内の終わる／締切ものだけ：
+     .tag.task（タスクのカテゴリチップ。申込締切・支払締切等のタスク全般）／
+     .fc-end-label（FC配信終了ラベル）。
+   赤 #a20806 の淡い塗り（10%）＋細い枠（赤35%）、文字は赤。
+   通常のカテゴリ（TV・配信・雑誌等）・TVer・status・表紙等は細い枠だけのまま。
+   タスク画面の締切パネル（.deadline-big）・小項目ボタンはトップ以外の画面で未作業。
+   色は3色（赤 #a20806／白 #ffffff／墨 #241a1c）＋不透明度のみ。 */
+.entry .tag.task{
+  background:rgba(162,8,6,.10);color:var(--c-red);
+  box-shadow:inset 0 0 0 1px rgba(162,8,6,.35);
+}
+.entry .fc-end-label{
+  background:rgba(162,8,6,.10);color:var(--c-red);
+  border-color:rgba(162,8,6,.35);
+}
+
+/* 2026-12-15 第19弾（未反映）：上のカテゴリ欄の上下余白を減らし、横いっぱいに均等配置
+   ユーザー指示：「上下の余白を減らして文字を余白に合わせて配置して」
+   「右側がかなり余白あるよね？」（どちらもタイトル帯ではなく上のカテゴリ欄の話。
+   第17弾・第18弾は対象を間違えた誤解で不採用）。
+   第16弾 stage16-chips-deadline-tint.css の後ろに足す上書き。タイトル帯はいじらない。
+
+   上下：toolbar上下padding 8px -> 5px／段の間隔 row-gap 2px -> 1px／
+     ボタンのmin-height 34px -> 30px（文字10.5px・左右padding 9pxは不変）。
+   横：.filters は単一の flex＋flex-wrap 構造のまま justify-content:space-between。
+     flexは折り返した段ごとに配分するので、1段目5件・2段目4件とも左右の端が
+     欄の内側（左右14px）に揃い、右側の空きがなくなる。HTML構造の変更は不要。
+     ただし段構成は自然な折り返しのままなので、実機の絵文字幅で折り返し位置が
+     変われば各段の件数も変わる（その場合も段ごとの両端は揃う）。
+   文字・絵文字・左右paddingは詰めず、間隔の配分だけで広げる（第6弾の
+   「ぎゅってなりすぎ」で戻した経緯のため）。色は3色のまま。 */
+.toolbar{padding:5px var(--card-inset);}
+.filters{justify-content:space-between;row-gap:1px;column-gap:2px;}
+.filters button{min-height:30px;}
+
+/* 2026-12-15 第20弾（未反映）：「すべて」を2段分の大きな丸にして、その横にカテゴリ8件を2段
+   ユーザー指示：「すべてのボタンをまるで大きく下の段まで使う／その横にカテゴリボタンは可能？」
+   第19弾 stage19-category-spacing.css の後ろに足す上書き。
+
+   実装方法：.filters を flex＋折り返しから grid に変えるだけで、HTML構造の変更は不要。
+     1列目61px（30px＋段間1px＋30px＝2段分の高さ）＋カテゴリ4列。
+     「すべて」だけ grid-row:1/3 で2段分を使い、残り8件は自動配置で
+     上段 TV・雑誌・現場・配信／下段 ブログ・グッズ・タスク・今日のSNS になる。
+     列は各列で広い方のボタン幅、justify-content:space-between で
+     左右の端（欄の内側、左右14px）に揃う。文字・絵文字・左右padding 9pxは詰めない。
+     実測では自然幅の合計335px＋配分3px＝欄の内側338pxちょうどで、列間隔は
+     ボタン自身の左右padding 9pxが担う（column-gap:0）。折り返し防止にnowrap。
+     段構成は折り返しではなく固定になるので、実機（iOS）の絵文字幅が描画より
+     広いと余りがなくなりはみ出す可能性がある。本番反映時は実機で確認。
+   「すべて」は直径61pxの円、文字10.5px -> 13px。選択中は赤塗り・白文字のまま。
+     他のカテゴリが選択中の時は白地に赤45%の細い枠＋赤文字（チップのTVと同じ扱い）。
+   欄の上下padding 5px・段間1px・ボタンの高さ30pxは第19弾のまま。色は3色のみ。 */
+.filters{display:grid;grid-template-columns:61px repeat(4,auto);grid-template-rows:30px 30px;justify-content:space-between;row-gap:1px;column-gap:0;}
+.filters button{white-space:nowrap;}
+.filters button[data-filter="all"]{grid-row:1/3;width:61px;height:61px;min-height:61px;padding:0;border-radius:50%;font-size:13px;}
+.filters button[data-filter="all"]:not([aria-pressed="true"]){background:var(--c-white);color:var(--c-red);box-shadow:inset 0 0 0 1px rgba(162,8,6,.45);}
+
+/* 2026-12-15 第21弾2（未反映・未決定）：タイトルを目立たせる
+   ユーザー指示：「時間帯の表記かタイトルかをもう少しわかりやすくしたいな」
+   第20弾 stage20-all-circle.css の後ろに足す上書き。
+   タイトル（.entry .e-title）14px -> 15px。Kaisei Decolの実ウェイトは
+   400/500/700で疑似ボールド無効、タイトルは元から700（最大）なので
+   これ以上は太くできず、大きくする分だけ。デビューカードは15.5px -> 16.5px。
+   時刻（「11:59まで」「20:00台」「21:00」等含む）は13px -> 12px、
+   ウェイト700相当 -> 500、墨 #241a1c の62%で控えめに。
+   チップ・概要・破線は不変。色は3色＋不透明度のみ。 */
+.entry .e-title{font-size:15px;font-weight:700;}
+.entry.debut .e-title{font-size:16.5px;}
+.entry .e-time{font-size:12px;font-weight:500;color:rgba(36,26,28,.62);}
+
+/* 2026-12-15 第22弾（未反映・未決定）：上のカテゴリ欄だけ文字をもう一段階小さく
+   ユーザー指示：「カテゴリヘッダーはもう一段階文字小さくしたらちいさすぎ？」
+   第21弾2 stage21-2-title-strong.css の後ろに足す上書き。
+   刻みは過去（第3・第4弾）と同じ：原則-1px、10.5px以下の小さいものは-0.5px。
+     カテゴリ 10.5px -> 10px（10.5px以下なので-0.5px）
+     「すべて」13px -> 12px（-1px）
+   絵文字はボタンの文字に含まれるので、font-sizeと一緒に同じ分だけ小さくなる。
+   欄の高さ71px・丸の直径61px・ボタン高さ30px・左右padding 9px・配置（grid＋
+   space-between）はそのまま。0.5pxの縮小で高さを詰めるほどではなく、
+   押す範囲もこれ以上小さくしないため。横は文字が細くなった分だけ列の間の
+   配分が増え、左右の端は欄の内側に揃ったまま。
+   それ以外は第21弾2と同一。色は3色のみ。 */
+.filters button{font-size:10px;}
+.filters button[data-filter="all"]{font-size:12px;}
+
+/* 2026-12-15 第23弾（未反映）：カテゴリボタン8件に丸く囲う細い枠
+   ユーザー指示：「これにしよう／丸くかこう枠ほしい」
+   （第22弾＝カテゴリ10px・「すべて」12px で決定）
+   第22弾 stage22-category-font-smaller.css の後ろに足す上書き。
+   ボタンは元から border-radius:999px のピル形なので、枠を足すだけ。
+   予定チップ（第15弾2）と同じ扱い：塗りなし、白地に1pxの細い枠
+   （墨 #241a1c の28%）、レイアウトが動かないよう inset box-shadow で描く。
+   選択中のカテゴリは赤塗りのまま（枠は付けず二重にしない）。
+   「すべて」の丸はそのまま。
+   段の間が1pxしかないので、枠同士がくっつかないようボタン自体は
+   30pxの段の中で上下に少し余らせ、高さ26px・上下中央にする。
+   欄の高さ71px・丸61px・配置は不変。色は3色＋不透明度のみ。 */
+.filters button:not([data-filter="all"]){
+  height:26px;min-height:26px;align-self:center;
+  box-shadow:inset 0 0 0 1px rgba(36,26,28,.28);
+}
+.filters button:not([data-filter="all"])[aria-pressed="true"]{box-shadow:none;}
+
+/* 2026-12-15 第24弾（未反映）：カテゴリボタンの丸枠を赤に
+   ユーザー指示：「赤がいい」
+   第23弾 stage23-category-pill-outline.css の後ろに足す上書き。
+   カテゴリボタン8件のピル枠だけ、墨28%から赤 #a20806 の60%へ。
+   予定チップTVの赤45%より少し濃く、細い1pxでも赤枠と分かる濃さ。
+   文字色・塗り・配置・選択中・「すべて」の丸はそのまま。 */
+.filters button:not([data-filter="all"]){
+  box-shadow:inset 0 0 0 1px rgba(162,8,6,.60);
+}
+.filters button:not([data-filter="all"])[aria-pressed="true"]{box-shadow:none;}
+
+/* 2026-12-15 第25弾1（未反映・未決定）：カテゴリボタンの丸枠を赤の点線に
+   ユーザー指示：「点線だと？それかもう少し細い線」
+   第24弾 stage24-category-pill-red.css の後ろに足す上書き。
+   カテゴリボタン8件の丸枠だけ、1px実線・赤60%から1px点線へ。
+   点線は inset box-shadow では描けないので、ボタンに重ねる ::after
+   （position:absolute;inset:0、border-radius:999px）に
+   border:1px dotted 赤 #a20806 の70%（rgba(162,8,6,.70)）で描く。
+   ボタン自体に border を付けると grid の auto 列幅が列ごとに2px広がって
+   配置が動くため、重ね描きにしてレイアウトは不変にする。
+   点は1pxで、予定区切りの細い破線（1px・赤55%）と揃う繊細さ。
+   実線より薄く見える分、不透明度は60%->70%。
+   文字・配置・選択中（赤塗り・枠なし）・「すべて」の丸はそのまま。 */
+.filters button:not([data-filter="all"]){box-shadow:none;position:relative;}
+.filters button:not([data-filter="all"])::after{
+  content:"";position:absolute;inset:0;border-radius:999px;
+  border:1px dotted rgba(162,8,6,.70);pointer-events:none;
+}
+.filters button:not([data-filter="all"])[aria-pressed="true"]::after{content:none;}
+
+/* 2026-12-15 第26弾（未反映）：ほかのカテゴリページもサイズ感とかを合わせる
+   ユーザー指示：「ほかのカテゴリのページもサイズ感とか合わせたい」
+   第25弾1（カテゴリ丸枠は赤点線・決定）の後ろに足す上書き。共通CSS 1枚で
+   TV／雑誌／現場／配信／ブログ／グッズ／タスク／今日のSNS の各ページを、
+   トップ（すべて）の基準に揃える。構造・表示内容は不変。
+   基準：3色（赤 #a20806／白 #ffffff／墨 #241a1c＋不透明度のみ、絵文字除外）、
+   タイトル15px・時刻12px控えめ・概要10.5px・チップ9.5px・カテゴリ10px・
+   カテゴリボタン高さ26px、選択中＝赤塗り白文字、未選択＝白地に細い枠、
+   終わるものだけ赤の淡い塗り10%。
+   詳細モーダルと下部月カレンダーは今回対象外（未作業）。 */
+
+/* 星背景の上の文字・件数（墨のままだと赤地で読めなかった） */
+.list-count{color:rgba(255,255,255,.92);font-size:10px;}
+.section-head,.prog-bar{margin:14px 0 8px;}
+.section-head h2,.prog-bar h2{font-size:16px;color:var(--c-white);letter-spacing:.04em;}
+.prog-clear{background:var(--c-white);color:var(--c-ink);border:1px solid rgba(36,26,28,.28);
+  font-size:10px;min-height:28px;padding:4px 12px;box-shadow:0 1px 3px rgba(36,26,28,.14);}
+.far-btn{font-size:10.5px;min-height:32px;padding:6px 18px;border-color:rgba(162,8,6,.45);
+  color:var(--c-red);box-shadow:0 2px 6px rgba(36,26,28,.14);}
+footer{color:rgba(255,255,255,.85);font-size:10.5px;}
+
+/* サブタブ・絞り込み小タブ全部：項目ごとの色分け（金・ピンク・紫・青・緑・
+   ティール・ベージュ等）をやめ、白地に墨28%の細い枠、選択中だけ赤塗り。
+   大項目も小項目もカテゴリボタンと同じ高さ26px・チップと同じ9.5pxに寄せる
+   （ブログの長い4件・タスク／TV小項目6件・TVメンバー6件だけ、1行に収めるため9px）。 */
+.toolbar .mag-sub{gap:4px;margin-top:7px;}
+.toolbar .mag-sub button,.toolbar .mag-sub.mag-members button,
+.toolbar #tvMemberFilters button,.toolbar #blogSubFilters button,
+.toolbar #snsSubFilters button,.toolbar #taskPhaseFilters button,
+.toolbar #tvSubFilters button{
+  background:var(--c-white);color:var(--c-ink);
+  border:1px solid rgba(36,26,28,.28);box-shadow:none;
+  font-size:9.5px;min-height:26px;padding:3px 9px;line-height:1.4;}
+.toolbar #snsSubFilters button{padding:3px 7px;}
+.toolbar #tvMemberFilters button{font-size:9px;padding:3px 6px;}
+.toolbar #tvSubFilters button{font-size:9px;padding:3px 5px;}
+.toolbar #blogSubFilters button,.toolbar #taskPhaseFilters button{font-size:9px;padding:3px 5px;}
+.toolbar .mag-sub button[aria-pressed="true"],.toolbar .mag-sub.mag-members button[aria-pressed="true"],
+.toolbar #tvMemberFilters button[aria-pressed="true"],
+.toolbar #blogSubFilters button[aria-pressed="true"],
+.toolbar #snsSubFilters button[aria-pressed="true"],
+.toolbar #taskPhaseFilters button[aria-pressed="true"],
+.toolbar #tvSubFilters button[aria-pressed="true"]{
+  background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}
+
+/* 予定カード内のラベル類もチップ9.5pxに（表紙・特集・コラムは10pxだった） */
+.entry .cover-label,.entry .feature-label,.entry .blog-col{font-size:9.5px;}
+.ebook-note{font-size:10.5px;background:rgba(36,26,28,.06);color:var(--c-ink);padding:8px 12px;}
+
+/* タスクの締切パネル：左の赤い縦線（予定では削除済み）を消して内側14pxに、
+   締切ボックスはベージュから「終わるもの」の赤の淡い塗りへ */
+.panel{background:var(--c-white);padding:12px var(--card-inset);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.panel::before{content:none;}
+.panel h3{font-size:15px;line-height:1.4;margin-bottom:6px;color:var(--c-ink);}
+.panel p{font-size:12px;line-height:1.7;color:var(--c-ink);}
+.deadline-big{background:rgba(162,8,6,.10);padding:8px 12px;margin:6px 0;}
+.deadline-big .when{font-size:12px;font-weight:700;color:var(--c-red);line-height:1.6;}
+.panel .back-btn{background:var(--c-white);color:var(--c-ink);
+  border:1px solid rgba(36,26,28,.28);border-radius:999px;
+  font-size:10px;min-height:28px;padding:4px 12px;box-shadow:none;}
+
+/* 今日のSNS／今週のTVer 切替：金のピルをやめ、白い丸枠の中で選択中だけ赤塗り
+   （星背景の上で赤塗りだけだと輪郭が消えるため、白地を敷く） */
+.sns-tabs{background:var(--c-white);border-radius:999px;padding:3px;width:fit-content;
+  box-shadow:0 2px 6px rgba(36,26,28,.14);}
+.sns-tabs button{font-size:10px;min-height:26px;padding:4px 12px;color:var(--c-ink);background:transparent;}
+.sns-tabs button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);}
+.sns-panel{background:var(--c-white);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.sns-date-sep{font-size:12px;color:rgba(36,26,28,.62);}
+.post-card{border-color:rgba(36,26,28,.16);background:var(--c-white);padding:12px;}
+.post-card .post-label{color:var(--c-red);font-size:10px;}
+.post-card p{font-size:12px;color:var(--c-ink);}
+.post-card .post-date{font-size:10px;color:rgba(36,26,28,.7);}
+.sns-back-btn{background:var(--c-white);color:var(--c-red);
+  border:1px solid rgba(162,8,6,.45);font-size:10.5px;min-height:32px;padding:6px 18px;
+  box-shadow:0 2px 6px rgba(36,26,28,.14);}
+
+/* SNSアーカイブ：ラベンダー〜ピンクをやめ、白カード＋赤の点線枠 */
+.sns-arch{background:var(--c-white);border:1px dotted rgba(162,8,6,.70);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.sns-arch-head h3{font-size:13px;color:var(--c-ink);}
+.sns-arch-ym{font-size:11px;color:rgba(36,26,28,.7);min-width:74px;}
+.sns-arch-nav button{width:28px;height:28px;min-height:28px;font-size:13px;
+  border:1px dotted rgba(162,8,6,.70);background:var(--c-white);color:var(--c-red);box-shadow:none;}
+.sns-cal .dow-h{font-size:9.5px;color:rgba(36,26,28,.62);}
+.sns-cal .cell{height:36px;font-size:11px;color:var(--c-ink);}
+.sns-cal .cell.has{background:rgba(162,8,6,.06);border-color:rgba(36,26,28,.12);}
+.sns-cal .cell.has::after{background:var(--c-red);}
+.sns-cal .cell.today-cell{border-color:var(--c-red);color:var(--c-red);}
+.sns-cal .cell.sel{background:var(--c-red);border-color:var(--c-red);color:var(--c-white);
+  box-shadow:0 2px 7px rgba(162,8,6,.30);}
+.sns-cal .cell.sel::after{background:var(--c-white);}
+.sns-arch-note{font-size:10px;color:rgba(36,26,28,.7);}
+
+/* 今週のTVerパネル：ティール・金・ローズをやめ、区切りは予定と同じ細い赤破線 */
+.tver-panel{background:var(--c-white);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.tver-panel h3{font-size:13px;color:var(--c-ink);}
+.tver-row{padding:9px 0;}
+.tver-row:not(:last-child){background:
+  linear-gradient(90deg,rgba(162,8,6,.55) 4px,transparent 4px) left bottom/7px 1px repeat-x;}
+.tver-name{font-size:13.5px;font-weight:700;color:var(--c-ink);line-height:1.45;}
+.tver-meta{font-size:10.5px;color:rgba(36,26,28,.7);}
+.tver-meta-urgent{color:var(--c-red);}
+.tver-watch,.tver-parts .tver-watch{background:var(--c-white);color:var(--c-red);
+  box-shadow:inset 0 0 0 1px rgba(162,8,6,.45);font-size:10px;padding:3px 10px;}
+.tver-none{font-size:10.5px;color:rgba(36,26,28,.7);}
+.tver-urgent{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);
+  font-size:9.5px;padding:2px 8px;box-shadow:none;}
+.tver-new{background:rgba(162,8,6,.10);color:var(--c-red);
+  border-color:rgba(162,8,6,.35);font-size:9.5px;}
+
+/* 2026-12-15 第27弾（未反映）：メンバーのものだけメンカラ
+   ユーザー指示：「メンバーのものはメンバーのメンカラにしていい」
+   第26弾 stage26-category-pages.css の後ろに足す上書き。
+   対象は雑誌・TVのメンバーチップ（岩﨑大昇＝白／中村嶺亜＝ピンク／
+   猪狩蒼弥＝緑／佐々木大光＝青）だけ。3色の例外。
+   色は旧CSSの実値（未選択＝薄め、選択中＝少し濃く＋濃い枠＋内側の枠）。
+   サイズ・高さ26px・枠の約束は第26弾のまま。大昇の白も細い枠を残す。
+   ソロ・グループと、メンバー以外の項目色は第26弾の赤系／墨枠のまま戻さない。 */
+.toolbar .mag-sub.mag-members button[data-member="iwasaki"],
+.toolbar #tvMemberFilters button[data-member="iwasaki"]{background:#fcfcfc;border-color:#dcd6d8;color:#3d2f33;}
+.toolbar .mag-sub.mag-members button[data-member="nakamura"],
+.toolbar #tvMemberFilters button[data-member="nakamura"]{background:#fdeef3;border-color:#f0c3d2;color:#5c2a3a;}
+.toolbar .mag-sub.mag-members button[data-member="igari"],
+.toolbar #tvMemberFilters button[data-member="igari"]{background:#e9f5ec;border-color:#bcdcc4;color:#23402b;}
+.toolbar .mag-sub.mag-members button[data-member="sasaki"],
+.toolbar #tvMemberFilters button[data-member="sasaki"]{background:#eaf2fd;border-color:#bfd4f2;color:#243b5c;}
+.toolbar .mag-sub.mag-members button[data-member="iwasaki"][aria-pressed="true"],
+.toolbar #tvMemberFilters button[data-member="iwasaki"][aria-pressed="true"]{background:#ececec;border-color:#8f8a8d;color:#241a1c;box-shadow:inset 0 0 0 1px #8f8a8d;}
+.toolbar .mag-sub.mag-members button[data-member="nakamura"][aria-pressed="true"],
+.toolbar #tvMemberFilters button[data-member="nakamura"][aria-pressed="true"]{background:#f9c9da;border-color:#c2255c;color:#4a1226;box-shadow:inset 0 0 0 1px #c2255c;}
+.toolbar .mag-sub.mag-members button[data-member="igari"][aria-pressed="true"],
+.toolbar #tvMemberFilters button[data-member="igari"][aria-pressed="true"]{background:#bfe6c9;border-color:#2f7a44;color:#14331e;box-shadow:inset 0 0 0 1px #2f7a44;}
+.toolbar .mag-sub.mag-members button[data-member="sasaki"][aria-pressed="true"],
+.toolbar #tvMemberFilters button[data-member="sasaki"][aria-pressed="true"]{background:#bcd6f7;border-color:#2f5da3;color:#12294d;box-shadow:inset 0 0 0 1px #2f5da3;}
+
+/* 2026-12-15 第28弾（未反映）：月カレンダーも赤に＋タスク小項目を最初から表示
+   ユーザー指示：「月カレンダーも赤にして／タスクのところ終了とかの
+   カテゴリなかったっけ？」「チケットを押さなくても出てる状態にしていい」
+   第27弾の後ろに足す上書き。構造・表示内容は不変（小項目の表示条件だけ変更）。
+   3色（赤 #a20806／白 #ffffff／墨 #241a1c＋不透明度のみ、絵文字除外）。
+   カレンダーの印はカテゴリ絵文字だけでメンバー色はない（現場日の金背景だけが
+   旧色の区別だったので、赤の濃い淡い塗りに置き換える）。選択中の日の
+   セル表示は月カレンダーには元々ない（タップで一覧がその日だけに切り替わる）。
+   タスク小項目の常時表示はモックでは :has で見せているだけ。本番反映時は
+   JSの表示条件変更が要る（syncTaskSub の「チケットONのときだけ」と、
+   チケットOFF時の小項目リセット2か所）。 */
+
+/* 月カレンダー：白カード、ベージュ・金・旧赤を3色へ */
+.month{background:var(--c-white);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.cal-nav-btn{background:var(--c-white);color:var(--c-red);
+  border:1px dotted rgba(162,8,6,.70);
+  font-size:10px;min-height:28px;padding:4px 12px;}
+.cal-nav-btn:hover:not(:disabled){border-color:var(--c-red);}
+button.cal-ym{color:var(--c-red);min-height:28px;padding:4px 10px;}
+button.cal-ym:hover{border-color:rgba(162,8,6,.45);background:rgba(162,8,6,.06);}
+button.cal-ym .cal-ym-caret{color:var(--c-red);}
+.cal-picker{background:rgba(162,8,6,.06);padding:10px;margin:-2px 0 10px;}
+.cal-picker-note{color:rgba(36,26,28,.7);}
+.cal-pick-btn{background:var(--c-white);color:var(--c-ink);
+  border:1px solid rgba(36,26,28,.28);
+  font-size:10px;min-height:28px;padding:4px;}
+.cal-pick-btn:hover{border-color:rgba(162,8,6,.45);}
+.cal-pick-btn.is-current{background:var(--c-red);border-color:var(--c-red);color:var(--c-white);}
+.cal .dow-h{color:rgba(36,26,28,.62);}
+.cal .cell{color:rgba(36,26,28,.62);}
+.cal .cell.has{background:rgba(162,8,6,.06);border-color:rgba(162,8,6,.14);color:var(--c-ink);}
+.cal .cell.has:hover{border-color:rgba(162,8,6,.45);}
+.cal .cell.has:active{border-color:var(--c-red);filter:none;}
+/* 現場日：金のグラデーションから、予定のある日より濃い赤の淡い塗りへ */
+.cal .cell.genba-day{background:rgba(162,8,6,.18);border-color:rgba(162,8,6,.45);}
+.cal .cell.genba-day:hover{border-color:var(--c-red);filter:none;}
+/* 今日は赤枠優先（現場日でも） */
+.cal .cell.today-cell,.cal .cell.genba-day.today-cell{border-color:var(--c-red);color:var(--c-red);}
+/* 凡例＋フッター：白カードのまま、文字は墨（第26弾でフッターが白85%に
+   なって白カードの上で読めなくなっていたので戻す） */
+.cal-foot-card{background:var(--c-white);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.cal-legend{color:rgba(36,26,28,.7);}
+.cal-foot-card footer{color:rgba(36,26,28,.7);}
+
+/* タスク小項目（申込開始／申込締切／当落発表／入金開始／支払締切／一般販売）：
+   「チケット」を押さなくても、タスクページでは最初から出す。
+   モック用の見せ方（大項目行が出ているときだけ小項目行も出す）。
+   本番はJSの表示条件を変えること。 */
+/* タスク小項目の常時表示はJS（syncTaskSub）側。本番では :has は使わない */
+
+/* 2026-12-15 第29弾：詳細モーダルも同じ約束に（本番反映前）
+   第28弾の後ろに足す。3色（赤 #a20806／白／墨＋不透明度、絵文字除外）、
+   文字の刻み（タイトル15pxより一段上の18px・本文12px・概要10.5px・
+   チップ9.5px）、細い枠、左の縦線なし。構造・表示内容は不変。
+   詳細内にメンバー色のものはない（ソロ／レポのみは項目色なので赤系）。 */
+.modal-backdrop{background:rgba(36,26,28,.48);}
+.modal-close{width:36px;height:36px;min-height:36px;background:var(--c-white);
+  border:1px dotted rgba(162,8,6,.70);color:var(--c-red);font-size:16px;
+  box-shadow:0 2px 6px rgba(36,26,28,.14);}
+.modal-close:hover{border-color:var(--c-red);}
+.back-btn{background:var(--c-white);color:var(--c-ink);
+  border:1px solid rgba(36,26,28,.28);border-radius:999px;
+  font-size:10.5px;min-height:32px;padding:6px 16px;
+  box-shadow:0 2px 6px rgba(36,26,28,.14);}
+.detail-card{background:var(--c-white);
+  box-shadow:0 2px 6px rgba(36,26,28,.14),0 10px 24px rgba(36,26,28,.12);}
+.detail-hero{background:var(--c-white);color:var(--c-ink);padding:14px var(--card-inset) 10px;}
+.detail-hero::before{content:none;}
+.detail-hero.debut-hero{background:rgba(162,8,6,.06);}
+.detail-hero.debut-hero::before{content:none;}
+.detail-hero .e-top .e-time{color:rgba(36,26,28,.62);}
+.detail-hero h2{font-size:18px;color:var(--c-ink);margin:6px 0 4px;}
+.detail-hero .place{font-size:10.5px;color:rgba(36,26,28,.7);}
+.detail-body{padding:6px var(--card-inset) 16px;}
+.detail-body h3{font-size:13px;color:var(--c-ink);border-left:none;padding-left:0;margin:16px 0 6px;}
+.detail-body p,.detail-body li{font-size:12px;line-height:1.8;color:var(--c-ink);}
+.kv{font-size:12px;}
+.kv dt{color:rgba(36,26,28,.62);}
+.src-note,.video-open{font-size:10.5px;color:rgba(36,26,28,.7);}
+.ptag,.ptag.feat-solo,.ptag.feat-live{font-size:9.5px;color:var(--c-red);
+  background:var(--c-white);border:1px solid rgba(162,8,6,.45);padding:2px 8px;}
+button.ptag{box-shadow:none;}
+button.ptag:hover{border-color:var(--c-red);}
+.archive-box{background:rgba(162,8,6,.06);font-size:12px;padding:10px 12px;}
+.archive-box a{color:var(--c-red);}
+/* 詳細内のチップも一覧と同じ（細い枠だけ／TVだけ赤文字／タスクだけ薄い赤）。
+   第15・16弾は .entry 内だけだったため、詳細分をここで揃える */
+.detail-card .tag{background:var(--c-white);color:var(--c-ink);
+  box-shadow:inset 0 0 0 1px rgba(36,26,28,.28);padding-left:7px;padding-right:7px;}
+.detail-card .fc-end-label,.detail-card .status,.detail-card .cover-label,
+.detail-card .feature-label,.detail-card .archive-label,.detail-card .blog-col{
+  background:var(--c-white);color:var(--c-ink);box-shadow:none;
+  border-color:rgba(36,26,28,.28);padding-left:7px;padding-right:7px;font-size:9.5px;}
+.detail-card .tag.tv{color:var(--c-red);box-shadow:inset 0 0 0 1px rgba(162,8,6,.45);}
+.detail-card .tag.task{background:rgba(162,8,6,.10);color:var(--c-red);
+  box-shadow:inset 0 0 0 1px rgba(162,8,6,.35);}
+.detail-card .fc-end-label{background:rgba(162,8,6,.10);color:var(--c-red);
+  border-color:rgba(162,8,6,.35);}
+.tver-box{background:rgba(162,8,6,.06);font-size:12px;padding:10px 12px;}
+.tver-box a{color:var(--c-red);}
+.tver-box .tver-end{font-size:10.5px;color:rgba(36,26,28,.7);}
 </style>
 </head>
 <body>
@@ -670,16 +1466,7 @@
 <header>
   <div class="header-in">
     <div class="title-row">
-      <div class="key-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="17" cy="17" r="9" stroke="#96702a" stroke-width="3.4"/>
-          <circle cx="17" cy="17" r="3.4" fill="#96702a"/>
-          <path d="M23.5 23.5 L40 40" stroke="#96702a" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M33 33 L39.5 26.5" stroke="#96702a" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M37.5 37.5 L43 32" stroke="#96702a" stroke-width="3.4" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <h1>井上瑞稀スケジュール<span class="name-sub">INOUE MIZUKI — KEY TO LIT</span></h1>
+      <h1>井上瑞稀くんのスケジュール</h1>
     </div>
   </div>
 </header>
@@ -1631,8 +2418,8 @@
     var fd = fmtDay(iso);
     var dowClass = dow === "土" ? "sat" : (dow === "日" ? "sun" : "");
     var html = '<section class="day" aria-label="'+fd.m+'月'+fd.d+'日（'+dow+'）">';
-    html += '<div class="day-head"><div class="badge" aria-hidden="true"><span class="d">'+fd.d+'</span><span class="m">'+fd.m+'月</span></div>'
-      + '<div class="dow '+dowClass+'">'+dow+'曜日<span class="dow-sub">'+fd.m+'月'+fd.d+'日</span></div>'
+    html += '<div class="day-head">'
+      + '<div class="dow '+dowClass+'"><span class="dow-name">'+dow+'曜日</span><span class="dow-sub">'+fd.m+'月'+fd.d+'日</span></div>'
       + (iso === today ? '<span class="today-flag">TODAY</span>' : '')
       + '</div><div class="day-body">';
     shown.forEach(function(item){ html += entryHTML(item); });
@@ -1826,30 +2613,28 @@
     goodsSub.hidden = !show;
     goodsSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", goodsTypes[x.getAttribute("data-gdtype")] ? "true" : "false"); });
   }
-  /* タスクサブチップ（2段：大項目／小項目）：大項目はタスクフィルタ
-     選択中でタグ絞り込み表示・カレンダー日選択表示でないときに出す。
-     小項目はそれに加えて大項目「チケット」がONのときだけ出す
-     （チケットOFF＝全部OFF／「ほか」だけONのときは行自体を隠す）。
-     チケットがOFFなら小項目の選択はリセットし、絞り込みが残らない
-     ようにする。他のサブチップと同じ独立トグルで、aria-pressed は
-     現在のON/OFF状態をそのまま反映する。 */
+  /* タスクサブチップ（2段：大項目／小項目）：大項目・小項目とも
+     タスクフィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
+     ないときに出す。小項目6件は「チケット」未選択でも常時表示し、
+     チケットOFFでも小項目の選択はリセットしない。他のサブチップと
+     同じ独立トグルで、aria-pressed は現在のON/OFF状態をそのまま
+     反映する。 */
   function syncTaskSub(){
     var show = (filter === "task" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
-    if (!taskTypes.ticket && taskPhaseActive()) taskPhases = {};
     if (taskTypeSub){
       taskTypeSub.hidden = !show;
       taskTypeSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskTypes[x.getAttribute("data-ttype")] ? "true" : "false"); });
     }
     if (taskPhaseSub){
-      taskPhaseSub.hidden = !(show && !!taskTypes.ticket);
+      taskPhaseSub.hidden = !show;
       taskPhaseSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskPhases[x.getAttribute("data-tphase")] ? "true" : "false"); });
     }
   }
   /* テレビサブチップ（大項目／バラエティー小項目／出演形態）：
      大項目行と出演形態行はテレビフィルタ選択中でタグ絞り込み表示・
      カレンダー日選択表示でないときに出す。小項目行はそれに加えて
-     大項目「バラエティー」がONのときだけ出す（タスクの小項目と
-     同じ扱い）。バラエティーがOFFなら小項目の選択はリセットし、
+     大項目「バラエティー」がONのときだけ出す。バラエティーがOFFなら
+     小項目の選択はリセットし、
      絞り込みが残らないようにする。他のサブチップと同じ独立
      トグルで、aria-pressed は現在のON/OFF状態をそのまま反映する。 */
   function syncTvSub(){
@@ -2825,14 +3610,12 @@
     });
   });
   /* タスク大項目チップ：各チップ独立トグル（複数ON可）。ONの大項目は
-     ORで絞り込み、全部OFFならタスク全件表示に戻る。
-     「チケット」をOFFに戻したら小項目の選択もリセットする
-     （小項目の行はチケットONのときだけ表示されるため） */
+     ORで絞り込み、全部OFFなら大項目では絞らない。小項目は常時表示
+     なので、「チケット」をOFFに戻しても小項目の選択は残す */
   taskTypeSubBtns.forEach(function(b){
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-ttype");
       taskTypes[v] = !taskTypes[v];
-      if (v === "ticket" && !taskTypes.ticket) taskPhases = {};
       renderList();
     });
   });
