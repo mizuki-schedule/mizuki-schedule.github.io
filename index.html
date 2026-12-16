@@ -1470,7 +1470,35 @@ button.ptag:hover{border-color:var(--c-red);}
 }
 .day-head .dow .dow-sub{font-size:12px;}
 </style>
-</head>
+<style>
+
+/* GOODS追加モック共通。赤案、ALL大きい丸、ALLの下は空ける。 */
+.filters{display:flex;align-items:flex-start;gap:10px;}
+.filters button:not([data-filter="all"]){font-size:10.5px;letter-spacing:.02em;padding:0 7px;height:26px;min-height:26px;background:#fff;color:#241a1c;box-shadow:none;font-weight:500;white-space:nowrap;position:relative;flex:0 0 auto;}
+.filters button:not([data-filter="all"])::after{content:"";position:absolute;inset:0;border-radius:999px;border:1px solid #a20806;pointer-events:none;}
+.filters button:not([data-filter="all"])[aria-pressed="true"]{background:#a20806;color:#fff;}
+.filters button:not([data-filter="all"])[aria-pressed="true"]::after{content:none;}
+.filters button[data-filter="all"]{font-size:13px;letter-spacing:.06em;font-weight:500;flex:0 0 61px;}
+.filters button[data-filter="all"][aria-pressed="true"]{background:#a20806;color:#fff;box-shadow:none;}
+.mock-right{flex:1 1 0;min-width:0;padding-top:2px;}
+.mock-cat-row{display:flex;justify-content:space-between;gap:3px;}
+.mock-cat-row+.mock-cat-row{margin-top:5px;}
+.mock-sns-row{display:flex;gap:2px;margin-top:8px;padding:3px;border:1px solid #a20806;border-radius:999px;background:#fff;}
+.filters .mock-sns-row button{flex:1 1 0;min-width:0;height:26px;min-height:26px;padding:0 8px;border:none;border-radius:999px;background:transparent;color:#241a1c;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:0;white-space:nowrap;cursor:pointer;}
+.filters .mock-sns-row button::after{content:none;}
+.filters .mock-sns-row button[aria-pressed="true"]{background:#a20806;color:#fff;}
+
+/* 案B: 2段（4件＋5件）。10.5px維持のため左右paddingだけ7px→6px、最小間隔2px。 */
+.mock-cat-row{gap:2px;}
+.filters .mock-cat-row button{padding:0 6px;flex:1 1 auto;}
+
+</style>
+<style>
+/* 日付帯の右に年。曜日と揃える。TODAYがある日はバッジの左。 */
+.day-head .day-year{margin-left:auto;font-size:12px;font-weight:500;color:rgba(255,255,255,.85);white-space:nowrap;flex:0 0 auto;}
+.day-head .today-flag{margin-left:0;}
+</style>
+<style>.filters .mock-cat-row button{font-size:9px;padding:0 4px;}</style><style id="mock-dyn">.filters{align-items:center;}.filters button[data-filter="all"]{flex:0 0 52px;width:52px;height:52px;min-height:52px;}.filters .mock-cat-row button{font-size:9.5px;padding:0 3px;}</style><style id="mock-cat-emoji-smaller">/* カテゴリ欄の絵文字だけ8px。文字9.5px・間隔2px・padding 3pxは不変。 */.filters .mock-cat-row .mock-cat-emoji{font-size:8px;line-height:1;}</style><style id="mock-task-phase-yellow">/* TASK小項目: 開始=薄め黄色 / 当落発表=色なし。選択中は既存の赤塗り優先。 */.toolbar #taskPhaseFilters button[data-tphase="start"],.toolbar #taskPhaseFilters button[data-tphase="paystart"]{background:#fff8db;border-color:#e6d58e;color:var(--c-ink);}.toolbar #taskPhaseFilters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}</style><style id="mock-task-phase-red">/* 締切=薄い赤 / 一般販売=色なし / 開始=薄め黄色のまま / 当落=色なし */.toolbar #taskPhaseFilters button[data-tphase="deadline"],.toolbar #taskPhaseFilters button[data-tphase="paydeadline"]{background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);color:var(--c-ink);}.toolbar #taskPhaseFilters button[data-tphase="general"]{background:var(--c-white);border-color:rgba(36,26,28,.28);color:var(--c-ink);}.toolbar #taskPhaseFilters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}</style></head>
 <body>
 
 <header>
@@ -1487,17 +1515,7 @@ button.ptag:hover{border-color:var(--c-red);}
   <div id="listView">
 
     <div class="toolbar">
-      <div class="filters" role="group" aria-label="カテゴリで絞り込み">
-        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button type="button" data-filter="tv" aria-pressed="false">📺 TV</button>
-        <button type="button" data-filter="mag" aria-pressed="false">📕 雑誌</button>
-        <button type="button" data-filter="genba" aria-pressed="false">📍 現場</button>
-        <button type="button" data-filter="sns" aria-pressed="false">📱 配信</button>
-        <button type="button" data-filter="blog" aria-pressed="false">📝 ブログ</button>
-        <button type="button" data-filter="goods" aria-pressed="false">🛍️ グッズ</button>
-        <button type="button" data-filter="task" aria-pressed="false">✅ タスク</button>
-        <button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button>
-      </div>
+      <div class="filters" role="group" aria-label="カテゴリで絞り込み"><button type="button" data-filter="all" aria-pressed="true">ALL</button><div class="mock-right"><div class="mock-cat-row"><button type="button" data-filter="tv" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📺</span> TV</button><button type="button" data-filter="radio" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📻</span> RADIO</button><button type="button" data-filter="mag" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📕</span> MAGAZINE</button><button type="button" data-filter="sns" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📱</span> WEB</button><button type="button" data-filter="blog" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📝</span> BLOG</button></div><div class="mock-cat-row"><button type="button" data-filter="genba" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📍</span> EVENT</button><button type="button" data-filter="goods" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">🛍️</span> GOODS</button><button type="button" data-filter="task" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">✅</span> TASK</button><button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button></div></div></div>
       <div class="mag-sub" id="magSubFilters" role="group" aria-label="雑誌の項目で絞り込み" hidden>
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
         <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
@@ -1511,21 +1529,20 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-member="group" aria-pressed="false">グループ</button>
       </div>
       <div class="mag-sub" id="genbaSubFilters" role="group" aria-label="現場の種別で絞り込み" hidden>
-        <button type="button" data-gtype="live" aria-pressed="false">ライブ</button>
-        <button type="button" data-gtype="stage" aria-pressed="false">舞台</button>
-        <button type="button" data-gtype="other" aria-pressed="false">ほか</button>
+        <button type="button" data-gtype="live" aria-pressed="false">CONCERT</button>
+        <button type="button" data-gtype="stage" aria-pressed="false">STAGE</button>
+        <button type="button" data-gtype="other" aria-pressed="false">OTHER</button>
       </div>
       <div class="mag-sub" id="snsSubFilters" role="group" aria-label="配信の種別で絞り込み" hidden>
-        <button type="button" data-stype="radio" aria-pressed="false">ラジオ</button>
-        <button type="button" data-stype="live" aria-pressed="false">生配信</button>
-        <button type="button" data-stype="sss" aria-pressed="false">SSS</button>
-        <button type="button" data-stype="doc" aria-pressed="false">ドキュメンタリー</button>
+        <button type="button" data-stype="live" aria-pressed="false">LIVE STREAM</button>
+        <button type="button" data-stype="sss" aria-pressed="false">Star Song Special</button>
+        <button type="button" data-stype="doc" aria-pressed="false">DOCUMENTARY</button>
         <span class="chip-break" aria-hidden="true"></span>
         <button type="button" data-stype="youtube" aria-pressed="false">YouTube</button>
-        <button type="button" data-stype="shorts" aria-pressed="false">short</button>
+        <button type="button" data-stype="shorts" aria-pressed="false">Shorts</button>
         <button type="button" data-stype="mv" aria-pressed="false">MV／Perf</button>
-        <button type="button" data-stype="fc" aria-pressed="false">FCコンテンツ</button>
-        <button type="button" data-stype="other" aria-pressed="false">そのほか</button>
+        <button type="button" data-stype="fc" aria-pressed="false">FC</button>
+        <button type="button" data-stype="other" aria-pressed="false">OTHER</button>
       </div>
       <div class="mag-sub" id="blogSubFilters" role="group" aria-label="ブログの種別で絞り込み" hidden>
         <button type="button" data-btype="old" aria-pressed="false">猛読法蓮草</button>
@@ -1534,15 +1551,20 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-btype="chef" aria-pressed="false">シェフの気まぐれ法蓮草</button>
       </div>
       <div class="mag-sub" id="goodsSubFilters" role="group" aria-label="グッズの種別で絞り込み" hidden>
-        <button type="button" data-gdtype="photo" aria-pressed="false">写真</button>
-        <button type="button" data-gdtype="goods" aria-pressed="false">グッズ</button>
+        <button type="button" data-gdtype="photo" aria-pressed="false">PHOTO</button>
+        <button type="button" data-gdtype="goods" aria-pressed="false">GOODS</button>
         <button type="button" data-gdtype="cd" aria-pressed="false">CD</button>
-        <button type="button" data-gdtype="disc" aria-pressed="false">円盤</button>
-        <button type="button" data-gdtype="other" aria-pressed="false">ほか</button>
+        <button type="button" data-gdtype="disc" aria-pressed="false">DISC</button>
+        <button type="button" data-gdtype="other" aria-pressed="false">OTHER</button>
       </div>
       <div class="mag-sub" id="taskTypeFilters" role="group" aria-label="タスクの大項目で絞り込み" hidden>
-        <button type="button" data-ttype="ticket" aria-pressed="false">チケット</button>
-        <button type="button" data-ttype="other" aria-pressed="false">ほか</button>
+        <button type="button" data-ttype="ticket" aria-pressed="false">TICKET</button>
+        <button type="button" data-ttype="other" aria-pressed="false">OTHER</button>
+      </div>
+      <div class="mag-sub" id="taskShowFilters" role="group" aria-label="チケットの公演で絞り込み" hidden>
+        <button type="button" data-tshow="gypsy" aria-pressed="false">GYPSY</button>
+        <button type="button" data-tshow="neoclassics" aria-pressed="false">NEO CLASSICS</button>
+        <button type="button" data-tshow="countdown" aria-pressed="false">COUNTDOWN CONCERT 26-27</button>
       </div>
       <div class="mag-sub task-phase-row" id="taskPhaseFilters" role="group" aria-label="タスクの小項目で絞り込み" hidden>
         <button type="button" data-tphase="start" aria-pressed="false">申込開始</button>
@@ -1879,6 +1901,9 @@ button.ptag:hover{border-color:var(--c-red);}
   }
 
   var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", goods:"🛍️", task:"✅" };
+  /* カード・詳細のカテゴリチップは英語表記（データの catLabel は不変）。
+     ラジオ（cat:"sns"・stype:"radio"）は独立カテゴリ RADIO として出す。 */
+  var CAT_LABELS_EN = { tv:"TV", mag:"MAGAZINE", genba:"EVENT", sns:"WEB", blog:"BLOG", goods:"GOODS", task:"TASK" };
   function isSpecial(e){
     var t = e.title + " " + (e.sp || "") + " " + e.notes.join(" ");
     return /(SP(?![A-Za-z])|特番)/.test(t);
@@ -1886,8 +1911,10 @@ button.ptag:hover{border-color:var(--c-red);}
   function tagHTML(e){
     var s = "";
     if (e.cat){
-      var ic = CAT_ICONS[e.cat] || "✨";
-      s = '<span class="tag '+e.cat+'">'+ic+' '+esc(e.catLabel)+'</span>';
+      var isRadio = (e.cat === "sns" && e.stype === "radio");
+      var ic = isRadio ? "📻" : (CAT_ICONS[e.cat] || "✨");
+      var lb = isRadio ? "RADIO" : (CAT_LABELS_EN[e.cat] || e.catLabel);
+      s = '<span class="tag '+e.cat+'">'+ic+' '+esc(lb)+'</span>';
     }
     if (isSpecial(e)) s += '<span class="sp-ic" aria-hidden="true">✨</span>';
     s += tverTagHTML(e);
@@ -2070,9 +2097,11 @@ button.ptag:hover{border-color:var(--c-red);}
      フィールドで判定し、フィルター専用（カード・詳細への表示はしない）。 */
   var snsTypes = {};
   function snsTypeActive(){
-    return !!(snsTypes.youtube || snsTypes.shorts || snsTypes.live || snsTypes.sss || snsTypes.mv || snsTypes.doc || snsTypes.radio || snsTypes.fc || snsTypes.other);
+    return !!(snsTypes.youtube || snsTypes.shorts || snsTypes.live || snsTypes.sss || snsTypes.mv || snsTypes.doc || snsTypes.fc || snsTypes.other);
   }
   function snsTypeMatch(e){
+    /* ラジオは独立カテゴリ RADIO 側で出すので、WEB 一覧には出さない */
+    if (e.stype === "radio") return false;
     if (!snsTypeActive()) return true;
     return !!snsTypes[e.stype];
   }
@@ -2142,6 +2171,30 @@ button.ptag:hover{border-color:var(--c-red);}
   function taskPhaseMatch(e){
     if (!taskPhaseActive()) return true;
     return !!taskPhases[e.tphase];
+  }
+  /* チケットの公演チップ（TICKET がONのときだけ行が出る）のON/OFF状態。
+     キーは "gypsy"＝GYPSY（タイトルに『GYPSY』または『ローズ』を含む
+     チケット。rose-advance 含む）／"neoclassics"＝NEO CLASSICS／
+     "countdown"＝COUNTDOWN CONCERT 26-27。分類はタイトルで判定し、
+     各チップは独立トグルで段内はOR、大項目・小項目とはAND。
+     テレビのバラエティー小項目と同じく、チケット以外のエントリには
+     効かない（大項目で OTHER も選んでいる場合に公演で消えない）。 */
+  var taskShows = {};
+  var TASK_SHOW_TESTS = {
+    gypsy: function(t){ return t.indexOf("『GYPSY』") !== -1 || t.indexOf("『ローズ』") !== -1; },
+    neoclassics: function(t){ return t.indexOf("NEO CLASSICS") !== -1; },
+    countdown: function(t){ return t.indexOf("COUNTDOWN CONCERT") !== -1; }
+  };
+  function taskShowActive(){
+    return !!(taskShows.gypsy || taskShows.neoclassics || taskShows.countdown);
+  }
+  function taskShowMatch(e){
+    if (!taskShowActive()) return true;
+    if (e.ttype !== "ticket") return true;
+    var t = e.title || "";
+    return Object.keys(TASK_SHOW_TESTS).some(function(k){
+      return !!taskShows[k] && TASK_SHOW_TESTS[k](t);
+    });
   }
 
   /* テレビサブチップ（2段＋出演形態行）のON/OFF状態。タスクの2段
@@ -2433,7 +2486,8 @@ button.ptag:hover{border-color:var(--c-red);}
     var dowClass = dow === "土" ? "sat" : (dow === "日" ? "sun" : "");
     var html = '<section class="day" aria-label="'+fd.m+'月'+fd.d+'日（'+dow+'）">';
     html += '<div class="day-head">'
-      + '<div class="dow '+dowClass+'"><span class="dow-name">'+fd.m+'月'+fd.d+'日</span><span class="dow-sub">／ '+dow+'曜日</span></div>'
+      + '<div class="dow '+dowClass+'"><span class="dow-name">'+fd.m+'.'+fd.d+'</span><span class="dow-sub">／ '+{"日":"SUN","月":"MON","火":"TUE","水":"WED","木":"THU","金":"FRI","土":"SAT"}[dow]+'</span></div>'
+      + '<span class="day-year">'+iso.slice(0,4)+'</span>'
       + (iso === today ? '<span class="today-flag">TODAY</span>' : '')
       + '</div><div class="day-body">';
     shown.forEach(function(item){ html += entryHTML(item); });
@@ -2507,6 +2561,9 @@ button.ptag:hover{border-color:var(--c-red);}
   function matchesCategoryOnly(e){
     if (!e) return false;
     if (filter === "all") return true;
+    /* RADIO はデータ上 cat:"sns"・stype:"radio"。WEB 側には数えない */
+    if (filter === "radio") return e.cat === "sns" && e.stype === "radio";
+    if (filter === "sns") return e.cat === "sns" && e.stype !== "radio";
     return e.cat === filter;
   }
   function dayHasCategoryEntry(day){
@@ -2518,6 +2575,8 @@ button.ptag:hover{border-color:var(--c-red);}
       var e = ENTRIES[id]; if(!e) return false;
       /* タスクは「すべて」にも出す */
       if (filter === "all") return true;
+      /* RADIO はデータ上 cat:"sns"・stype:"radio" の独立カテゴリ */
+      if (filter === "radio") return e.cat === "sns" && e.stype === "radio";
       if (e.cat !== filter) return false;
       /* 雑誌の項目（表紙✨／ソロ／レポのみ）やメンバーで絞り込み中は、
          ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
@@ -2528,7 +2587,7 @@ button.ptag:hover{border-color:var(--c-red);}
       /* 配信の種別（YouTube／ショート／生配信／SSS／MV・performance／
          ドキュメンタリー／ラジオ／FCコンテンツ／そのほか）で絞り込み中は、ONに
          なっている種別のいずれかに該当する配信だけ出す（OR絞り込み） */
-      if (filter === "sns" && snsTypeActive()) return snsTypeMatch(e);
+      if (filter === "sns") return snsTypeMatch(e);
       /* ブログのサブチップ（タイトル2種／コラム2種）で絞り込み中は、
          blogTypeMatch（グループ内OR・グループ間AND）に該当するブログだけ出す */
       if (filter === "blog" && blogTypeActive()) return blogTypeMatch(e);
@@ -2537,7 +2596,7 @@ button.ptag:hover{border-color:var(--c-red);}
       if (filter === "goods" && goodsTypeActive()) return goodsTypeMatch(e);
       /* タスクの2段サブチップ（大項目 ttype／小項目 tphase）で
          絞り込み中は、大項目と小項目のANDで該当するタスクだけ出す */
-      if (filter === "task" && (taskTypeActive() || taskPhaseActive())) return taskTypeMatch(e) && taskPhaseMatch(e);
+      if (filter === "task" && (taskTypeActive() || taskShowActive() || taskPhaseActive())) return taskTypeMatch(e) && taskShowMatch(e) && taskPhaseMatch(e);
       /* テレビのサブチップ（大項目 tvtype／バラエティー小項目 tvsub／
          出演形態）で絞り込み中は、3行のANDで該当するTVだけ出す */
       if (filter === "tv" && (tvTypeActive() || tvSubActive() || tvMemberActive())) return tvTypeMatch(e) && tvSubMatch(e) && tvMemberMatch(e);
@@ -2568,6 +2627,8 @@ button.ptag:hover{border-color:var(--c-red);}
   var goodsSubBtns = goodsSub ? goodsSub.querySelectorAll("button") : [];
   var taskTypeSub = document.getElementById("taskTypeFilters");
   var taskTypeSubBtns = taskTypeSub ? taskTypeSub.querySelectorAll("button") : [];
+  var taskShowSub = document.getElementById("taskShowFilters");
+  var taskShowSubBtns = taskShowSub ? taskShowSub.querySelectorAll("button") : [];
   var taskPhaseSub = document.getElementById("taskPhaseFilters");
   var taskPhaseSubBtns = taskPhaseSub ? taskPhaseSub.querySelectorAll("button") : [];
   var tvTypeSub = document.getElementById("tvTypeFilters");
@@ -2635,9 +2696,16 @@ button.ptag:hover{border-color:var(--c-red);}
      反映する。 */
   function syncTaskSub(){
     var show = (filter === "task" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    /* 公演行は TICKET がONのときだけ。OFFなら公演の選択もリセットする
+       （テレビのバラエティー小項目と同じ扱い） */
+    if (!taskTypes.ticket && taskShowActive()) taskShows = {};
     if (taskTypeSub){
       taskTypeSub.hidden = !show;
       taskTypeSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskTypes[x.getAttribute("data-ttype")] ? "true" : "false"); });
+    }
+    if (taskShowSub){
+      taskShowSub.hidden = !(show && !!taskTypes.ticket);
+      taskShowSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskShows[x.getAttribute("data-tshow")] ? "true" : "false"); });
     }
     if (taskPhaseSub){
       taskPhaseSub.hidden = !show;
@@ -2720,6 +2788,7 @@ button.ptag:hover{border-color:var(--c-red);}
       if (blogSub) blogSub.hidden = true;
       if (goodsSub) goodsSub.hidden = true;
       if (taskTypeSub) taskTypeSub.hidden = true;
+      if (taskShowSub) taskShowSub.hidden = true;
       if (taskPhaseSub) taskPhaseSub.hidden = true;
       if (tvTypeSub) tvTypeSub.hidden = true;
       if (tvSubSub) tvSubSub.hidden = true;
@@ -2970,7 +3039,7 @@ button.ptag:hover{border-color:var(--c-red);}
     }
     dayList.innerHTML = html;
     var pastBtn = document.getElementById("showPastBtn");
-    pastBtn.textContent = showPast ? "今日に戻る" : "昨日<<<";
+    pastBtn.textContent = showPast ? "今日に戻る" : ("〜" + (+addDaysStr(today,-1).slice(5,7)) + "." + (+addDaysStr(today,-1).slice(8,10)));
     /* ボタン行の右端に、現在表示中のエントリ件数を出す。
        ただし「すべて」タブでは件数を出さない（通常表示・過去表示とも）。
        カテゴリ絞り込み時だけ従来どおり表示する。
@@ -3557,6 +3626,7 @@ button.ptag:hover{border-color:var(--c-red);}
       blogTypes = {};
       goodsTypes = {};
       taskTypes = {};
+      taskShows = {};
       taskPhases = {};
       tvTypes = {};
       tvSubs = {};
@@ -3630,6 +3700,18 @@ button.ptag:hover{border-color:var(--c-red);}
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-ttype");
       taskTypes[v] = !taskTypes[v];
+      if (v === "ticket" && !taskTypes.ticket) taskShows = {};
+      renderList();
+    });
+  });
+  /* チケット公演チップ（GYPSY／NEO CLASSICS／COUNTDOWN CONCERT 26-27）：
+     各チップ独立トグル（複数ON可）。ONの公演はORで絞り込み、全部OFFなら
+     公演では絞らない。大項目・小項目との併用時はANDで効く
+     （renderList→matchingIds 側で判定。チケット以外には効かない） */
+  taskShowSubBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-tshow");
+      taskShows[v] = !taskShows[v];
       renderList();
     });
   });
