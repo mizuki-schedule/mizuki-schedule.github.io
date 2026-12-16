@@ -486,7 +486,7 @@
   }
   button.ptag:hover{border-color:var(--red-bright);text-decoration:underline;text-underline-offset:3px;}
   button.ptag:active{filter:brightness(.94);}
-  .cover-label{
+  .cover-label,.ebook-label{
     font-size:11.5px;font-weight:900;color:#7a5a00;
     background:#fdf3d7;border:1px solid #e0c26a;border-radius:999px;
     padding:2px 9px;white-space:nowrap;
@@ -1007,7 +1007,7 @@ h1{color:var(--c-red);}
 .status.ok{background:rgba(36,26,28,.08);color:var(--c-ink);border-color:rgba(36,26,28,.25);}
 .status.check{background:rgba(162,8,6,.12);color:var(--c-red);border-color:rgba(162,8,6,.35);}
 .blog-col-seizon,.blog-col-chef{background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);color:var(--c-red);}
-.cover-label,.feature-label,.feature-label.solo,.feature-label.live{color:var(--c-red);background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);}
+.cover-label,.ebook-label,.feature-label,.feature-label.solo,.feature-label.live{color:var(--c-red);background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);}
 .archive-label{color:rgba(36,26,28,.75);background:rgba(36,26,28,.08);border-color:rgba(36,26,28,.22);}
 
 /* 2026-12-15 第10弾（未反映・採用未決定）：日付ヘッダー（赤帯）に白枠
@@ -1071,7 +1071,7 @@ h1{color:var(--c-red);}
   box-shadow:inset 0 0 0 1px rgba(36,26,28,.28);
   padding-left:7px;padding-right:7px;
 }
-.entry .fc-end-label,.entry .status,.entry .cover-label,
+.entry .fc-end-label,.entry .status,.entry .cover-label,.entry .ebook-label,
 .entry .feature-label,.entry .archive-label,.entry .blog-col{
   background:var(--c-white);color:var(--c-ink);box-shadow:none;
   border-color:rgba(36,26,28,.28);padding-left:7px;padding-right:7px;
@@ -1260,7 +1260,7 @@ footer{color:rgba(255,255,255,.85);font-size:10.5px;}
   background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}
 
 /* 予定カード内のラベル類もチップ9.5pxに（表紙・特集・コラムは10pxだった） */
-.entry .cover-label,.entry .feature-label,.entry .blog-col{font-size:9.5px;}
+.entry .cover-label,.entry .ebook-label,.entry .feature-label,.entry .blog-col{font-size:9.5px;}
 .ebook-note{font-size:10.5px;background:rgba(36,26,28,.06);color:var(--c-ink);padding:8px 12px;}
 
 /* タスクの締切パネル：左の赤い縦線（予定では削除済み）を消して内側14pxに、
@@ -2005,12 +2005,15 @@ button.ptag:hover{border-color:var(--c-red);}
     }).join("");
   }
   /* 一覧カード用：タグ並びの先頭に「表紙✨」バッジ（金系）を出し、
+     電子版がある雑誌（ebook あり）には同じチップ様式で「電子版」、
      続けてソロ／レポのみの項目ラベルをこの順で並べる。
-     付いているものだけ表示する。 */
+     付いているものだけ表示する。詳細の電子版表示（ebook-note）は
+     そのまま残し、詳細にはこのチップを足さない。 */
   function featureLabelsHTML(e){
     if (!e || e.cat !== "mag") return "";
     var html = "";
     if (isCover(e)) html += '<span class="cover-label">表紙✨</span>';
+    if (e.ebook) html += '<span class="ebook-label">電子版</span>';
     ["solo", "live"].forEach(function(v){
       if (!hasFeature(e, v)) return;
       html += '<span class="feature-label '+esc(v)+'">'+esc(FEATURE_LABELS[v])+'</span>';
