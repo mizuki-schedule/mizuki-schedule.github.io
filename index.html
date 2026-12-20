@@ -105,7 +105,7 @@
   }
   /* 上部操作行（通常一覧のみ）：左端に控えめな「<<<」ボタンだけを置く。
      SNSビューではこの行自体を出さない（<<<はSNS欄に不要）。 */
-  #pastBar{margin:0 0 14px;display:flex;align-items:center;gap:10px;}
+  #pastBar{margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   #pastBar[hidden]{display:none;}
   /* 「今日に戻る」ボタン行の右端に出す表示中件数（控えめに） */
   .list-count{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;white-space:nowrap;}
@@ -118,6 +118,13 @@
     border-radius:var(--radius-xs);box-shadow:0 1px 3px rgba(23,10,12,.07);letter-spacing:.02em;
   }
   .past-btn:hover{border-color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+  .past-label{font-size:11.5px;font-weight:800;color:var(--red-deep);letter-spacing:.02em;}
+  .past-select{
+    border:1px solid var(--gold-dark);background:var(--paper);color:var(--red-deep);
+    font-family:inherit;font-size:11.5px;font-weight:800;padding:3px 24px 3px 9px;min-height:32px;
+    border-radius:var(--radius-xs);box-shadow:0 1px 3px rgba(23,10,12,.07);letter-spacing:.02em;max-width:62vw;
+  }
+  .past-back-btn[hidden]{display:none;}
   /* SNSビュー内の切替タブ行：<<<の行とは混ぜず、SNSビュー専用の行に出す */
   #snsTabsBar{margin:0 0 14px;display:flex;align-items:center;}
   #snsTabsBar[hidden]{display:none;}
@@ -735,7 +742,7 @@ body{font-size:15px;}
 h1{font-size:clamp(15px,4.15vw,21px);}
 .section-head h2{font-size:20px;}
 .list-count{font-size:11px;}
-.past-btn{font-size:10.5px;}
+.past-btn,.past-select,.past-label{font-size:10.5px;}
 .far-btn{font-size:13px;}
 .filters button{font-size:11.5px;}
 .mag-sub button{font-size:10px;}
@@ -825,7 +832,7 @@ body{font-size:14px;}
 h1{font-size:clamp(14px,3.9vw,20px);}
 .section-head h2{font-size:19px;}
 .list-count{font-size:10px;}
-.past-btn{font-size:10px;}
+.past-btn,.past-select,.past-label{font-size:10px;}
 .far-btn{font-size:12px;}
 .filters button{font-size:10.5px;}
 .mag-sub button{font-size:9.5px;}
@@ -977,6 +984,8 @@ h1{color:var(--c-red);}
 .filters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);}
 .past-btn{border-color:var(--c-red);background:var(--c-white);color:var(--c-red);box-shadow:0 1px 3px rgba(36,26,28,.14);}
 .past-btn:hover{border-color:var(--c-red);}
+.past-select{border-color:var(--c-red);background:var(--c-white);color:var(--c-red);box-shadow:0 1px 3px rgba(36,26,28,.14);}
+.past-label{color:var(--c-red);}
 .list-count{color:rgba(36,26,28,.7);}
 .far-btn{background:var(--c-white);border-color:var(--c-red);color:var(--c-ink);box-shadow:0 2px 6px rgba(36,26,28,.14);}
 .section-head,.section-head h2,.prog-bar h2{color:var(--c-white);}
@@ -1600,7 +1609,15 @@ button.ptag:hover{border-color:var(--c-red);}
     </div>
 
     <div id="pastBar" hidden>
-      <button type="button" id="showPastBtn" class="past-btn">昨日&lt;&lt;&lt;</button>
+      <label class="past-label" for="pastPeriodSelect">過去</label>
+      <select id="pastPeriodSelect" class="past-select" aria-label="過去の表示期間">
+        <option value="">期間を選ぶ</option>
+        <option value="week">過去1週間</option>
+        <option value="thismonth">今月</option>
+        <option value="lastmonth">先月</option>
+        <option value="all">全部</option>
+      </select>
+      <button type="button" id="pastBackBtn" class="past-btn past-back-btn" hidden>今日に戻る</button>
       <span class="list-count" id="pastCount"></span>
     </div>
 
@@ -1703,6 +1720,10 @@ button.ptag:hover{border-color:var(--c-red);}
 
   var filter = "all";
   var showPast = false;
+  /* 過去表示の選択中期間（""＝通常表示／"week"＝過去1週間／"thismonth"＝
+     今月／"lastmonth"＝先月／"year-YYYY"＝年別／"all"＝全部）。
+     showPast は pastPeriod が選ばれている間だけ true になる */
+  var pastPeriod = "";
   var showFar = false;
   /* 月カレンダーの日タップで選択中の日付（"YYYY-MM-DD"）。
      設定中はメインリストがその日1日分だけの表示になる。
@@ -2827,12 +2848,16 @@ button.ptag:hover{border-color:var(--c-red);}
     syncTaskSub();
     syncTvSub();
     /* 上部操作行の初期化：SNS/TVer切替タブは「今日のSNS」ビュー内の
-       専用行（#snsTabsBar）にだけ出す。<<<の行（#pastBar）とは混ぜない。
-       それ以外では両方とも隠しておく */
+       専用行（#snsTabsBar）にだけ出す。過去セレクトの行（#pastBar）とは
+       混ぜない。それ以外では両方とも隠しておく。
+       過去セレクトは選択中期間に同期し、「今日に戻る」ボタンは
+       過去表示中だけ出す */
     if (snsTabsBar) snsTabsBar.hidden = true;
     if (snsTabsSlot) snsTabsSlot.hidden = true;
-    var topPastBtn = document.getElementById("showPastBtn");
-    if (topPastBtn) topPastBtn.style.display = "";
+    var pastSelEl = document.getElementById("pastPeriodSelect");
+    if (pastSelEl && pastSelEl.value !== pastPeriod) pastSelEl.value = pastPeriod;
+    var pastBackEl = document.getElementById("pastBackBtn");
+    if (pastBackEl) pastBackEl.hidden = !showPast;
     /* 「今日のSNS」表示中はスケジュール用カレンダーを隠し、
        SNS専用ミニカレンダーだけが見える構成にする */
     if (schedCal) schedCal.hidden = (filter === "todaysns" && !programFilter && !magFilter && !coverFilter && !cmFilter);
@@ -3007,11 +3032,11 @@ button.ptag:hover{border-color:var(--c-red);}
     if (taskSection) taskSection.hidden = (filter !== "task");
     var today = todayStr();
     var startDate = today;
-    var pastStart = yesterdayStr();
     var html = "";
     var hasPast = false, shownCount = 0, entryCount = 0, showTotal = 0, hasPerf = false;
     if (showPast){
-      var pastDays = DAYS.filter(function(day){ return day.date <= pastStart; }).slice().reverse();
+      var pastRange = pastPeriodRange(today);
+      var pastDays = DAYS.filter(function(day){ return day.date >= pastRange.start && day.date <= pastRange.end; }).slice().reverse();
       pastDays.forEach(function(day){
         var shown = matchingIds(day);
         /* 表示エントリが0件の日は、日付見出しごと一切出さない。
@@ -3027,6 +3052,9 @@ button.ptag:hover{border-color:var(--c-red);}
         });
         html += dayHTML(day, shown, today);
       });
+      if (entryCount === 0){
+        html = '<p class="empty" style="padding:14px 4px;">この期間の予定はありません</p>';
+      }
     } else {
       /* 初期表示は今日から30日分（今日＋29日）まで。31日目以降は
          「さらに先を確認」ボタンで開閉できる折りたたみに分ける
@@ -3099,18 +3127,17 @@ button.ptag:hover{border-color:var(--c-red);}
       }
     }
     dayList.innerHTML = html;
-    var pastBtn = document.getElementById("showPastBtn");
-    pastBtn.textContent = showPast ? "今日に戻る" : ("〜" + (+addDaysStr(today,-1).slice(5,7)) + "." + (+addDaysStr(today,-1).slice(8,10)));
-    /* ボタン行の右端に、現在表示中のエントリ件数を出す。
-       ただし「すべて」タブでは件数を出さない（通常表示・過去表示とも）。
-       カテゴリ絞り込み時だけ従来どおり表示する。
+    /* 操作行の右端に、現在表示中のエントリ件数を出す。
+       ただし通常表示の「すべて」タブでは件数を出さない。
+       過去表示では、選択中期間の件数を「すべて」タブでも出す。
+       カテゴリ絞り込み時は従来どおり表示する。
        現場タブでライブ／舞台が1件でも表示中なら、ライブ・舞台は
        1項目に複数公演が集約されているため「○公演／○件」の形にする
        （公演＝表示中ライブ＋舞台の公演数合計）。ほかのみ表示のときは
        従来どおり「○件」だけ。 */
     var pastCountEl = document.getElementById("pastCount");
     if (pastCountEl){
-      if (filter === "all"){
+      if (filter === "all" && !showPast){
         pastCountEl.textContent = "";
         pastCountEl.style.display = "none";
       } else {
@@ -3120,7 +3147,7 @@ button.ptag:hover{border-color:var(--c-red);}
           : entryCount + "件";
       }
     }
-    /* 通常一覧の操作行は「<<<」ボタンだけ。過去があるとき
+    /* 操作行は過去セレクト＋「今日に戻る」＋件数。過去があるとき
        （または過去表示中）だけ行ごと表示する */
     pastBar.hidden = !(hasPast || showPast);
     if (pastCals) pastCals.hidden = !showPast;
@@ -3680,8 +3707,60 @@ button.ptag:hover{border-color:var(--c-red);}
     return parseInt(p[1],10)+"月"+parseInt(p[2],10)+"日 ／ "+dows[d.getUTCDay()]+"曜日";
   }
 
-  /* ---------- Past toggle & filters ---------- */
-  document.getElementById("showPastBtn").addEventListener("click", function(){ showPast = !showPast; renderList(); window.scrollTo(0,0); });
+  /* ---------- Past period select & filters ---------- */
+  /* 過去表示の期間（pastPeriod）→ {start,end}（"YYYY-MM-DD"、両端含む）。
+     end は常に昨日。年別の end はその年の12/31と昨日の早い方。
+     start が "" のときは下限なし（全部） */
+  function pastPeriodRange(todayIso){
+    var end = yesterdayStr();
+    if (pastPeriod === "week") return { start: addDaysStr(todayIso, -7), end: end };
+    if (pastPeriod === "thismonth") return { start: todayIso.slice(0,8) + "01", end: end };
+    if (pastPeriod === "lastmonth"){
+      var lastPrev = addDaysStr(todayIso.slice(0,8) + "01", -1);
+      return { start: lastPrev.slice(0,8) + "01", end: lastPrev };
+    }
+    if (pastPeriod.indexOf("year-") === 0){
+      var y = pastPeriod.slice(5);
+      var yEnd = y + "-12-31";
+      return { start: y + "-01-01", end: yEnd < end ? yEnd : end };
+    }
+    return { start: "", end: end };
+  }
+  /* 年別オプションは ENTRIES の過去エントリ（昨日以前）に実在する年だけを
+     新しい順に動的生成する（未来分しかない年は過去セレクトに出さない） */
+  (function buildPastOptions(){
+    var sel = document.getElementById("pastPeriodSelect");
+    if (!sel) return;
+    var pastEnd = yesterdayStr();
+    var seen = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var d = ENTRIES[id] && ENTRIES[id].date;
+      if (d && d <= pastEnd) seen[d.slice(0,4)] = true;
+    });
+    var allOpt = null;
+    for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].value === "all") allOpt = sel.options[i]; }
+    Object.keys(seen).sort().reverse().forEach(function(y){
+      var o = document.createElement("option");
+      o.value = "year-" + y;
+      o.textContent = y + "年";
+      sel.insertBefore(o, allOpt);
+    });
+    sel.value = pastPeriod;
+  })();
+  var pastPeriodSelect = document.getElementById("pastPeriodSelect");
+  if (pastPeriodSelect) pastPeriodSelect.addEventListener("change", function(){
+    pastPeriod = pastPeriodSelect.value;
+    showPast = !!pastPeriod;
+    renderList();
+    window.scrollTo(0,0);
+  });
+  var pastBackBtn = document.getElementById("pastBackBtn");
+  if (pastBackBtn) pastBackBtn.addEventListener("click", function(){
+    pastPeriod = "";
+    showPast = false;
+    renderList();
+    window.scrollTo(0,0);
+  });
   bindSnsTabs();
   var filterBtns = document.querySelectorAll(".filters button");
   filterBtns.forEach(function(b){
