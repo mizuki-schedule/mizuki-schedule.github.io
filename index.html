@@ -1528,6 +1528,7 @@ button.ptag:hover{border-color:var(--c-red);}
 }
 .date-tab .dt-dow{font-size:9px;font-weight:700;line-height:1.2;color:rgba(36,26,28,.62);}
 .date-tab .dt-day{font-size:15px;font-weight:800;line-height:1.15;}
+.date-tab .dt-day.is-md{font-size:12.5px;}
 .date-tab .dt-today{font-size:7.5px;font-weight:900;letter-spacing:.14em;line-height:1.2;}
 .date-tab.is-today{background:var(--c-red);border-color:var(--c-red);color:var(--c-white);}
 .date-tab.is-today .dt-dow{color:rgba(255,255,255,.85);}
@@ -3863,10 +3864,12 @@ button.ptag:hover{border-color:var(--c-red);}
 
   /* ---------- 日付タブ帯 ----------
      セルは曜日＋日付、今日だけ赤塗り＋TODAYラベル。
+     毎月1日のセルだけ日付を「M/D」形式で表示する（他は日のみ）。
      表示範囲は年／月ドロップダウンの選択状態に連動する：
        ・未選択（初期状態）：今日の前後1カ月（1カ月前の同日〜1カ月後の同日）
        ・年＋月を選択：その月の1日〜末日
-       ・年だけを選択：その年の1月（1/1〜1/31）
+       ・年を選択：その年の最初の予定の月に月ドロップダウンが同期され、
+         その月の1日〜末日（最初の予定が無い年は従来どおり1月）
      予定が1件もない日は disabled（選択不可・薄く表示）。判定は
      ENTRIES 全体の date 一致のみで、カテゴリ絞り込みには連動しない。
      タップでその日だけの表示（calSelDate＝月カレンダーの日タップと
@@ -3906,7 +3909,7 @@ button.ptag:hover{border-color:var(--c-red);}
       var fd = fmtDay(iso);
       html += '<button type="button" class="date-tab' + (iso === t ? ' is-today' : '') + '" data-tab-date="' + iso + '"' + (hasEntry[iso] ? '' : ' disabled') + ' aria-label="' + fd.m + '月' + fd.d + '日">'
         + '<span class="dt-dow">' + dowOfIso(iso) + '</span>'
-        + '<span class="dt-day">' + fd.d + '</span>'
+        + '<span class="dt-day' + (fd.d === 1 ? ' is-md' : '') + '">' + (fd.d === 1 ? fd.m + '/' + fd.d : fd.d) + '</span>'
         + (iso === t ? '<span class="dt-today">TODAY</span>' : '')
         + '</button>';
     }
@@ -3934,7 +3937,11 @@ button.ptag:hover{border-color:var(--c-red);}
   /* ---------- 年／月ドロップダウン ----------
      年は ENTRIES に実在する年だけを動的生成する。両方選ばれたら
      pastPeriod="ym-YYYY-MM" として、過去表示と同じ描画経路で
-     その年月の予定一覧を出す。「今日に戻る」で選択も解除する。 */
+     その年月の予定一覧を出す。「今日に戻る」で選択も解除する。
+     年を変更した瞬間は、その年の最初の予定（エントリのある最も
+     早い日）へ移動する：月ドロップダウンをその月に同期させ、
+     その日をタブ選択状態（calSelDate）にして日表示にする。
+     最初の予定が無い年は従来の挙動（onYmChange）にフォールバック。 */
   (function buildYmSelects(){
     var ySel = document.getElementById("ymYear");
     var mSel = document.getElementById("ymMonth");
@@ -3973,7 +3980,40 @@ button.ptag:hover{border-color:var(--c-red);}
          その月／1月を先頭から、未選択なら初期範囲で今日を中央へ） */
       renderDateTabs(ySel.value ? "start" : "center");
     }
-    ySel.addEventListener("change", onYmChange);
+    /* その年にエントリ（date 一致）がある最も早い日付。
+       無ければ null（タブ帯の予定有無判定と同じく date のみで判定） */
+    function firstEntryDateOfYear(y){
+      var first = null;
+      Object.keys(ENTRIES).forEach(function(id){
+        var d = ENTRIES[id] && ENTRIES[id].date;
+        if (d && d.slice(0,4) === y && (!first || d < first)) first = d;
+      });
+      return first;
+    }
+    function scrollTabIntoView(iso){
+      if (!dateTabsEl) return;
+      var b = dateTabsEl.querySelector('[data-tab-date="' + iso + '"]');
+      if (b) dateTabsEl.scrollLeft = Math.max(0, b.offsetLeft - dateTabsEl.clientWidth / 2 + b.offsetWidth / 2);
+    }
+    /* 年の変更：その年の最初の予定へ移動する（月は同期、
+       日はタブ選択状態にしてその日のカードを表示する）。
+       最初の予定が無い年・年の解除は従来の onYmChange に任せる */
+    function onYearChange(){
+      var first = ySel.value ? firstEntryDateOfYear(ySel.value) : null;
+      if (!first){ onYmChange(); return; }
+      mSel.value = first.slice(5,7);
+      pastPeriod = "";
+      showPast = false;
+      searchQuery = "";
+      var si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      calSelDate = first;
+      renderDateTabs("start");
+      renderList();
+      scrollTabIntoView(first);
+      window.scrollTo(0,0);
+    }
+    ySel.addEventListener("change", onYearChange);
     mSel.addEventListener("change", onYmChange);
   })();
 
