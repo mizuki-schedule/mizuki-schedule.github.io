@@ -3145,7 +3145,8 @@ button.ptag:hover{border-color:var(--c-red);}
     var hasPast = false, shownCount = 0, entryCount = 0, showTotal = 0, hasPerf = false;
     if (showPast){
       var pastRange = pastPeriodRange(today);
-      var pastDays = DAYS.filter(function(day){ return day.date >= pastRange.start && day.date <= pastRange.end; }).slice().reverse();
+      /* 並びは全リスト共通で日付昇順（古→新）に統一する（2026-12-20 ユーザー指示） */
+      var pastDays = DAYS.filter(function(day){ return day.date >= pastRange.start && day.date <= pastRange.end; });
       pastDays.forEach(function(day){
         var shown = matchingIds(day);
         /* 表示エントリが0件の日は、日付見出しごと一切出さない。
@@ -3843,9 +3844,10 @@ button.ptag:hover{border-color:var(--c-red);}
       return { start: ym + "-01", end: addDaysStr(nextFirst, -1) };
     }
     if (pastPeriod.indexOf("year-") === 0){
+      /* 年だけ選択時の一覧：その年の1月1日〜12月31日の全期間
+         （当年の未来分も含めて1年分全部を出す） */
       var y = pastPeriod.slice(5);
-      var yEnd = y + "-12-31";
-      return { start: y + "-01-01", end: yEnd < end ? yEnd : end };
+      return { start: y + "-01-01", end: y + "-12-31" };
     }
     return { start: "", end: end };
   }
@@ -3868,8 +3870,7 @@ button.ptag:hover{border-color:var(--c-red);}
      表示範囲は年／月ドロップダウンの選択状態に連動する：
        ・未選択（初期状態）：今日の前後1カ月（1カ月前の同日〜1カ月後の同日）
        ・年＋月を選択：その月の1日〜末日
-       ・年を選択：その年の最初の予定の月に月ドロップダウンが同期され、
-         その月の1日〜末日（最初の予定が無い年は従来どおり1月）
+       ・年だけを選択：その年の1月（メインリスト側は1年分の一覧表示）
      予定が1件もない日は disabled（選択不可・薄く表示）。判定は
      ENTRIES 全体の date 一致のみで、カテゴリ絞り込みには連動しない。
      タップでその日だけの表示（calSelDate＝月カレンダーの日タップと
@@ -3919,7 +3920,10 @@ button.ptag:hover{border-color:var(--c-red);}
         searchQuery = "";
         var si = document.getElementById("searchInput");
         if (si) si.value = "";
-        calSelDate = b.getAttribute("data-tab-date");
+        /* 選択中の日付タブをもう一度押したら選択解除し、
+           未選択の標準表示に戻る（2026-12-20 ユーザー指示） */
+        var iso = b.getAttribute("data-tab-date");
+        calSelDate = (calSelDate === iso) ? null : iso;
         renderList();
         window.scrollTo(0,0);
       });
@@ -3935,13 +3939,15 @@ button.ptag:hover{border-color:var(--c-red);}
   renderDateTabs("center");
 
   /* ---------- 年／月ドロップダウン ----------
-     年は ENTRIES に実在する年だけを動的生成する。両方選ばれたら
-     pastPeriod="ym-YYYY-MM" として、過去表示と同じ描画経路で
-     その年月の予定一覧を出す。「今日に戻る」で選択も解除する。
-     年を変更した瞬間は、その年の最初の予定（エントリのある最も
-     早い日）へ移動する：月ドロップダウンをその月に同期させ、
-     その日をタブ選択状態（calSelDate）にして日表示にする。
-     最初の予定が無い年は従来の挙動（onYmChange）にフォールバック。 */
+     年は ENTRIES に実在する年だけを動的生成する。
+     ・年＋月を選んだら pastPeriod="ym-YYYY-MM" として、その年月の
+       予定一覧を出す。
+     ・年だけを選んだら（月は未選択）pastPeriod="year-YYYY" として、
+       その1年分の予定を全部、日付昇順の一覧で出す。カテゴリが
+       選択中なら、その年のそのカテゴリ分だけになる（カテゴリ
+       ボタンのハンドラ側でも同じ期間を維持する）。
+     「今日に戻る」で選択も解除する。
+     （旧仕様の「年の最初の予定へジャンプ」はこの一覧表示に置き換え） */
   (function buildYmSelects(){
     var ySel = document.getElementById("ymYear");
     var mSel = document.getElementById("ymMonth");
@@ -3963,6 +3969,18 @@ button.ptag:hover{border-color:var(--c-red);}
       o2.textContent = m + "月";
       mSel.appendChild(o2);
     }
+    /* 年だけ選択中の一覧表示（その1年分全部・日付昇順）。
+       カテゴリ絞り込みは renderList 側の matchingIds が担う */
+    function applyYearList(){
+      pastPeriod = "year-" + ySel.value;
+      showPast = true;
+      searchQuery = "";
+      var si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      calSelDate = null;
+      renderList();
+      window.scrollTo(0,0);
+    }
     function onYmChange(){
       if (ySel.value && mSel.value){
         pastPeriod = "ym-" + ySel.value + "-" + mSel.value;
@@ -3971,7 +3989,10 @@ button.ptag:hover{border-color:var(--c-red);}
         calSelDate = null;
         renderList();
         window.scrollTo(0,0);
-      } else if (pastPeriod.indexOf("ym-") === 0){
+      } else if (ySel.value){
+        /* 年は選ばれたまま月だけ解除されたら、年一覧に戻る */
+        applyYearList();
+      } else if (pastPeriod.indexOf("ym-") === 0 || pastPeriod.indexOf("year-") === 0){
         pastPeriod = "";
         showPast = false;
         renderList();
@@ -3980,38 +4001,13 @@ button.ptag:hover{border-color:var(--c-red);}
          その月／1月を先頭から、未選択なら初期範囲で今日を中央へ） */
       renderDateTabs(ySel.value ? "start" : "center");
     }
-    /* その年にエントリ（date 一致）がある最も早い日付。
-       無ければ null（タブ帯の予定有無判定と同じく date のみで判定） */
-    function firstEntryDateOfYear(y){
-      var first = null;
-      Object.keys(ENTRIES).forEach(function(id){
-        var d = ENTRIES[id] && ENTRIES[id].date;
-        if (d && d.slice(0,4) === y && (!first || d < first)) first = d;
-      });
-      return first;
-    }
-    function scrollTabIntoView(iso){
-      if (!dateTabsEl) return;
-      var b = dateTabsEl.querySelector('[data-tab-date="' + iso + '"]');
-      if (b) dateTabsEl.scrollLeft = Math.max(0, b.offsetLeft - dateTabsEl.clientWidth / 2 + b.offsetWidth / 2);
-    }
-    /* 年の変更：その年の最初の予定へ移動する（月は同期、
-       日はタブ選択状態にしてその日のカードを表示する）。
-       最初の予定が無い年・年の解除は従来の onYmChange に任せる */
+    /* 年の変更：月が未選択ならその1年分の一覧を出す。
+       月も選ばれている場合は従来どおりその年月の一覧（onYmChange）。
+       年の解除も onYmChange に任せる */
     function onYearChange(){
-      var first = ySel.value ? firstEntryDateOfYear(ySel.value) : null;
-      if (!first){ onYmChange(); return; }
-      mSel.value = first.slice(5,7);
-      pastPeriod = "";
-      showPast = false;
-      searchQuery = "";
-      var si = document.getElementById("searchInput");
-      if (si) si.value = "";
-      calSelDate = first;
+      if (!ySel.value || mSel.value){ onYmChange(); return; }
+      applyYearList();
       renderDateTabs("start");
-      renderList();
-      scrollTabIntoView(first);
-      window.scrollTo(0,0);
     }
     ySel.addEventListener("change", onYearChange);
     mSel.addEventListener("change", onYmChange);
@@ -4073,9 +4069,22 @@ button.ptag:hover{border-color:var(--c-red);}
       searchQuery = "";
       var siF = document.getElementById("searchInput");
       if (siF) siF.value = "";
-      filter = b.getAttribute("data-filter");
+      /* 選択中のカテゴリをもう一度押したら選択解除し、標準状態
+         （ALL）に戻る（2026-12-20 ユーザー指示） */
+      var nf = b.getAttribute("data-filter");
+      if (nf === filter && nf !== "all") nf = "all";
+      filter = nf;
       if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
-      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      /* 年だけ選択中（月は未選択）は、表示期間をその1年分に維持し、
+         一覧が「その年のこのカテゴリ分」になるようにする
+         （今日のSNSビューは対象外） */
+      var ybF = document.getElementById("ymYear");
+      var mbF = document.getElementById("ymMonth");
+      if (filter !== "todaysns" && ybF && ybF.value && !(mbF && mbF.value)){
+        pastPeriod = "year-" + ybF.value;
+        showPast = true;
+      }
+      filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
       renderList();
     });
   });
@@ -4356,7 +4365,9 @@ button.ptag:hover{border-color:var(--c-red);}
             var iso = c.getAttribute("data-cal-day");
             var ids = byDate[iso];
             if (!ids || !ids.length) return;
-            calSelDate = iso;
+            /* 日付タブと同じ選択状態（calSelDate）なので、選択中の
+               日をもう一度押したら選択解除する（トグルで統一） */
+            calSelDate = (calSelDate === iso) ? null : iso;
             renderList();
             window.scrollTo(0,0);
           });
