@@ -1509,7 +1509,7 @@ button.ptag:hover{border-color:var(--c-red);}
 </style>
 <style>.filters .mock-cat-row button{font-size:9px;padding:0 4px;}</style><style id="mock-dyn">.filters{align-items:center;}.filters button[data-filter="all"]{flex:0 0 52px;width:52px;height:52px;min-height:52px;}.filters .mock-cat-row button{font-size:9.5px;padding:0 3px;}</style><style id="mock-cat-emoji-smaller">/* カテゴリ欄の絵文字だけ8px。文字9.5px・間隔2px・padding 3pxは不変。 */.filters .mock-cat-row .mock-cat-emoji{font-size:8px;line-height:1;}</style><style id="mock-task-phase-yellow">/* TASK小項目: 開始=薄め黄色 / 当落発表=色なし。選択中は既存の赤塗り優先。 */.toolbar #taskPhaseFilters button[data-tphase="start"],.toolbar #taskPhaseFilters button[data-tphase="paystart"]{background:#fff8db;border-color:#e6d58e;color:var(--c-ink);}.toolbar #taskPhaseFilters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}</style><style id="mock-task-phase-red">/* 締切=薄い赤 / 一般販売=色なし / 開始=薄め黄色のまま / 当落=色なし */.toolbar #taskPhaseFilters button[data-tphase="deadline"],.toolbar #taskPhaseFilters button[data-tphase="paydeadline"]{background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);color:var(--c-ink);}.toolbar #taskPhaseFilters button[data-tphase="general"]{background:var(--c-white);border-color:rgba(36,26,28,.28);color:var(--c-ink);}.toolbar #taskPhaseFilters button[aria-pressed="true"]{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);box-shadow:none;}</style><style>.unofficial{font-size:9px;font-weight:500;color:rgba(36,26,28,.62);letter-spacing:.08em;white-space:nowrap}.title-row{display:flex;align-items:baseline;gap:8px;width:100%;justify-content:space-between}</style><style id="mock-live-label">.entry .live-label,.detail-card .live-label{font-size:9.5px;font-weight:900;background:var(--c-white);color:var(--c-ink);border:1px solid rgba(36,26,28,.28);border-radius:999px;padding:2px 7px;white-space:nowrap;box-shadow:none;}</style><style id="denki-tab-style">/* 伝記タブ（ブログサブチップ5つ目）：幅が足りない端末では折り返して横スクロールを避ける。選択中は他サブチップと同じ赤塗り（第26弾ルール）を優先する */.toolbar #blogSubFilters{flex-wrap:wrap;}.detail-card .blog-col-denki{background:var(--c-white);color:var(--c-ink);border-color:rgba(36,26,28,.28);}</style><style id="blog-img-label">/* ブログの画像・自撮り印：コラム名ピル（.blog-col）と同じピル様式に揃える。画像あり＝白地に墨の細い枠、自撮りあり＝赤の淡い塗り＋赤文字で区別する（サイトの3色ルール内） */.blog-img{display:inline-block;padding:1px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.03em;line-height:1.6;border:1px solid rgba(36,26,28,.28);background:var(--c-white,#fff);color:var(--c-ink,#241a1c);white-space:nowrap;}.blog-img-selfie{background:rgba(162,8,6,.10);border-color:rgba(162,8,6,.30);color:var(--c-red,#a20806);}.blog-img + .blog-img{margin-left:4px;}.entry .blog-img,.detail-card .blog-img{font-size:9.5px;padding-left:7px;padding-right:7px;}</style><style id="date-tabs-search">
 /* ============================================================
-   2026-12-20 上部UI追加：日付タブ帯（今日±の2週間・横スクロール）＋
+   2026-12-20 上部UI追加：日付タブ帯（初期は今日の前後1カ月・横スクロール）＋
    年／月ドロップダウン＋全文検索行（コントロール行）。
    フォントは var(--font-main) を継承、色は既存の3色
    （赤 #a20806／白／墨 #241a1c＋不透明度）のみ。 */
@@ -1533,6 +1533,7 @@ button.ptag:hover{border-color:var(--c-red);}
 .date-tab.is-today .dt-dow{color:rgba(255,255,255,.85);}
 .date-tab.is-sel{box-shadow:inset 0 0 0 2px var(--c-red),0 1px 4px rgba(36,26,28,.18);color:var(--c-red);}
 .date-tab.is-today.is-sel{box-shadow:inset 0 0 0 2px var(--c-white),0 1px 4px rgba(36,26,28,.18);color:var(--c-white);}
+.date-tab[disabled]{opacity:.38;cursor:default;}
 .ym-search-row{display:flex;align-items:center;gap:6px;margin:2px 0 0;}
 .ym-select{
   font-family:inherit;font-size:10px;font-weight:700;color:var(--c-ink);
@@ -3855,23 +3856,55 @@ button.ptag:hover{border-color:var(--c-red);}
     if (yb) yb.value = "";
     var mb = document.getElementById("ymMonth");
     if (mb) mb.value = "";
+    renderDateTabs("center");
     renderList();
     window.scrollTo(0,0);
   });
 
-  /* ---------- 日付タブ帯（今日の前6日〜翌7日の14日分） ----------
-     セルは曜日＋日付、今日だけ赤塗り＋TODAYラベル。開いた時点で
-     今日が帯の中央付近に来るようスクロールしておく。
+  /* ---------- 日付タブ帯 ----------
+     セルは曜日＋日付、今日だけ赤塗り＋TODAYラベル。
+     表示範囲は年／月ドロップダウンの選択状態に連動する：
+       ・未選択（初期状態）：今日の前後1カ月（1カ月前の同日〜1カ月後の同日）
+       ・年＋月を選択：その月の1日〜末日
+       ・年だけを選択：その年の1月（1/1〜1/31）
+     予定が1件もない日は disabled（選択不可・薄く表示）。判定は
+     ENTRIES 全体の date 一致のみで、カテゴリ絞り込みには連動しない。
      タップでその日だけの表示（calSelDate＝月カレンダーの日タップと
-     同じ挙動）になり、「今日に戻る」で通常表示へ復帰する。 */
-  (function buildDateTabs(){
+     同じ挙動）になり、「今日に戻る」で通常表示へ復帰する。
+     scrollMode: "start"＝帯の先頭から表示、"center"＝今日を中央付近へ。 */
+  /* "YYYY-MM-DD" の n カ月後。対象月に同日が無い場合はその月の末日に丸める */
+  function addMonthsStr(iso, n){
+    var p = iso.split("-");
+    var total = parseInt(p[0],10) * 12 + (parseInt(p[1],10) - 1) + n;
+    var ny = Math.floor(total / 12), nm = total - ny * 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    var dd = Math.min(parseInt(p[2],10), last);
+    return ny + "-" + ("0" + (nm + 1)).slice(-2) + "-" + ("0" + dd).slice(-2);
+  }
+  function renderDateTabs(scrollMode){
     if (!dateTabsEl) return;
     var t = todayStr();
+    var ySel = document.getElementById("ymYear");
+    var mSel = document.getElementById("ymMonth");
+    var yv = ySel ? ySel.value : "";
+    var start, end;
+    if (yv){
+      var mv = (mSel && mSel.value) ? mSel.value : "01";
+      start = yv + "-" + mv + "-01";
+      end = addDaysStr(addMonthsStr(start, 1), -1);
+    } else {
+      start = addMonthsStr(t, -1);
+      end = addMonthsStr(t, 1);
+    }
+    var hasEntry = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var d = ENTRIES[id] && ENTRIES[id].date;
+      if (d) hasEntry[d] = true;
+    });
     var html = "";
-    for (var i = -6; i <= 7; i++){
-      var iso = addDaysStr(t, i);
+    for (var iso = start; iso <= end; iso = addDaysStr(iso, 1)){
       var fd = fmtDay(iso);
-      html += '<button type="button" class="date-tab' + (iso === t ? ' is-today' : '') + '" data-tab-date="' + iso + '" aria-label="' + fd.m + '月' + fd.d + '日">'
+      html += '<button type="button" class="date-tab' + (iso === t ? ' is-today' : '') + '" data-tab-date="' + iso + '"' + (hasEntry[iso] ? '' : ' disabled') + ' aria-label="' + fd.m + '月' + fd.d + '日">'
         + '<span class="dt-dow">' + dowOfIso(iso) + '</span>'
         + '<span class="dt-day">' + fd.d + '</span>'
         + (iso === t ? '<span class="dt-today">TODAY</span>' : '')
@@ -3888,9 +3921,15 @@ button.ptag:hover{border-color:var(--c-red);}
         window.scrollTo(0,0);
       });
     });
-    var tc = dateTabsEl.querySelector(".date-tab.is-today");
-    if (tc) dateTabsEl.scrollLeft = Math.max(0, tc.offsetLeft - dateTabsEl.clientWidth / 2 + tc.offsetWidth / 2);
-  })();
+    if (scrollMode === "start"){
+      dateTabsEl.scrollLeft = 0;
+    } else {
+      var tc = dateTabsEl.querySelector(".date-tab.is-today");
+      if (tc) dateTabsEl.scrollLeft = Math.max(0, tc.offsetLeft - dateTabsEl.clientWidth / 2 + tc.offsetWidth / 2);
+      else dateTabsEl.scrollLeft = 0;
+    }
+  }
+  renderDateTabs("center");
 
   /* ---------- 年／月ドロップダウン ----------
      年は ENTRIES に実在する年だけを動的生成する。両方選ばれたら
@@ -3930,6 +3969,9 @@ button.ptag:hover{border-color:var(--c-red);}
         showPast = false;
         renderList();
       }
+      /* タブ帯の表示範囲を選択状態に連動させる（年が選ばれていれば
+         その月／1月を先頭から、未選択なら初期範囲で今日を中央へ） */
+      renderDateTabs(ySel.value ? "start" : "center");
     }
     ySel.addEventListener("change", onYmChange);
     mSel.addEventListener("change", onYmChange);
