@@ -2543,7 +2543,11 @@ button.ptag:hover{border-color:var(--c-red);}
     /* ラジオ（stype radio）は TV と同じ並びで
        「放送局　出演者（form）」を出し、meta が汎用ラベル
        「ラジオ」だけの回は付けない。実のある meta は form の
-       後ろに「 ／ 」で足す。 */
+       後ろに「 ／ 」で足す。
+       対象は全ラジオ回で、『らじらー！サタデー』（NHKラジオ第1）と
+       『HiHi Jetsのラジオだじぇっつ！』（エフエム山陰・JFN系列）も
+       カード上で「局名　その回の出演者」が分かるようにする
+       （例：NHKラジオ第1　井上瑞稀・作間龍斗・髙橋優斗）。 */
     if (e.stype === "radio"){
       var rperf = f, rextra = (m === "ラジオ") ? "" : m;
       if (rperf && rextra && rextra === rperf) rextra = "";
@@ -3530,14 +3534,21 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   /* ---------- 詳細モーダルの開閉 ----------
      開くときは背面の一覧のスクロール位置を覚えて body を固定し、
-     閉じたら元の位置へ戻す（一覧の表示・タブ・絞り込み状態には
-     一切触らないので、そのまま残る）。
+     閉じたら元の位置へ「その場で」戻す（一覧の表示・タブ・絞り込み
+     状態には一切触らないので、そのまま残る）。
+     復帰はアニメーションなしの即時スクロールにする：html の
+     scroll-behavior:smooth が効いたままだと、固定解除後の位置（先頭）
+     から元の位置まで画面が流れてしまい「下にずれていく」ように
+     見えるため、復帰の瞬間だけ smooth を切る。あわせて履歴の
+     自動スクロール復元（scrollRestoration）を manual にし、
+     history.back() 側の復元と競合しないようにする。
      開くたびに履歴を1つ積み、ブラウザの戻る操作でも閉じられる
      ようにする（既存の画面遷移はハッシュ等を使っていないため
      競合しない）。pushState が使えない環境では ×／背景タップ／
      Esc で閉じる。 */
   var savedScrollY = 0;
   var detailPushed = false;
+  var detailOpener = null;
   function openModal(){
     savedScrollY = window.scrollY || window.pageYOffset || 0;
     detailView.classList.add("open");
@@ -3545,23 +3556,50 @@ button.ptag:hover{border-color:var(--c-red);}
     if (sheet) sheet.scrollTop = 0;
     document.body.style.top = (-savedScrollY) + "px";
     document.body.classList.add("modal-locked");
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (err) {}
     try {
       history.pushState({ mizukiDetail: 1 }, "");
       detailPushed = true;
     } catch (err) { detailPushed = false; }
     var closeBtn = document.getElementById("detailClose");
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn){ try { closeBtn.focus({ preventScroll: true }); } catch (err) {} }
   }
-  function closeDetailUI(){
+  function restoreSavedScroll(){
+    var root = document.documentElement;
+    var prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, savedScrollY);
+    root.style.scrollBehavior = prevBehavior;
+  }
+  function closeDetailUI(skipRafRestore){
     if (!detailView.classList.contains("open")) return;
     detailView.classList.remove("open");
     detailCard.innerHTML = "";
     document.body.classList.remove("modal-locked");
     document.body.style.top = "";
-    window.scrollTo(0, savedScrollY);
+    restoreSavedScroll();
+    /* iOS Safari は body の固定解除の直後に独自のスクロール復帰を
+       かけて位置をずらすことがあるため、次の描画フレームでずれて
+       いたらもう一度だけ即座に戻す。ただし詳細内タグからの絞り込み
+       切り替え（閉じた直後に先頭へスクロールする）では、その移動と
+       競合しないよう skipRafRestore=true で呼ばれ、この再復帰はしない */
+    if (!skipRafRestore){
+      requestAnimationFrame(function(){
+        if (!detailView.classList.contains("open") && Math.abs((window.scrollY || window.pageYOffset || 0) - savedScrollY) > 1){
+          restoreSavedScroll();
+        }
+      });
+    }
+    /* フォーカスを開いた元の項目へ戻す（スクロールはさせない）。
+       ×ボタンに残ったままだと、非表示になった要素へのフォーカス
+       移動でブラウザが勝手にスクロールする場合があるため */
+    if (detailOpener && document.contains(detailOpener)){
+      try { detailOpener.focus({ preventScroll: true }); } catch (err) {}
+    }
+    detailOpener = null;
   }
-  function closeDetail(){
-    closeDetailUI();
+  function closeDetail(skipRafRestore){
+    closeDetailUI(skipRafRestore);
     if (detailPushed){
       detailPushed = false;
       try { history.back(); } catch (err) {}
@@ -3585,6 +3623,7 @@ button.ptag:hover{border-color:var(--c-red);}
         if (cv){ ev.stopPropagation(); setCoverFilter(true); return; }
         var cm = ev.target && ev.target.closest ? ev.target.closest("[data-cm]") : null;
         if (cm){ ev.stopPropagation(); setCmFilter(true); return; }
+        detailOpener = this;
         openDetail(this.getAttribute("data-open-detail"));
       });
     }
@@ -3610,7 +3649,7 @@ button.ptag:hover{border-color:var(--c-red);}
       tvTypes = {}; tvSubs = {}; tvMembers = {};
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
-    if (detailView.classList.contains("open")) closeDetail();
+    if (detailView.classList.contains("open")) closeDetail(true);
     renderList();
     window.scrollTo(0,0);
   }
@@ -3627,7 +3666,7 @@ button.ptag:hover{border-color:var(--c-red);}
       magFeatures = {}; magMembers = {};
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
-    if (detailView.classList.contains("open")) closeDetail();
+    if (detailView.classList.contains("open")) closeDetail(true);
     renderList();
     window.scrollTo(0,0);
   }
@@ -3644,7 +3683,7 @@ button.ptag:hover{border-color:var(--c-red);}
       filter = "mag";
       filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === "mag" ? "true" : "false"); });
     }
-    if (detailView.classList.contains("open")) closeDetail();
+    if (detailView.classList.contains("open")) closeDetail(true);
     renderList();
     window.scrollTo(0,0);
   }
@@ -3661,7 +3700,7 @@ button.ptag:hover{border-color:var(--c-red);}
       magFeatures = {}; magMembers = {};
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
-    if (detailView.classList.contains("open")) closeDetail();
+    if (detailView.classList.contains("open")) closeDetail(true);
     renderList();
     window.scrollTo(0,0);
   }
@@ -3678,7 +3717,7 @@ button.ptag:hover{border-color:var(--c-red);}
       tvTypes = {}; tvSubs = {}; tvMembers = {};
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
-    if (detailView.classList.contains("open")) closeDetail();
+    if (detailView.classList.contains("open")) closeDetail(true);
     renderList();
     window.scrollTo(0,0);
   }
