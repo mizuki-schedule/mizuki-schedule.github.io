@@ -2512,6 +2512,17 @@ button.ptag:hover{border-color:var(--c-red);}
     "SixTONES": true, "Snow Man": true, "Travis Japan": true,
     "Love-tune": true, "宇宙Six": true, "MADE": true
   };
+  /* グループ候補のまとめ直し（2026-12-22 ユーザー指示）：旧名義・
+     前身ユニットは独立候補にせず、現在の候補名に寄せる。
+     固定候補（美 少年／HiHi Jets）に寄せるものは tvCastFixedMatch
+     側で一致させ、グループ候補側には出さない */
+  var TV_CAST_GROUP_ALIAS = {
+    "東京B少年": "美 少年",
+    "Mr.KING with HiHi B少年": "HiHi Jets",
+    "Mr.KING": "King & Prince",
+    "Prince": "King & Prince",
+    "ちび6": "少年忍者"
+  };
   /* form の出演者トークン（括弧注記を除き、区切りで分割し、
      接頭辞を取り除いた素の名前一覧。重複なし）。
      個人名候補の抽出と、固定候補（ソロ／グループ）の判定で共用する */
@@ -2546,12 +2557,20 @@ button.ptag:hover{border-color:var(--c-red);}
     return out;
   }
   /* グループ候補：form のトークンのうちグループ・ユニット名義の
-     括りに完全一致するもの */
+     括りに完全一致するもの。TV_CAST_GROUP_ALIAS で寄せ先がある
+     トークンは寄せ先の候補名に変換し、固定候補に寄せるもの
+     （美 少年／HiHi Jets）はグループ候補には含めない */
   var tvCastGroupCache = {};
   function tvCastGroupNames(e){
     var f = e.form || "";
     if (tvCastGroupCache[f]) return tvCastGroupCache[f];
-    var out = tvCastTokens(e).filter(function(s){ return !!TV_CAST_GROUPS[s]; });
+    var out = [];
+    tvCastTokens(e).forEach(function(s){
+      if (!TV_CAST_GROUPS[s]) return;
+      var n = TV_CAST_GROUP_ALIAS[s] || s;
+      if (n === "美 少年" || n === "HiHi Jets" || n === "KEY TO LIT") return;
+      if (out.indexOf(n) === -1) out.push(n);
+    });
     tvCastGroupCache[f] = out;
     return out;
   }
@@ -2566,7 +2585,12 @@ button.ptag:hover{border-color:var(--c-red);}
   function tvCastFixedMatch(name, e){
     var toks = tvCastTokens(e);
     if (name === "井上瑞稀のみ") return toks.length === 1 && toks[0] === "井上瑞稀";
-    return toks.indexOf(name) !== -1;
+    if (toks.indexOf(name) !== -1) return true;
+    /* 旧名義のまとめ直し：東京B少年は美 少年に、Mr.KING with
+       HiHi B少年は HiHi Jets に寄せる（2026-12-22 ユーザー指示） */
+    if (name === "美 少年") return toks.indexOf("東京B少年") !== -1;
+    if (name === "HiHi Jets") return toks.indexOf("Mr.KING with HiHi B少年") !== -1;
+    return false;
   }
   /* 番組名・共演者の選択状態（候補名→true）。グループ内はOR、
      番組名と共演者の間はAND。何も選択していなければ通す。
