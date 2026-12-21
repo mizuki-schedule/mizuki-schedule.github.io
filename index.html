@@ -4043,15 +4043,28 @@ button.ptag:hover{border-color:var(--c-red);}
        分だけ）。「全て」選択時は月の指定を解除し、受け付けない。
      「今日に戻る」で選択も解除する。
      （旧仕様の「年の最初の予定へジャンプ」はこの一覧表示に置き換え） */
-  (function buildYmSelects(){
+  /* 年ドロップダウンの選択肢を生成する（初期生成とカテゴリ変更時の
+     再生成で共用）。年の集合は現在選択中のカテゴリに該当する
+     ENTRIES（matchesCategoryOnly 判定、サブチップには依存しない）
+     の date から集める。「全て」は常に先頭に残す。
+     選択中だった年が新しい集合に無くなった場合は「全て」に戻し、
+     その旨を戻り値 true で呼び出し側へ伝える */
+  function rebuildYearOptions(){
     var ySel = document.getElementById("ymYear");
-    var mSel = document.getElementById("ymMonth");
-    if (!ySel || !mSel) return;
+    if (!ySel) return false;
+    var prev = ySel.value;
     var years = {};
     Object.keys(ENTRIES).forEach(function(id){
-      var d = ENTRIES[id] && ENTRIES[id].date;
-      if (d) years[d.slice(0,4)] = true;
+      var e = ENTRIES[id];
+      if (!e || !e.date) return;
+      if (!matchesCategoryOnly(e)) return;
+      years[e.date.slice(0,4)] = true;
     });
+    ySel.innerHTML = "";
+    var oPlaceholder = document.createElement("option");
+    oPlaceholder.value = "";
+    oPlaceholder.textContent = "年";
+    ySel.appendChild(oPlaceholder);
     /* 「全て」：全期間を対象にする特別な選択肢（年の並びの先頭に置く） */
     var oAll = document.createElement("option");
     oAll.value = "all";
@@ -4063,6 +4076,18 @@ button.ptag:hover{border-color:var(--c-red);}
       o.textContent = y + "年";
       ySel.appendChild(o);
     });
+    if (prev === "" || prev === "all" || years[prev]){
+      ySel.value = prev;
+      return false;
+    }
+    ySel.value = "all";
+    return true;
+  }
+  (function buildYmSelects(){
+    var ySel = document.getElementById("ymYear");
+    var mSel = document.getElementById("ymMonth");
+    if (!ySel || !mSel) return;
+    rebuildYearOptions();
     for (var m = 1; m <= 12; m++){
       var o2 = document.createElement("option");
       o2.value = ("0" + m).slice(-2);
@@ -4202,6 +4227,19 @@ button.ptag:hover{border-color:var(--c-red);}
       if (nf === filter && nf !== "all") nf = "all";
       filter = nf;
       if (filter === "todaysns"){ snsSelDate = todayStr(); snsCalYm = snsSelDate.slice(0,7); }
+      /* カテゴリ変更に合わせて年ドロップダウンを再生成する。
+         選択中だった年が新しいカテゴリに無ければ「全て」に戻し、
+         月の選択も解除して表示期間を全期間に整合させる。
+         「今日のSNS」は年ドロップダウンを使わないため対象外 */
+      if (filter !== "todaysns"){
+        var yearWasReset = rebuildYearOptions();
+        if (yearWasReset){
+          var mbReset = document.getElementById("ymMonth");
+          if (mbReset) mbReset.value = "";
+          pastPeriod = "all";
+          showPast = true;
+        }
+      }
       /* 年だけ選択中（月は未選択）は、表示期間をその1年分に維持し、
          一覧が「その年のこのカテゴリ分」になるようにする。
          「全て」選択中は全期間を維持する（今日のSNSビューは対象外） */
