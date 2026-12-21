@@ -2350,10 +2350,11 @@ button.ptag:hover{border-color:var(--c-red);}
      バラエティー以外のエントリには効かない（大項目でドラマ等も
      選んでいる場合に小項目で消えないようにする）。
      3行目＝出演形態（キー："solo"＝ソロ／"iwasaki"／"nakamura"／
-     "igari"／"sasaki"／"group"）。雑誌メンバーチップと全く同じ
-     判定・AND結合で、form（出演者）文字列に対して行う。ソロは
-     form が井上瑞稀のみ（他のメンバー姓・KEY TO LIT・全員を
-     含まない）場合に該当する。
+     "igari"／"sasaki"／"group"）。AND結合で、form（出演者）文字列に
+     対して行う。ソロ以外は雑誌メンバーチップと同じ判定。ソロは
+     isTvSoloForm() で判定し、form の出演者が井上瑞稀1人だけの
+     場合にのみ該当する（共演者が1人でもいれば、他事務所・
+     他グループの人でもソロにしない）。
      最終判定は3行のAND。いずれもフィルター専用で、カード・詳細
      へのバッジ表示はしない。 */
   var tvTypes = {};
@@ -2374,8 +2375,26 @@ button.ptag:hover{border-color:var(--c-red);}
     return !!tvSubs[e.tvsub];
   }
   var tvMembers = {};
+  /* TVのソロ判定：form の出演者が井上瑞稀1人だけのときだけソロ。
+     まず括弧書きの注記（「（アイドル俳優軍）」「（ミズキ役）」等）を
+     取り除き、form を区切り（・、,，／/）で分け、各断片から接頭辞
+     （「ゲスト：」「MC：」「現地リポート：」「W主演：」等の
+     「：」より前）を取り除いて前後の空白を落としたうえで、残った
+     名前が「井上瑞稀」1つだけならソロとする。2名以上やグループ
+     名義（KEY TO LIT 等）はソロにしない。 */
+  function isTvSoloForm(f){
+    if (!f) return false;
+    var cleaned = String(f).replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "");
+    var names = cleaned.split(/[・、,，／\/]/).map(function(part){
+      var s = part || "";
+      var colon = Math.max(s.lastIndexOf("："), s.lastIndexOf(":"));
+      if (colon !== -1) s = s.slice(colon + 1);
+      return s.replace(/^[\s　]+|[\s　]+$/g, "");
+    }).filter(function(name){ return !!name; });
+    return names.length === 1 && names[0] === "井上瑞稀";
+  }
   var TV_MEMBER_TESTS = {
-    solo: function(f){ return f.indexOf("井上") !== -1 && f.indexOf("岩﨑") === -1 && f.indexOf("中村") === -1 && f.indexOf("猪狩") === -1 && f.indexOf("佐々木") === -1 && f.indexOf("KEY TO LIT") === -1 && f.indexOf("全員") === -1; },
+    solo: function(f){ return isTvSoloForm(f); },
     iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
     nakamura: function(f){ return f.indexOf("中村") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
     igari: function(f){ return f.indexOf("猪狩") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
