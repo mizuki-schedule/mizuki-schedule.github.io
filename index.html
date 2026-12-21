@@ -2513,6 +2513,8 @@ button.ptag:hover{border-color:var(--c-red);}
   /* 一覧の補足行（雑誌以外）：
      TV＝放送局　出演者（form）の順に並べる。meta は form と重複しない
      追加情報のときだけ後ろに足す。
+     ラジオ＝TV と同じ並び（放送局　出演者）。meta が「ラジオ」だけの
+     回は付けず、実のある meta は後ろに足す。
      グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
      その他のカテゴリは従来どおり place ／ meta。 */
   function listMetaLine(e){
@@ -2537,6 +2539,17 @@ button.ptag:hover{border-color:var(--c-red);}
     }
     if (e.cat === "task" || e.cat === "goods"){
       return e.place || "";
+    }
+    /* ラジオ（stype radio）は TV と同じ並びで
+       「放送局　出演者（form）」を出し、meta が汎用ラベル
+       「ラジオ」だけの回は付けない。実のある meta は form の
+       後ろに「 ／ 」で足す。 */
+    if (e.stype === "radio"){
+      var rperf = f, rextra = (m === "ラジオ") ? "" : m;
+      if (rperf && rextra && rextra === rperf) rextra = "";
+      var rhead = [e.place, rperf].filter(function(s){ return s; }).join("　");
+      if (rextra) return rhead ? rhead + " ／ " + rextra : rextra;
+      return rhead;
     }
     return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
   }
