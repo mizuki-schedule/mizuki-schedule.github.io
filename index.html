@@ -308,7 +308,7 @@
   .status.check{background:#fdf3d7;color:#7a5a00;border:1px solid #e0c26a;}
   .e-title{font-size:16px;font-weight:700;line-height:1.5;margin-top:5px;overflow-wrap:break-word;}
   .e-title .sp{color:var(--red-bright);font-weight:900;}
-  /* 「美 少年」の「美」と「Sexy Zone」全体を基調赤にする（表示側変換 escBi が付ける） */
+  /* 「美 少年」の「美」と「Sexy Zone」の「xy」を基調赤にする（表示側変換 escBi が付ける） */
   .bi-red{color:var(--red-bright);}
 
   /* ---------- CDデビュー特別表示（2026-12-09 のみ） ---------- */
@@ -1848,11 +1848,11 @@ button.ptag:hover{border-color:var(--c-red);}
   function esc(s){ return (s == null ? "" : String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
   /* 表示側のみの変換：「美 少年」（半角スペースあり）の「美」だけを
      基調赤で出す。あわせて「Sexy Zone」（正式表記・半角スペース）は
-     文字列全体を基調赤で出す。esc 後に置換するのでエスケープ済み
+     公式ロゴに合わせて「xy」の2文字だけを基調赤で出す。esc 後に置換するのでエスケープ済み
      文字列に対して安全。単独の「美」やスペースなしの「美少年」、
      スペースなしの「SexyZone」には効かない。
      データ（data.js）は変更しない。form／meta の表示箇所でのみ使う。 */
-  function escBi(s){ return esc(s).replace(/美 少年/g, '<span class="bi-red">美</span> 少年').replace(/Sexy Zone/g, '<span class="bi-red">Sexy Zone</span>'); }
+  function escBi(s){ return esc(s).replace(/美 少年/g, '<span class="bi-red">美</span> 少年').replace(/Sexy Zone/g, 'Se<span class="bi-red">xy</span> Zone'); }
 
   /* ---------- TVer ----------
      TVエントリの任意フィールド tverUrl（エピソードURL）と
