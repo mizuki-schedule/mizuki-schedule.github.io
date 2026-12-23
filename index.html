@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- 再公開 2026-12-23 00:21 -->
 <!-- 再公開 2026-12-22 23:40 -->
 <html lang="ja">
 <head>
@@ -1564,6 +1563,24 @@ button.ptag:hover{border-color:var(--c-red);}
 .tv-pick-name{flex:1 1 auto;font-size:13.5px;font-weight:400;color:var(--c-ink);line-height:1.45;}
 .tv-pick-count{flex:0 0 auto;font-size:11.5px;font-weight:400;color:rgba(36,26,28,.55);}
 .tv-pick-empty{font-size:12px;font-weight:400;color:rgba(36,26,28,.6);padding:6px 8px;}
+/* ---------- 絞り込みUIの他カテゴリ展開（2026-12-23 手順2） ----------
+   ラジオ・雑誌・イベント・グッズのピック行と、ブログ・タスクの
+   「全ての期間」行も、TV・WEBのピック行と全く同じ様式にする
+   （ボタンは高さ26px・文字10.5px・通常の太さ400、開中・選択ありは
+   赤塗り白文字、「全ての期間」は有効な間だけ赤塗り白文字） */
+#radioPickFilters,#magPickFilters,#genbaPickFilters,#goodsPickFilters,#blogPickFilters,#taskPickFilters{gap:6px;}
+#radioPickFilters button,#magPickFilters button,#genbaPickFilters button,#goodsPickFilters button,#blogPickFilters button,#taskPickFilters button{font-weight:400;font-size:10.5px;min-height:26px;height:26px;padding:2px 12px;}
+#radioPickFilters #radioAllPeriodBtn.is-active,
+#magPickFilters #magAllPeriodBtn.is-active,
+#genbaPickFilters #genbaAllPeriodBtn.is-active,
+#goodsPickFilters #goodsAllPeriodBtn.is-active,
+#blogPickFilters #blogAllPeriodBtn.is-active,
+#taskPickFilters #taskAllPeriodBtn.is-active{background:var(--c-red);border-color:var(--c-red);color:var(--c-white);}
+#radioPickFilters .tv-pick-caret,#magPickFilters .tv-pick-caret,#genbaPickFilters .tv-pick-caret,#goodsPickFilters .tv-pick-caret,#blogPickFilters .tv-pick-caret{font-size:8px;color:var(--c-red);margin-left:5px;}
+#radioPickFilters button.is-open,#magPickFilters button.is-open,#genbaPickFilters button.is-open,#goodsPickFilters button.is-open,#blogPickFilters button.is-open,
+#radioPickFilters button.has-sel,#magPickFilters button.has-sel,#genbaPickFilters button.has-sel,#goodsPickFilters button.has-sel,#blogPickFilters button.has-sel{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);}
+#radioPickFilters button.is-open .tv-pick-caret,#magPickFilters button.is-open .tv-pick-caret,#genbaPickFilters button.is-open .tv-pick-caret,#goodsPickFilters button.is-open .tv-pick-caret,#blogPickFilters button.is-open .tv-pick-caret,
+#radioPickFilters button.has-sel .tv-pick-caret,#magPickFilters button.has-sel .tv-pick-caret,#genbaPickFilters button.has-sel .tv-pick-caret,#goodsPickFilters button.has-sel .tv-pick-caret,#blogPickFilters button.has-sel .tv-pick-caret{color:var(--c-white);}
 </style></head>
 <body>
 
@@ -1593,20 +1610,48 @@ button.ptag:hover{border-color:var(--c-red);}
       <div class="filters" role="group" aria-label="カテゴリで絞り込み"><button type="button" data-filter="all" aria-pressed="true">ALL</button><div class="mock-right"><div class="mock-cat-row"><button type="button" data-filter="tv" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📺</span> TV</button><button type="button" data-filter="radio" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📻</span> RADIO</button><button type="button" data-filter="mag" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📕</span> MAGAZINE</button><button type="button" data-filter="sns" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📱</span> WEB</button><button type="button" data-filter="blog" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📝</span> BLOG</button></div><div class="mock-cat-row"><button type="button" data-filter="genba" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">📍</span> EVENT</button><button type="button" data-filter="goods" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">🛍️</span> GOODS</button><button type="button" data-filter="task" aria-pressed="false"><span class="mock-cat-emoji" aria-hidden="true">✅</span> TASK</button><button type="button" data-filter="todaysns" aria-pressed="false">今日のSNS</button></div></div></div>
       <div class="mag-sub" id="magSubFilters" role="group" aria-label="雑誌の項目で絞り込み" hidden>
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
-        <button type="button" data-mfeature="solo" aria-pressed="false">ソロ</button>
         <button type="button" data-mfeature="live" aria-pressed="false">レポのみ</button>
       </div>
-      <div class="mag-sub mag-members" id="magMemberFilters" role="group" aria-label="雑誌のメンバーで絞り込み" hidden>
-        <button type="button" data-member="iwasaki" aria-pressed="false">岩﨑大昇</button>
-        <button type="button" data-member="nakamura" aria-pressed="false">中村嶺亜</button>
-        <button type="button" data-member="igari" aria-pressed="false">猪狩蒼弥</button>
-        <button type="button" data-member="sasaki" aria-pressed="false">佐々木大光</button>
-        <button type="button" data-member="group" aria-pressed="false">グループ</button>
+      <div class="mag-sub" id="magPickFilters" role="group" aria-label="雑誌の誌名・共演者で絞り込み" hidden>
+        <button type="button" id="magMainBtn" aria-expanded="false">誌名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="magMainBadge" hidden></span></button>
+        <button type="button" id="magCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="magCastBadge" hidden></span></button>
+        <button type="button" id="magAllPeriodBtn" aria-pressed="false">全ての期間</button>
+      </div>
+      <div class="tv-pick-panel" id="magPickPanel" hidden>
+        <div class="tv-pick-head">
+          <span class="tv-pick-title" id="magPickTitle">誌名</span>
+          <button type="button" class="tv-pick-clear" id="magPickClear">選択をクリア</button>
+        </div>
+        <div class="tv-pick-list" id="magPickList"></div>
       </div>
       <div class="mag-sub" id="genbaSubFilters" role="group" aria-label="現場の種別で絞り込み" hidden>
         <button type="button" data-gtype="live" aria-pressed="false">CONCERT</button>
         <button type="button" data-gtype="stage" aria-pressed="false">STAGE</button>
         <button type="button" data-gtype="other" aria-pressed="false">OTHER</button>
+      </div>
+      <div class="mag-sub" id="genbaPickFilters" role="group" aria-label="現場の公演名・共演者で絞り込み" hidden>
+        <button type="button" id="genbaMainBtn" aria-expanded="false">公演名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="genbaMainBadge" hidden></span></button>
+        <button type="button" id="genbaCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="genbaCastBadge" hidden></span></button>
+        <button type="button" id="genbaAllPeriodBtn" aria-pressed="false">全ての期間</button>
+      </div>
+      <div class="tv-pick-panel" id="genbaPickPanel" hidden>
+        <div class="tv-pick-head">
+          <span class="tv-pick-title" id="genbaPickTitle">公演名</span>
+          <button type="button" class="tv-pick-clear" id="genbaPickClear">選択をクリア</button>
+        </div>
+        <div class="tv-pick-list" id="genbaPickList"></div>
+      </div>
+      <div class="mag-sub" id="radioPickFilters" role="group" aria-label="ラジオの番組名・共演者で絞り込み" hidden>
+        <button type="button" id="radioMainBtn" aria-expanded="false">番組名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioMainBadge" hidden></span></button>
+        <button type="button" id="radioCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioCastBadge" hidden></span></button>
+        <button type="button" id="radioAllPeriodBtn" aria-pressed="false">全ての期間</button>
+      </div>
+      <div class="tv-pick-panel" id="radioPickPanel" hidden>
+        <div class="tv-pick-head">
+          <span class="tv-pick-title" id="radioPickTitle">番組名</span>
+          <button type="button" class="tv-pick-clear" id="radioPickClear">選択をクリア</button>
+        </div>
+        <div class="tv-pick-list" id="radioPickList"></div>
       </div>
       <div class="mag-sub" id="webPlatFilters" role="group" aria-label="配信のプラットフォームで絞り込み" hidden>
         <button type="button" data-plat="youtube" aria-pressed="false">YouTube</button>
@@ -1628,12 +1673,20 @@ button.ptag:hover{border-color:var(--c-red);}
         </div>
         <div class="tv-pick-list" id="webPickList"></div>
       </div>
-      <div class="mag-sub" id="blogSubFilters" role="group" aria-label="ブログの種別で絞り込み" hidden>
-        <button type="button" data-btype="denki" aria-pressed="false">伝記</button>
-        <button type="button" data-btype="old" aria-pressed="false">猛読法蓮草</button>
-        <button type="button" data-btype="cho" aria-pressed="false">超猛読法蓮草</button>
-        <button type="button" data-btype="seizon" aria-pressed="false">みずきの生存確認</button>
-        <button type="button" data-btype="chef" aria-pressed="false">シェフの気まぐれ法蓮草</button>
+      <div class="mag-sub" id="blogFlagFilters" role="group" aria-label="ブログの画像で絞り込み" hidden>
+        <button type="button" data-bflag="selfie" aria-pressed="false">自撮りあり</button>
+        <button type="button" data-bflag="img" aria-pressed="false">画像あり</button>
+      </div>
+      <div class="mag-sub" id="blogPickFilters" role="group" aria-label="ブログのタイトルで絞り込み" hidden>
+        <button type="button" id="blogMainBtn" aria-expanded="false">タイトル<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="blogMainBadge" hidden></span></button>
+        <button type="button" id="blogAllPeriodBtn" aria-pressed="false">全ての期間</button>
+      </div>
+      <div class="tv-pick-panel" id="blogPickPanel" hidden>
+        <div class="tv-pick-head">
+          <span class="tv-pick-title" id="blogPickTitle">タイトル</span>
+          <button type="button" class="tv-pick-clear" id="blogPickClear">選択をクリア</button>
+        </div>
+        <div class="tv-pick-list" id="blogPickList"></div>
       </div>
       <div class="mag-sub" id="goodsSubFilters" role="group" aria-label="グッズの種別で絞り込み" hidden>
         <button type="button" data-gdtype="photo" aria-pressed="false">PHOTO</button>
@@ -1641,6 +1694,17 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-gdtype="cd" aria-pressed="false">CD</button>
         <button type="button" data-gdtype="disc" aria-pressed="false">DISC</button>
         <button type="button" data-gdtype="other" aria-pressed="false">OTHER</button>
+      </div>
+      <div class="mag-sub" id="goodsPickFilters" role="group" aria-label="グッズの公演・作品で絞り込み" hidden>
+        <button type="button" id="goodsMainBtn" aria-expanded="false">公演・作品<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="goodsMainBadge" hidden></span></button>
+        <button type="button" id="goodsAllPeriodBtn" aria-pressed="false">全ての期間</button>
+      </div>
+      <div class="tv-pick-panel" id="goodsPickPanel" hidden>
+        <div class="tv-pick-head">
+          <span class="tv-pick-title" id="goodsPickTitle">公演・作品</span>
+          <button type="button" class="tv-pick-clear" id="goodsPickClear">選択をクリア</button>
+        </div>
+        <div class="tv-pick-list" id="goodsPickList"></div>
       </div>
       <div class="mag-sub" id="taskTypeFilters" role="group" aria-label="タスクの大項目で絞り込み" hidden>
         <button type="button" data-ttype="ticket" aria-pressed="false">TICKET</button>
@@ -1658,6 +1722,9 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-tphase="paystart" aria-pressed="false">入金開始</button>
         <button type="button" data-tphase="paydeadline" aria-pressed="false">支払締切</button>
         <button type="button" data-tphase="general" aria-pressed="false">一般販売</button>
+      </div>
+      <div class="mag-sub" id="taskPickFilters" role="group" aria-label="タスクの期間で絞り込み" hidden>
+        <button type="button" id="taskAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="mag-sub" id="tvTypeFilters" role="group" aria-label="テレビの大項目で絞り込み" hidden>
         <button type="button" data-tvtype="drama" aria-pressed="false">ドラマ</button>
@@ -2189,9 +2256,12 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!e || !e.archive) return "";
     return '<span class="archive-label">アーカイブあり</span>';
   }
-  /* 雑誌サブチップのON/OFF状態（キー："cover"／"solo"／"live"）。
+  /* 雑誌サブチップのON/OFF状態（キー："cover"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
-     全部OFFのときは雑誌全件表示。 */
+     全部OFFのときは雑誌全件表示。"solo" はチップ行からは
+     2026-12-23 の修正で外し（[共演者▼] の「井上瑞稀のみ」で
+     代替）、詳細カードの #ソロ タグからの絞り込み
+     （setFeatureFilter）でのみ使う。 */
   var magFeatures = {};
   function magFeatureActive(){
     return !!(magFeatures.cover || magFeatures.solo || magFeatures.live);
@@ -2202,35 +2272,11 @@ button.ptag:hover{border-color:var(--c-red);}
     if (magFeatures.live && !hasFeature(e, "live")) return false;
     return true;
   }
-  /* 雑誌メンバーチップのON/OFF状態（キー："iwasaki"／"nakamura"／
-     "igari"／"sasaki"／"group"）。項目チップと同じ独立トグルで、
-     複数ONのときはAND絞り込み、全部OFFなら絞り込みなし。
-     判定はエントリの form（出演者）文字列に対して行う：
-     ・各メンバーは、form にそのメンバーの姓を含む場合のみ該当。
-       ただし「全員」「（4人）」を含む form はグループ形態として
-       メンバーチップでは該当させない（姓が含まれていても同様）。
-       → 瑞稀＋特定メンバー（一部メンバー）の号はそのメンバーのチップへ
-     ・「グループ」は form に「KEY TO LIT」を含む、または「全員」を
-       含む場合に該当（「KEY TO LIT（4人）」「KEY TO LIT（全員）」
-       「KEY TO LIT」単独名義はすべてグループ側）
-       → 全員・グループ名義の号はグループチップへ */
-  var magMembers = {};
-  var MAG_MEMBER_TESTS = {
-    iwasaki: function(f){ return f.indexOf("岩﨑") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
-    nakamura: function(f){ return f.indexOf("中村") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
-    igari: function(f){ return f.indexOf("猪狩") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
-    sasaki: function(f){ return f.indexOf("佐々木") !== -1 && f.indexOf("全員") === -1 && f.indexOf("（4人）") === -1; },
-    group: function(f){ return f.indexOf("KEY TO LIT") !== -1 || f.indexOf("全員") !== -1; }
-  };
-  function magMemberActive(){
-    return Object.keys(MAG_MEMBER_TESTS).some(function(k){ return !!magMembers[k]; });
-  }
-  function magMemberMatch(e){
-    var f = (e && e.form) || "";
-    return Object.keys(MAG_MEMBER_TESTS).every(function(k){
-      return !magMembers[k] || MAG_MEMBER_TESTS[k](f);
-    });
-  }
+  /* 雑誌の旧メンバータブ（岩﨑大昇／中村嶺亜／猪狩蒼弥／佐々木大光／
+     グループのチップ行）は 2026-12-23 手順2 で廃止し、[共演者▼]
+     パネルに一本化した。誌名・共演者の選択状態と判定は、後段の
+     「絞り込みUIの他カテゴリ展開」ブロック（magNames／magCasts）で
+     扱う（パネル内はOR、項目チップ・誌名とはAND）。 */
 
   /* 現場サブチップのON/OFF状態（キー："live"＝ライブ／"stage"＝舞台／
      "other"＝ほか）。各チップは独立トグルで、複数ONのときはOR絞り込み
@@ -2364,15 +2410,15 @@ button.ptag:hover{border-color:var(--c-red);}
     Object.keys(webCasts).forEach(function(k){ if (!castSet[k]) delete webCasts[k]; });
   }
 
-  /* ブログサブチップのON/OFF状態（5チップ）。キーのうち
+  /* ブログ [タイトル▼] パネルの選択状態（5項目）。キーのうち
      "denki"＝タイトル『伝記』／"old"＝タイトル『猛読法蓮草』／
      "cho"＝タイトル『超猛読法蓮草』はエントリの title（denki は
      btype でも判定）で判定し、"seizon"＝みずきの生存確認（火曜）／
      "chef"＝シェフの気まぐれ法蓮草（土日）はコラム名（各エントリの
-     meta）に対応する btype フィールドで判定する。各チップは独立
-     トグルで、タイトル同士・コラム同士はOR、タイトルとコラムの
-     間はANDで絞り込み、全部OFFならブログ全件表示。
-     「伝記」チップだけをONにすれば伝記エントリだけが日付順に出る。 */
+     meta）に対応する btype フィールドで判定する。タイトル同士・
+     コラム同士はOR、タイトルとコラムの間はANDで絞り込み、
+     全部未選択ならブログ全件表示（2026-12-23 の修正で旧5チップを
+     [タイトル▼] パネルに集約。判定条件はチップ時代と同一）。 */
   var blogTypes = {};
   function blogTypeActive(){
     return !!(blogTypes.denki || blogTypes.old || blogTypes.cho || blogTypes.seizon || blogTypes.chef);
@@ -2762,6 +2808,193 @@ button.ptag:hover{border-color:var(--c-red);}
     Object.keys(tvCasts).forEach(function(k){ if (!castSet[k]) delete tvCasts[k]; });
   }
 
+  /* ===== 絞り込みUIの他カテゴリ展開（2026-12-23 手順2） =====
+     ラジオ・雑誌・イベント・グッズにも、TV・WEBと同じ共用パネル方式
+     （ボタン＋チェックボックス式パネル）を展開する。候補はカテゴリ
+     全体から集計し、件数の多い順に並べる（共演者は固定候補→
+     グループ候補→個人名の順で、TVピックと同じ並べ方）。同一パネル
+     内はOR、異なるパネル間・チップ群とはAND。共演者の抽出はTV
+     ピックの tvCastTokens／tvCastNames／tvCastGroupNames／
+     tvCastFixedMatch をそのまま流用する。いずれもフィルター専用で、
+     データ（data.js）・表示タイトルは書き換えない。 */
+
+  /* タイトルから最初の『…』の中身を取る（文頭でなくてもよい）。
+     入れ子（中身に『を含む）場合は一番内側を使う。『』が無ければ
+     null を返す */
+  function firstBracketInner(title){
+    var m = /『([^』]+)』/.exec(title || "");
+    if (!m) return null;
+    var inner = m[1];
+    var li = inner.lastIndexOf("『");
+    if (li !== -1) inner = inner.slice(li + 1);
+    return inner ? inner : null;
+  }
+  /* 候補の集計：範囲内のエントリから名前を数え、件数の多い順に並べる */
+  function pickTally(scopeTest, namesFn){
+    var counts = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || !scopeTest(e)) return;
+      namesFn(e).forEach(function(n){ if (n) counts[n] = (counts[n] || 0) + 1; });
+    });
+    return Object.keys(counts).map(function(n){ return { name: n, count: counts[n] }; })
+      .sort(function(a, b){ return b.count - a.count; });
+  }
+  /* 共演者候補：固定候補（範囲内で件数>0のものだけ）を固定順で
+     先頭に置き、その下にグループ候補、その下に個人名を、それぞれ
+     件数の多い順に並べる（TVピックの tvCastCandidates と同じ） */
+  function pickCastCandidates(scopeTest){
+    var fixedCounts = {};
+    TV_CAST_FIXED.forEach(function(n){ fixedCounts[n] = 0; });
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || !scopeTest(e)) return;
+      TV_CAST_FIXED.forEach(function(n){ if (tvCastFixedMatch(n, e)) fixedCounts[n]++; });
+    });
+    var fixed = TV_CAST_FIXED.filter(function(n){ return fixedCounts[n] > 0; })
+      .map(function(n){ return { name: n, count: fixedCounts[n] }; });
+    return fixed.concat(pickTally(scopeTest, tvCastGroupNames)).concat(pickTally(scopeTest, tvCastNames));
+  }
+  function pickSelActive(sel){
+    return Object.keys(sel).some(function(k){ return !!sel[k]; });
+  }
+  /* 共演者の判定（TVピックの tvCastMatch と同じ条件。選択状態だけ
+     引数で受け取る） */
+  function pickCastMatch(sel, e){
+    if (!pickSelActive(sel)) return true;
+    if (tvCastNames(e).some(function(n){ return !!sel[n]; })) return true;
+    if (tvCastGroupNames(e).some(function(n){ return !!sel[n]; })) return true;
+    return TV_CAST_FIXED.some(function(n){ return !!sel[n] && tvCastFixedMatch(n, e); });
+  }
+  /* 名前（番組名・誌名・公演名・公演／作品）の判定：選択中の名前の
+     いずれかに該当すれば通す（パネル内OR）。未選択なら通す */
+  function pickNameMatch(sel, e, namesFn){
+    if (!pickSelActive(sel)) return true;
+    return namesFn(e).some(function(n){ return !!sel[n]; });
+  }
+  /* パネルの開閉状態（カテゴリキー→ {open:"a"|"b"|null, dirty}）。
+     DOM操作・描画は後段のコントローラ（PICK_CFG）で扱う */
+  var pickState = {
+    radio: { open: null, dirty: true },
+    mag: { open: null, dirty: true },
+    genba: { open: null, dirty: true },
+    goods: { open: null, dirty: true },
+    blog: { open: null, dirty: true }
+  };
+
+  /* ラジオ：[番組名▼] はタイトルの『』抽出（『』が無ければタイトル
+     全文。TVの番組名抽出と同じフォールバック）、[共演者▼] は
+     TVピックと同じ共演者抽出。範囲は RADIO カテゴリ全体 */
+  function isRadioEntry(e){ return e.cat === "sns" && e.stype === "radio"; }
+  var radioProgs = {};
+  var radioCasts = {};
+  function radioProgNames(e){
+    var n = firstBracketInner(e.title);
+    return [n || (e.title || "")];
+  }
+  function radioProgMatch(e){ return pickNameMatch(radioProgs, e, radioProgNames); }
+  function radioCastMatch(e){ return pickCastMatch(radioCasts, e); }
+  function radioProgCandidates(){ return pickTally(isRadioEntry, radioProgNames); }
+  function radioCastCandidates(){ return pickCastCandidates(isRadioEntry); }
+
+  /* 雑誌：[誌名▼] は magName（タイトル冒頭の『…』）、[共演者▼] は
+     TVピックと同じ共演者抽出。旧メンバータブは廃止し、共演者
+     パネルに一本化した（パネル内はOR。項目チップ・誌名とはAND） */
+  var magNames = {};
+  var magCasts = {};
+  function magNameMatch(e){
+    if (!pickSelActive(magNames)) return true;
+    return !!magNames[magName(e)];
+  }
+  function magCastMatch(e){ return pickCastMatch(magCasts, e); }
+  function magNameCandidates(){
+    return pickTally(function(e){ return e.cat === "mag"; }, function(e){ return [magName(e)]; });
+  }
+  function magCastCandidates(){
+    return pickCastCandidates(function(e){ return e.cat === "mag"; });
+  }
+
+  /* イベント：[公演名▼] はタイトル内の最初の『』を抽出する
+     （「Musical『GYPSY』東京公演」のような途中『』もTV方式で取る）。
+     『』が無い3件（デビューシングル発売記念 スペシャルイベント＆
+     ハイタッチ会）は固定ラベル「スペシャルイベント＆ハイタッチ会」
+     で候補化する。[共演者▼] はTVピックと同じ共演者抽出 */
+  var genbaShows = {};
+  var genbaCasts = {};
+  function genbaShowNames(e){
+    var n = firstBracketInner(e.title);
+    if (n) return [n];
+    if ((e.title || "").indexOf("ハイタッチ会") !== -1) return ["スペシャルイベント＆ハイタッチ会"];
+    return [(e.title || "")];
+  }
+  function genbaShowMatch(e){ return pickNameMatch(genbaShows, e, genbaShowNames); }
+  function genbaCastMatch(e){ return pickCastMatch(genbaCasts, e); }
+  function genbaShowCandidates(){
+    return pickTally(function(e){ return e.cat === "genba"; }, genbaShowNames);
+  }
+  function genbaCastCandidates(){
+    return pickCastCandidates(function(e){ return e.cat === "genba"; });
+  }
+
+  /* グッズ：[公演・作品▼] のみ（共演者パネルなし）。タイトルの
+     『』から抽出し、入れ子は一番内側を使う（『KEY TO LIT calendar
+     2027.4→2028.3『KEY2YOU』』→「KEY2YOU」）。『』が無い5件は
+     タイトル全文を候補にする（TVの番組名抽出と同じフォールバック
+     で、候補から欠けないようにする）。店舗名（『ジャニーズ
+     アイランドストア 六本木』等）・汎用名（『公式写真』等）も
+     『』内の名前はそのまま候補に出す（データは触らない） */
+  var goodsWorks = {};
+  function goodsWorkNames(e){
+    var n = firstBracketInner(e.title);
+    return [n || (e.title || "")];
+  }
+  function goodsWorkMatch(e){ return pickNameMatch(goodsWorks, e, goodsWorkNames); }
+  function goodsWorkCandidates(){
+    return pickTally(function(e){ return e.cat === "goods"; }, goodsWorkNames);
+  }
+
+  /* ブログ1段目：画像フラグのチップ（自撮りあり＝selfie／画像あり
+     ＝img）。各チップは独立トグルで、両方ONのときはAND（両方の
+     条件を満たすブログだけ出す）。2段目の [タイトル▼] パネル
+     （blogTypeMatch）とはANDで効く */
+  var blogFlags = {};
+  function blogFlagActive(){
+    return !!(blogFlags.selfie || blogFlags.img);
+  }
+  function blogFlagMatch(e){
+    if (blogFlags.selfie && !e.selfie) return false;
+    if (blogFlags.img && !e.img) return false;
+    return true;
+  }
+
+  /* ブログ [タイトル▼] パネルの候補：固定5項目をこの順で出し、
+     件数はブログ全件から各項目の判定（blogTypeMatch と同じ条件）
+     で数える。候補の key が選択状態（blogTypes）のキー、name が
+     表示ラベルになる（汎用パネルの key 対応で出し分ける） */
+  var BLOG_TITLE_DEFS = [
+    { key: "denki", name: "伝記" },
+    { key: "old", name: "猛読法蓮草" },
+    { key: "cho", name: "超猛読法蓮草" },
+    { key: "seizon", name: "みずきの生存確認" },
+    { key: "chef", name: "シェフの気まぐれ法蓮草" }
+  ];
+  function blogTitleKeyMatch(key, e){
+    if (key === "denki") return e.title === "『伝記』" || e.btype === "denki";
+    if (key === "old") return e.title === "『猛読法蓮草』";
+    if (key === "cho") return e.title === "『超猛読法蓮草』";
+    return e.btype === key;
+  }
+  function blogTitleCandidates(){
+    return BLOG_TITLE_DEFS.map(function(d){
+      var n = 0;
+      Object.keys(ENTRIES).forEach(function(id){
+        var e = ENTRIES[id];
+        if (e && e.cat === "blog" && blogTitleKeyMatch(d.key, e)) n++;
+      });
+      return { key: d.key, name: d.name, count: n };
+    });
+  }
+
   /* 表紙タグ：雑誌エントリのうち、その号の表紙が井上瑞稀または
      KEY TO LITであるものに付ける。判定は既存データ（form / meta /
      notes）に基づく：
@@ -3126,24 +3359,34 @@ button.ptag:hover{border-color:var(--c-red);}
       var e = ENTRIES[id]; if(!e) return false;
       /* タスクは「すべて」にも出す */
       if (filter === "all") return true;
-      /* RADIO はデータ上 cat:"sns"・stype:"radio" の独立カテゴリ */
-      if (filter === "radio") return e.cat === "sns" && e.stype === "radio";
+      /* RADIO はデータ上 cat:"sns"・stype:"radio" の独立カテゴリ。
+         番組名・共演者ピックで絞り込み中は、そのANDに該当する
+         ラジオだけ出す */
+      if (filter === "radio"){
+        if (!(e.cat === "sns" && e.stype === "radio")) return false;
+        return radioProgMatch(e) && radioCastMatch(e);
+      }
       if (e.cat !== filter) return false;
-      /* 雑誌の項目（表紙✨／ソロ／レポのみ）やメンバーで絞り込み中は、
-         ONになっている条件をすべて満たす雑誌だけ出す（AND絞り込み） */
-      if (filter === "mag" && (magFeatureActive() || magMemberActive())) return magFeatureMatch(e) && magMemberMatch(e);
-      /* 現場の種別（ライブ／舞台／ほか）で絞り込み中は、ONになっている
-         種別のいずれかに該当する現場だけ出す（OR絞り込み） */
-      if (filter === "genba" && genbaTypeActive()) return genbaTypeMatch(e);
+      /* 雑誌の項目（表紙✨／ソロ／レポのみ）・誌名・共演者で絞り込み
+         中は、ONになっている条件をすべて満たす雑誌だけ出す
+         （AND絞り込み。誌名・共演者のパネル内はそれぞれOR） */
+      if (filter === "mag" && (magFeatureActive() || pickSelActive(magNames) || pickSelActive(magCasts))) return magFeatureMatch(e) && magNameMatch(e) && magCastMatch(e);
+      /* 現場の種別（ライブ／舞台／ほか）・公演名・共演者で絞り込み
+         中は、種別（OR）・公演名（パネル内OR）・共演者（パネル内
+         OR）のANDに該当する現場だけ出す */
+      if (filter === "genba" && (genbaTypeActive() || pickSelActive(genbaShows) || pickSelActive(genbaCasts))) return genbaTypeMatch(e) && genbaShowMatch(e) && genbaCastMatch(e);
       /* 配信（WEB）の絞り込み：プラットフォーム・内訳・共演者の
          AND判定（webMatch）。ラジオはここでは出さない */
       if (filter === "sns") return webMatch(e);
-      /* ブログのサブチップ（タイトル2種／コラム2種）で絞り込み中は、
-         blogTypeMatch（グループ内OR・グループ間AND）に該当するブログだけ出す */
-      if (filter === "blog" && blogTypeActive()) return blogTypeMatch(e);
-      /* グッズの種別（写真／グッズ／CD／円盤／ほか）で絞り込み中は、ONに
-         なっている種別のいずれかに該当するグッズだけ出す（OR絞り込み） */
-      if (filter === "goods" && goodsTypeActive()) return goodsTypeMatch(e);
+      /* ブログの [タイトル▼] パネル（タイトル群／コラム群）と
+         画像フラグ（自撮りあり／画像あり）で絞り込み中は、
+         blogTypeMatch（グループ内OR・グループ間AND）と
+         blogFlagMatch（AND）の両方に該当するブログだけ出す */
+      if (filter === "blog" && (blogTypeActive() || blogFlagActive())) return blogTypeMatch(e) && blogFlagMatch(e);
+      /* グッズの種別（写真／グッズ／CD／円盤／ほか）と公演・作品で
+         絞り込み中は、種別（OR）と公演・作品（パネル内OR）のANDに
+         該当するグッズだけ出す */
+      if (filter === "goods" && (goodsTypeActive() || pickSelActive(goodsWorks))) return goodsTypeMatch(e) && goodsWorkMatch(e);
       /* タスクの2段サブチップ（大項目 ttype／小項目 tphase）で
          絞り込み中は、大項目と小項目のANDで該当するタスクだけ出す */
       if (filter === "task" && (taskTypeActive() || taskShowActive() || taskPhaseActive())) return taskTypeMatch(e) && taskShowMatch(e) && taskPhaseMatch(e);
@@ -3165,8 +3408,23 @@ button.ptag:hover{border-color:var(--c-red);}
   var schedCal = document.getElementById("schedCal");
   var magSub = document.getElementById("magSubFilters");
   var magSubBtns = magSub ? magSub.querySelectorAll("button") : [];
-  var magMemberBox = document.getElementById("magMemberFilters");
-  var magMemberBtns = magMemberBox ? magMemberBox.querySelectorAll("button") : [];
+  /* 手順2で追加したピック行・パネル・「全ての期間」ボタンの参照。
+     パネル側の細かい要素（ボタン・バッジ・リスト等）は後段の
+     pickEls(key) でまとめて引く */
+  var radioPickRow = document.getElementById("radioPickFilters");
+  var radioAllPeriodBtn = document.getElementById("radioAllPeriodBtn");
+  var magPickRow = document.getElementById("magPickFilters");
+  var magAllPeriodBtn = document.getElementById("magAllPeriodBtn");
+  var genbaPickRow = document.getElementById("genbaPickFilters");
+  var genbaAllPeriodBtn = document.getElementById("genbaAllPeriodBtn");
+  var goodsPickRow = document.getElementById("goodsPickFilters");
+  var goodsAllPeriodBtn = document.getElementById("goodsAllPeriodBtn");
+  var blogFlagRow = document.getElementById("blogFlagFilters");
+  var blogFlagBtns = blogFlagRow ? blogFlagRow.querySelectorAll("button") : [];
+  var blogPickRow = document.getElementById("blogPickFilters");
+  var blogAllPeriodBtn = document.getElementById("blogAllPeriodBtn");
+  var taskPickRow = document.getElementById("taskPickFilters");
+  var taskAllPeriodBtn = document.getElementById("taskAllPeriodBtn");
   var genbaSub = document.getElementById("genbaSubFilters");
   var genbaSubBtns = genbaSub ? genbaSub.querySelectorAll("button") : [];
   var webPlatRow = document.getElementById("webPlatFilters");
@@ -3187,8 +3445,6 @@ button.ptag:hover{border-color:var(--c-red);}
      パネルの中身を再構築する */
   var webPickOpen = null;
   var webPickDirty = true;
-  var blogSub = document.getElementById("blogSubFilters");
-  var blogSubBtns = blogSub ? blogSub.querySelectorAll("button") : [];
   var goodsSub = document.getElementById("goodsSubFilters");
   var goodsSubBtns = goodsSub ? goodsSub.querySelectorAll("button") : [];
   var taskTypeSub = document.getElementById("taskTypeFilters");
@@ -3223,10 +3479,8 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "mag" && !programFilter && !magFilter && !coverFilter && !cmFilter);
     magSub.hidden = !show;
     magSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", magFeatures[x.getAttribute("data-mfeature")] ? "true" : "false"); });
-    if (magMemberBox){
-      magMemberBox.hidden = !show;
-      magMemberBtns.forEach(function(x){ x.setAttribute("aria-pressed", magMembers[x.getAttribute("data-member")] ? "true" : "false"); });
-    }
+    /* 誌名・共演者ピック行とパネル（旧メンバータブは廃止） */
+    syncPick("mag", show && !calSelDate);
   }
   /* 現場サブチップ（ライブ／舞台／ほか）は、現場フィルタ選択中で
      タグ絞り込み表示・カレンダー日選択表示でないときだけ出す。
@@ -3237,17 +3491,139 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "genba" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
     genbaSub.hidden = !show;
     genbaSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", genbaTypes[x.getAttribute("data-gtype")] ? "true" : "false"); });
+    /* 公演名・共演者ピック行とパネル */
+    syncPick("genba", show);
   }
-  /* 「全ての期間」ボタン（TV・WEB共通）：全期間表示が有効な間だけ
-     両方のボタンに is-active（赤）を付ける。年ドロップダウン等から
-     全期間になった場合も同じ表示にそろえる */
+  /* 「全ての期間」ボタン（全8カテゴリ共通の単一トグル）：全期間
+     表示が有効な間だけ全ボタンに is-active（赤）を付ける。年
+     ドロップダウン等から全期間になった場合も同じ表示にそろえる */
   function syncAllPeriodButtons(){
     var on = (pastPeriod === "all" && showPast);
-    [tvAllPeriodBtn, webAllPeriodBtn].forEach(function(b){
+    [tvAllPeriodBtn, webAllPeriodBtn, radioAllPeriodBtn, magAllPeriodBtn, genbaAllPeriodBtn, goodsAllPeriodBtn, blogAllPeriodBtn, taskAllPeriodBtn].forEach(function(b){
       if (!b) return;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+  }
+  /* ===== ピック（共用パネル）のコントローラ（手順2） =====
+     ラジオ・雑誌・イベント・グッズ・ブログのピックは、TV・WEB
+     ピックと全く同じ作法（開いている側だけ再構築、バッジは選択
+     中の候補数、「選択をクリア」は開いている側のみ解除）で、
+     カテゴリごとの設定（PICK_CFG）で駆動する汎用実装にする。
+     a＝主軸（番組名／誌名／公演名／公演・作品／タイトル）、
+     b＝共演者（グッズ・ブログは無し） */
+  var PICK_CFG = {
+    radio: { aLabel: "番組名", hasCast: true,
+      candA: radioProgCandidates, candB: radioCastCandidates,
+      getA: function(){ return radioProgs; }, setA: function(v){ radioProgs = v; },
+      getB: function(){ return radioCasts; }, setB: function(v){ radioCasts = v; } },
+    mag: { aLabel: "誌名", hasCast: true,
+      candA: magNameCandidates, candB: magCastCandidates,
+      getA: function(){ return magNames; }, setA: function(v){ magNames = v; },
+      getB: function(){ return magCasts; }, setB: function(v){ magCasts = v; } },
+    genba: { aLabel: "公演名", hasCast: true,
+      candA: genbaShowCandidates, candB: genbaCastCandidates,
+      getA: function(){ return genbaShows; }, setA: function(v){ genbaShows = v; },
+      getB: function(){ return genbaCasts; }, setB: function(v){ genbaCasts = v; } },
+    goods: { aLabel: "公演・作品", hasCast: false,
+      candA: goodsWorkCandidates, candB: null,
+      getA: function(){ return goodsWorks; }, setA: function(v){ goodsWorks = v; },
+      getB: function(){ return {}; }, setB: function(v){} },
+    /* ブログは主軸のみ（[タイトル▼]）。選択状態は blogTypes
+       （キー＝denki／old／cho／seizon／chef）をそのまま使い、
+       判定は blogTypeMatch（タイトル群・コラム群のグループ内OR・
+       グループ間AND）が担う。候補は固定5項目（key／name 分離） */
+    blog: { aLabel: "タイトル", hasCast: false,
+      candA: blogTitleCandidates, candB: null,
+      getA: function(){ return blogTypes; }, setA: function(v){ blogTypes = v; },
+      getB: function(){ return {}; }, setB: function(v){} }
+  };
+  var pickElsCache = {};
+  function pickEls(key){
+    if (pickElsCache[key]) return pickElsCache[key];
+    var els = {
+      row: document.getElementById(key + "PickFilters"),
+      mainBtn: document.getElementById(key + "MainBtn"),
+      castBtn: document.getElementById(key + "CastBtn"),
+      mainBadge: document.getElementById(key + "MainBadge"),
+      castBadge: document.getElementById(key + "CastBadge"),
+      panel: document.getElementById(key + "PickPanel"),
+      title: document.getElementById(key + "PickTitle"),
+      list: document.getElementById(key + "PickList"),
+      clear: document.getElementById(key + "PickClear")
+    };
+    pickElsCache[key] = els;
+    return els;
+  }
+  function pickSelCount(sel){
+    return Object.keys(sel).filter(function(k){ return !!sel[k]; }).length;
+  }
+  function syncPickButtons(key){
+    var cfg = PICK_CFG[key], st = pickState[key], els = pickEls(key);
+    var ac = pickSelCount(cfg.getA()), bc = cfg.hasCast ? pickSelCount(cfg.getB()) : 0;
+    if (els.mainBtn){
+      els.mainBtn.classList.toggle("is-open", st.open === "a");
+      els.mainBtn.classList.toggle("has-sel", ac > 0);
+      els.mainBtn.setAttribute("aria-expanded", st.open === "a" ? "true" : "false");
+    }
+    if (els.mainBadge){ els.mainBadge.hidden = ac === 0; els.mainBadge.textContent = ac ? String(ac) : ""; }
+    if (els.castBtn){
+      els.castBtn.classList.toggle("is-open", st.open === "b");
+      els.castBtn.classList.toggle("has-sel", bc > 0);
+      els.castBtn.setAttribute("aria-expanded", st.open === "b" ? "true" : "false");
+    }
+    if (els.castBadge){ els.castBadge.hidden = bc === 0; els.castBadge.textContent = bc ? String(bc) : ""; }
+  }
+  function renderPickPanel(key){
+    var cfg = PICK_CFG[key], st = pickState[key], els = pickEls(key);
+    if (!els.panel || !els.list) return;
+    if (!st.open){ els.panel.hidden = true; return; }
+    var isA = st.open === "a";
+    if (els.title) els.title.textContent = isA ? cfg.aLabel : "共演者";
+    if (st.dirty){
+      var sel = isA ? cfg.getA() : cfg.getB();
+      var cands = isA ? cfg.candA() : cfg.candB();
+      var stp = els.list.scrollTop;
+      els.list.innerHTML = cands.length ? cands.map(function(c){
+        var on = !!sel[c.key || c.name];
+        return '<label class="tv-pick-item'+(on ? ' is-on' : '')+'">'
+          + '<input type="checkbox" data-pick="'+esc(key)+'" data-pick-name="'+esc(c.key || c.name)+'"'+(on ? ' checked' : '')+'>'
+          + '<span class="tv-pick-name">'+(isA ? esc(c.name) : escBi(c.name))+'</span>'
+          + '<span class="tv-pick-count">'+c.count+'件</span></label>';
+      }).join("") : '<p class="tv-pick-empty">候補がありません</p>';
+      els.list.scrollTop = stp;
+      st.dirty = false;
+    }
+    els.panel.hidden = false;
+  }
+  function syncPick(key, show){
+    var els = pickEls(key);
+    if (els.row) els.row.hidden = !show;
+    if (!show){
+      if (els.panel) els.panel.hidden = true;
+    } else {
+      syncPickButtons(key);
+      renderPickPanel(key);
+    }
+  }
+  function togglePick(key, kind){
+    var st = pickState[key];
+    st.open = (st.open === kind) ? null : kind;
+    st.dirty = true;
+    renderList();
+  }
+  function resetPick(key){
+    var cfg = PICK_CFG[key], st = pickState[key];
+    cfg.setA({});
+    if (cfg.hasCast) cfg.setB({});
+    st.open = null;
+    st.dirty = true;
+  }
+  /* ラジオのピック行：ラジオフィルタ選択中でタグ絞り込み表示・
+     カレンダー日選択表示でないときだけ出す */
+  function syncRadioSub(){
+    var show = (filter === "radio" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
+    syncPick("radio", show);
   }
   /* 配信（WEB）のプラットフォームチップ行と内訳・共演者ピック行：
      配信フィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
@@ -3314,14 +3690,21 @@ button.ptag:hover{border-color:var(--c-red);}
     }
     syncAllPeriodButtons();
   }
-  /* ブログサブチップは、ブログフィルタ選択中でタグ絞り込み表示・
-     カレンダー日選択表示でないときだけ出す。配信サブチップと
-     同じ独立トグルで、aria-pressed は現在のON/OFF状態をそのまま反映する。 */
+  /* ブログの絞り込み行は、ブログフィルタ選択中でタグ絞り込み
+     表示・カレンダー日選択表示でないときだけ出す。1段目の画像
+     フラグチップは aria-pressed に現在のON/OFF状態をそのまま
+     反映し、2段目は [タイトル▼] パネル＋「全ての期間」の
+     ピック行（汎用ピックの syncPick で同期する） */
   function syncBlogSub(){
-    if (!blogSub) return;
     var show = (filter === "blog" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
-    blogSub.hidden = !show;
-    blogSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", blogTypes[x.getAttribute("data-btype")] ? "true" : "false"); });
+    /* 1段目：画像フラグ（自撮りあり／画像あり）のチップ行 */
+    if (blogFlagRow){
+      blogFlagRow.hidden = !show;
+      blogFlagBtns.forEach(function(x){ x.setAttribute("aria-pressed", blogFlags[x.getAttribute("data-bflag")] ? "true" : "false"); });
+    }
+    /* 2段目：[タイトル▼]＋「全ての期間」のピック行とパネル */
+    syncPick("blog", show);
+    syncAllPeriodButtons();
   }
   /* グッズサブチップは、グッズフィルタ選択中でタグ絞り込み表示・
      カレンダー日選択表示でないときだけ出す。ブログサブチップと
@@ -3331,6 +3714,8 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "goods" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
     goodsSub.hidden = !show;
     goodsSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", goodsTypes[x.getAttribute("data-gdtype")] ? "true" : "false"); });
+    /* 公演・作品ピック行とパネル */
+    syncPick("goods", show);
   }
   /* タスクサブチップ（2段：大項目／小項目）：大項目・小項目とも
      タスクフィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
@@ -3355,6 +3740,8 @@ button.ptag:hover{border-color:var(--c-red);}
       taskPhaseSub.hidden = !show;
       taskPhaseSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", taskPhases[x.getAttribute("data-tphase")] ? "true" : "false"); });
     }
+    /* 「全ての期間」ボタンだけの行（現行3段構成はそのまま） */
+    if (taskPickRow) taskPickRow.hidden = !show;
   }
   /* テレビサブチップ（大項目）と番組名・共演者ピック行：
      テレビフィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
@@ -3443,6 +3830,7 @@ button.ptag:hover{border-color:var(--c-red);}
     syncMagSub();
     syncGenbaSub();
     syncWebSub();
+    syncRadioSub();
     syncBlogSub();
     syncGoodsSub();
     syncTaskSub();
@@ -3480,16 +3868,26 @@ button.ptag:hover{border-color:var(--c-red);}
          「今日に戻る」で calSelDate を解除すると、タップ前の
          タブ・絞り込み状態の通常リストに戻る。 */
       if (magSub) magSub.hidden = true;
-      if (magMemberBox) magMemberBox.hidden = true;
+      if (magPickRow) magPickRow.hidden = true;
+      var magPanelEl = pickEls("mag").panel; if (magPanelEl) magPanelEl.hidden = true;
       if (genbaSub) genbaSub.hidden = true;
+      if (genbaPickRow) genbaPickRow.hidden = true;
+      var genbaPanelEl = pickEls("genba").panel; if (genbaPanelEl) genbaPanelEl.hidden = true;
+      if (radioPickRow) radioPickRow.hidden = true;
+      var radioPanelEl = pickEls("radio").panel; if (radioPanelEl) radioPanelEl.hidden = true;
       if (webPlatRow) webPlatRow.hidden = true;
       if (webPickRow) webPickRow.hidden = true;
       if (webPickPanel) webPickPanel.hidden = true;
-      if (blogSub) blogSub.hidden = true;
+      if (blogFlagRow) blogFlagRow.hidden = true;
+      if (blogPickRow) blogPickRow.hidden = true;
+      var blogPanelEl = pickEls("blog").panel; if (blogPanelEl) blogPanelEl.hidden = true;
       if (goodsSub) goodsSub.hidden = true;
+      if (goodsPickRow) goodsPickRow.hidden = true;
+      var goodsPanelEl = pickEls("goods").panel; if (goodsPanelEl) goodsPanelEl.hidden = true;
       if (taskTypeSub) taskTypeSub.hidden = true;
       if (taskShowSub) taskShowSub.hidden = true;
       if (taskPhaseSub) taskPhaseSub.hidden = true;
+      if (taskPickRow) taskPickRow.hidden = true;
       if (tvTypeSub) tvTypeSub.hidden = true;
       if (tvPickRow) tvPickRow.hidden = true;
       if (tvPickPanel) tvPickPanel.hidden = true;
@@ -4152,6 +4550,15 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   document.getElementById("detailClose").addEventListener("click", closeDetail);
   document.getElementById("detailBackdrop").addEventListener("click", closeDetail);
+  /* カード外側の暗い背景をタップしても閉じる。.modal-sheet が
+     画面全面を覆っているため、背景部分へのタップは backdrop
+     ではなく sheet 側に届く。sheet 自身か、カードの外側
+     （.modal-inner の余白部分）へのタップのときだけ閉じ、
+     カード内の操作では閉じない */
+  document.getElementById("detailSheet").addEventListener("click", function(ev){
+    var t = ev.target;
+    if (t === this || (t && t.classList && t.classList.contains("modal-inner"))) closeDetail();
+  });
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape") closeDetail();
   });
@@ -4185,7 +4592,7 @@ button.ptag:hover{border-color:var(--c-red);}
       /* 誌名タグでの絞り込み中は雑誌タブに切り替える。雑誌のサブ絞り込みは
          解除しておき、タグ解除後は素の雑誌一覧に戻るようにする */
       filter = "mag";
-      magFeatures = {}; magMembers = {};
+      magFeatures = {}; resetPick("mag");
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail(true);
@@ -4198,7 +4605,7 @@ button.ptag:hover{border-color:var(--c-red);}
   function setFeatureFilter(v){
     calSelDate = null;
     magFeatures = {};
-    magMembers = {};
+    resetPick("mag");
     if (v) magFeatures[v] = true;
     if (v){
       programFilter = null; magFilter = null; coverFilter = false; cmFilter = false;
@@ -4219,7 +4626,7 @@ button.ptag:hover{border-color:var(--c-red);}
       programFilter = null; magFilter = null; cmFilter = false;
       /* #表紙タグでの絞り込み中は雑誌タブに切り替える（誌名タグと同じ扱い） */
       filter = "mag";
-      magFeatures = {}; magMembers = {};
+      magFeatures = {}; resetPick("mag");
     }
     filterBtns.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter") === filter ? "true" : "false"); });
     if (detailView.classList.contains("open")) closeDetail(true);
@@ -4702,15 +5109,20 @@ button.ptag:hover{border-color:var(--c-red);}
       coverFilter = false;
       cmFilter = false;
       magFeatures = {};
-      magMembers = {};
+      resetPick("mag");
       genbaTypes = {};
+      resetPick("genba");
+      resetPick("radio");
       webPlat = "";
       webSubs = {};
       webCasts = {};
       webPickOpen = null;
       webPickDirty = true;
       blogTypes = {};
+      resetPick("blog");
+      blogFlags = {};
       goodsTypes = {};
+      resetPick("goods");
       taskTypes = {};
       taskShows = {};
       taskPhases = {};
@@ -4768,15 +5180,6 @@ button.ptag:hover{border-color:var(--c-red);}
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-mfeature");
       magFeatures[v] = !magFeatures[v];
-      renderList();
-    });
-  });
-  /* 雑誌メンバーチップ：項目チップと同じ独立トグル（複数ON可）。
-     ONのメンバー条件はすべてANDで絞り込み、全部OFFなら雑誌全件表示 */
-  magMemberBtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      var v = b.getAttribute("data-member");
-      magMembers[v] = !magMembers[v];
       renderList();
     });
   });
@@ -4846,15 +5249,11 @@ button.ptag:hover{border-color:var(--c-red);}
     webPickOpen = null;
     renderList();
   });
-  /* ブログサブチップ：各チップ独立トグル（複数ON可）。絞り込みは
-     blogTypeMatch（グループ内OR・グループ間AND）、全部OFFならブログ全件表示に戻る */
-  blogSubBtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      var v = b.getAttribute("data-btype");
-      blogTypes[v] = !blogTypes[v];
-      renderList();
-    });
-  });
+  /* ブログ [タイトル▼] パネルのボタン・チェック・クリアは、
+     汎用ピック（PICK_CFG）の配線（Object.keys(PICK_CFG) の
+     ループ）で処理する。絞り込みは blogTypeMatch
+     （グループ内OR・グループ間AND）、全部未選択ならブログ
+     全件表示に戻る */
   /* グッズサブチップ：各チップ独立トグル（複数ON可）。ONの種別は
      ORで絞り込み、全部OFFならグッズ全件表示に戻る */
   goodsSubBtns.forEach(function(b){
@@ -4947,6 +5346,68 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   if (tvAllPeriodBtn) tvAllPeriodBtn.addEventListener("click", toggleAllPeriod);
   if (webAllPeriodBtn) webAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  /* 手順2で全カテゴリに広げた「全ての期間」ボタンも、同じ共通
+     トグル（toggleAllPeriod）にそのままつなぐ */
+  if (radioAllPeriodBtn) radioAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  if (magAllPeriodBtn) magAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  if (genbaAllPeriodBtn) genbaAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  if (goodsAllPeriodBtn) goodsAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  if (blogAllPeriodBtn) blogAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  if (taskAllPeriodBtn) taskAllPeriodBtn.addEventListener("click", toggleAllPeriod);
+  /* ブログ画像フラグチップ（自撮りあり／画像あり）：各チップ独立
+     トグル（複数ON可）。両方ONのときはANDで効く（blogFlagMatch） */
+  blogFlagBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-bflag");
+      blogFlags[v] = !blogFlags[v];
+      renderList();
+    });
+  });
+  /* 汎用ピック（ラジオ・雑誌・イベント・グッズ）のボタン・パネル：
+     主軸／共演者ボタンの再押下で開閉し、パネル内のチェックは
+     グループ内OR・パネル間ANDで効く（matchingIds 側で判定）。
+     行のハイライトとボタンのバッジだけその場で更新し、パネル
+     自体は作り直さない（TV・WEBピックと同じ作法） */
+  Object.keys(PICK_CFG).forEach(function(key){
+    var els = pickEls(key);
+    if (els.mainBtn) els.mainBtn.addEventListener("click", function(){ togglePick(key, "a"); });
+    if (els.castBtn) els.castBtn.addEventListener("click", function(){ togglePick(key, "b"); });
+    if (els.list) els.list.addEventListener("change", function(ev){
+      var input = ev.target;
+      if (!input || !input.getAttribute || input.getAttribute("data-pick") === null) return;
+      var cfg = PICK_CFG[key], st = pickState[key];
+      var name = input.getAttribute("data-pick-name");
+      var sel = st.open === "b" ? cfg.getB() : cfg.getA();
+      if (input.checked) sel[name] = true; else delete sel[name];
+      var label = input.closest ? input.closest(".tv-pick-item") : null;
+      if (label) label.classList.toggle("is-on", !!input.checked);
+      syncPickButtons(key);
+      renderList();
+    });
+    /* 「選択をクリア」：開いている側の選択だけをすべて外す */
+    if (els.clear) els.clear.addEventListener("click", function(){
+      var cfg = PICK_CFG[key], st = pickState[key];
+      if (st.open === "a") cfg.setA({});
+      else if (st.open === "b") cfg.setB({});
+      st.dirty = true;
+      renderList();
+    });
+  });
+  /* 汎用ピックのパネル外クリックで閉じる（ピック行のボタンと
+     パネル内は除く） */
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    Object.keys(PICK_CFG).forEach(function(key){
+      var st = pickState[key];
+      if (!st.open) return;
+      var els = pickEls(key);
+      if (els.panel && els.panel.contains(t)) return;
+      if (els.row && els.row.contains(t)) return;
+      st.open = null;
+      st.dirty = true;
+      renderList();
+    });
+  });
   /* パネル内のチェック：複数選択可。グループ内OR・番組名と共演者は
      ANDで効く（renderList→matchingIds 側で判定）。行のハイライトと
      ボタンのバッジだけその場で更新し、パネル自体は作り直さない */
