@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 再公開 2026-12-24 18:53 -->
+<!-- 再公開 2026-12-24 22:02 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
@@ -1641,9 +1641,6 @@ button.ptag:hover{border-color:var(--c-red);}
         </div>
         <div class="tv-pick-list" id="genbaPickList"></div>
       </div>
-      <div class="mag-sub" id="radioTypeFilters" role="group" aria-label="ラジオの種目で絞り込み" hidden>
-        <button type="button" data-radiotype="annp" aria-pressed="false">オールナイトニッポン</button>
-      </div>
       <div class="mag-sub" id="radioPickFilters" role="group" aria-label="ラジオの番組名・共演者で絞り込み" hidden>
         <button type="button" id="radioMainBtn" aria-expanded="false">番組名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioMainBadge" hidden></span></button>
         <button type="button" id="radioCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioCastBadge" hidden></span></button>
@@ -2916,40 +2913,27 @@ button.ptag:hover{border-color:var(--c-red);}
 
   /* ラジオ：[番組名▼] はタイトルの『』抽出（『』が無ければタイトル
      全文。TVの番組名抽出と同じフォールバック）、[共演者▼] は
-     TVピックと同じ共演者抽出。範囲は RADIO カテゴリ全体 */
+     TVピックと同じ共演者抽出。範囲は RADIO カテゴリ全体。
+     「オールナイトニッポン」は独立チップではなく [番組名▼] の
+     候補として扱い、該当タイトルは RADIO_PROG_ALIAS で候補名
+     「オールナイトニッポン」に寄せる（候補化のときだけ。
+     データ・表示タイトルは書き換えない） */
   function isRadioEntry(e){ return e.cat === "sns" && e.stype === "radio"; }
-  /* ラジオのサブチップ（種目）：「オールナイトニッポン」はタイトルに
-     「オールナイトニッポン」を含むラジオへ紐づける（タイトル判定。
-     TASKの公演チップと同じ方式で、データにはフィールドを持たない）。
-     チップは独立トグルで、ONのときだけ種目で絞る。チップON時は
-     番組名・共演者の候補もこの範囲で再集計し、チップの選択が
-     変わったら新しい候補集合に存在しないピック選択は外す
-     （TVの大項目 tvtype と同じ作法） */
-  var radioTypes = {};
-  function radioTypeActive(){ return !!radioTypes.annp; }
-  function radioTypeMatch(e){
-    if (!radioTypeActive()) return true;
-    return (e.title || "").indexOf("オールナイトニッポン") !== -1;
-  }
-  function radioScope(e){ return isRadioEntry(e) && radioTypeMatch(e); }
+  var RADIO_PROG_ALIAS = {
+    "HiHi JetsのオールナイトニッポンPremium": "オールナイトニッポン",
+    "KEY TO LITのオールナイトニッポンX（クロス）": "オールナイトニッポン"
+  };
+  function radioScope(e){ return isRadioEntry(e); }
   var radioProgs = {};
   var radioCasts = {};
   function radioProgNames(e){
-    var n = firstBracketInner(e.title);
-    return [n || (e.title || "")];
+    var n = firstBracketInner(e.title) || (e.title || "");
+    return [RADIO_PROG_ALIAS[n] || n];
   }
   function radioProgMatch(e){ return pickNameMatch(radioProgs, e, radioProgNames); }
   function radioCastMatch(e){ return pickCastMatch(radioCasts, e); }
   function radioProgCandidates(){ return pickTally(radioScope, radioProgNames); }
   function radioCastCandidates(){ return pickCastCandidates(radioScope); }
-  /* サブチップの選択が変わったら、新しい候補集合に存在しない選択を外す */
-  function pruneRadioPicks(){
-    var progSet = {}, castSet = {};
-    radioProgCandidates().forEach(function(c){ progSet[c.name] = true; });
-    radioCastCandidates().forEach(function(c){ castSet[c.name] = true; });
-    Object.keys(radioProgs).forEach(function(k){ if (!progSet[k]) delete radioProgs[k]; });
-    Object.keys(radioCasts).forEach(function(k){ if (!castSet[k]) delete radioCasts[k]; });
-  }
 
   /* 雑誌：[誌名▼] は magName（タイトル冒頭の『…』）、[共演者▼] は
      TVピックと同じ共演者抽出。旧メンバータブは廃止し、共演者
@@ -3435,11 +3419,11 @@ button.ptag:hover{border-color:var(--c-red);}
       /* タスクは「すべて」にも出す */
       if (filter === "all") return true;
       /* RADIO はデータ上 cat:"sns"・stype:"radio" の独立カテゴリ。
-         サブチップ（種目）・番組名・共演者ピックで絞り込み中は、
+         番組名・共演者ピックで絞り込み中は、
          そのANDに該当するラジオだけ出す */
       if (filter === "radio"){
         if (!(e.cat === "sns" && e.stype === "radio")) return false;
-        return radioTypeMatch(e) && radioProgMatch(e) && radioCastMatch(e);
+        return radioProgMatch(e) && radioCastMatch(e);
       }
       if (e.cat !== filter) return false;
       /* 雑誌の項目（表紙✨／ソロ／レポのみ）・誌名・共演者で絞り込み
@@ -3488,8 +3472,6 @@ button.ptag:hover{border-color:var(--c-red);}
      pickEls(key) でまとめて引く */
   var radioPickRow = document.getElementById("radioPickFilters");
   var radioAllPeriodBtn = document.getElementById("radioAllPeriodBtn");
-  var radioTypeSub = document.getElementById("radioTypeFilters");
-  var radioTypeSubBtns = radioTypeSub ? radioTypeSub.querySelectorAll("button") : [];
   var magPickRow = document.getElementById("magPickFilters");
   var magAllPeriodBtn = document.getElementById("magAllPeriodBtn");
   var genbaPickRow = document.getElementById("genbaPickFilters");
@@ -3712,16 +3694,10 @@ button.ptag:hover{border-color:var(--c-red);}
     st.open = null;
     st.dirty = true;
   }
-  /* ラジオのサブチップ行（種目）とピック行：ラジオフィルタ選択中で
-     タグ絞り込み表示・カレンダー日選択表示でないときだけ出す。
-     サブチップは独立トグルで、aria-pressed は現在のON/OFF状態を
-     そのまま反映する */
+  /* ラジオのピック行：ラジオフィルタ選択中でタグ絞り込み表示・
+     カレンダー日選択表示でないときだけ出す */
   function syncRadioSub(){
     var show = (filter === "radio" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
-    if (radioTypeSub){
-      radioTypeSub.hidden = !show;
-      radioTypeSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", radioTypes[x.getAttribute("data-radiotype")] ? "true" : "false"); });
-    }
     syncPick("radio", show);
   }
   /* 配信（WEB）のプラットフォームチップ行と内訳・共演者ピック行：
@@ -5213,7 +5189,6 @@ button.ptag:hover{border-color:var(--c-red);}
       resetPick("mag");
       genbaTypes = {};
       resetPick("genba");
-      radioTypes = {};
       resetPick("radio");
       webPlat = "";
       webSubs = {};
@@ -5408,18 +5383,6 @@ button.ptag:hover{border-color:var(--c-red);}
       tvTypes[v] = !tvTypes[v];
       pruneTvPicks();
       tvPickDirty = true;
-      renderList();
-    });
-  });
-  /* ラジオサブチップ（オールナイトニッポン）：独立トグル。選択が
-     変わったら番組名・共演者の候補を再集計し、新しい候補集合に
-     存在しない選択は外す（prune。TVの大項目と同じ） */
-  radioTypeSubBtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      var v = b.getAttribute("data-radiotype");
-      radioTypes[v] = !radioTypes[v];
-      pruneRadioPicks();
-      pickState.radio.dirty = true;
       renderList();
     });
   });
