@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 再公開 2026-12-24 04:01 -->
+<!-- 再公開 2026-12-24 13:22 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
@@ -2947,12 +2947,25 @@ button.ptag:hover{border-color:var(--c-red);}
      （「Musical『GYPSY』東京公演」のような途中『』もTV方式で取る）。
      『』が無い3件（デビューシングル発売記念 スペシャルイベント＆
      ハイタッチ会）は固定ラベル「スペシャルイベント＆ハイタッチ会」
-     で候補化する。[共演者▼] はTVピックと同じ共演者抽出 */
+     で候補化する。[共演者▼] はTVピックと同じ共演者抽出。
+     抽出した公演名は GENBA_SHOW_ALIAS（完全一致）で候補の表示名に
+     寄せる（TVの TV_PROG_ALIAS と同じ表示側の仕組み。エントリの
+     title 自体は変更しない。2026-12-24 ユーザー指示で3グループ
+     〈カウントダウンコンサート／GirlsAward／東京ガールズ
+     コレクション〉を新設） */
+  var GENBA_SHOW_ALIAS = {
+    "ジャニーズカウントダウン 2021→2022": "カウントダウンコンサート",
+    "ジャニーズカウントダウン 2022→2023": "カウントダウンコンサート",
+    "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD": "カウントダウンコンサート",
+    "Rakuten GirlsAward 2023 SPRING/SUMMER": "GirlsAward",
+    "第40回 マイナビ 東京ガールズコレクション 2025 SPRING/SUMMER": "東京ガールズコレクション",
+    "第42回 マイナビ 東京ガールズコレクション 2026 SPRING/SUMMER": "東京ガールズコレクション"
+  };
   var genbaShows = {};
   var genbaCasts = {};
   function genbaShowNames(e){
     var n = firstBracketInner(e.title);
-    if (n) return [n];
+    if (n) return [GENBA_SHOW_ALIAS[n] || n];
     if ((e.title || "").indexOf("ハイタッチ会") !== -1) return ["スペシャルイベント＆ハイタッチ会"];
     return [(e.title || "")];
   }
