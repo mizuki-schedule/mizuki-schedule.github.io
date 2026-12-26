@@ -2132,18 +2132,29 @@ button.ptag:hover{border-color:var(--c-red);}
      「🏝️ Island TV」にする（カテゴリとしては WEB の中のチップ）。 */
   var CAT_LABELS_EN = { tv:"TV", mag:"MAGAZINE", genba:"EVENT", sns:"WEB", blog:"BLOG", goods:"GOODS", task:"TASK" };
   /* YouTube（stype:"youtube"）の区分チップ（2026-12-26 ユーザー指示）：
-     📱WEBタグの横に、データの区分ラベル（wsub）を表記のまま出す。
-     HiHi Jets・KEY TO LIT とも同じ扱いで、無印（通常回）・（提供）・
-     （MV）・（Perf）・（short）のほか（合同）・（生配信）も変換せず
-     そのまま出す。他チャンネルの動画は wsub 自体がチャンネル名
+     📱WEBタグの横に、データの区分ラベル（wsub）から作ったチップを出す。
+     HiHi Jets・KEY TO LIT の区分はグループ名部分が不要で、（ ）の中身
+     だけを出す（（提供）・（MV）・（Perf）・（short）・（合同）・
+     （生配信））。（ ）のない無印は「（通常回）」チップを出す
+     （プルダウンの内訳候補は「HiHi Jets（通常回）」と
+     「KEY TO LIT（通常回）」の2項目に分ける。
+     WEB_AXES／webSubMatch 側の注記参照）。
+     他チャンネルの動画は wsub 自体がチャンネル名
      （+81 DANCE STUDIO／放課後ゲーミング倶楽部／よにのちゃんねる等）
      なので、そのままチャンネル名チップになる。wsub が複数ある回は
-     重複を除いて並べる。YouTube 以外のエントリには出さない。
-     一覧カード・詳細のどちらも tagHTML 経由で同じ位置に出る。 */
+     変換後の表記で重複を除いて並べる。YouTube 以外のエントリには
+     出さない。一覧カード・詳細のどちらも tagHTML 経由で同じ位置に
+     出る。 */
+  function ytChipLabel(s){
+    if (s === "HiHi Jets" || s === "KEY TO LIT") return "（通常回）";
+    var m = /^(?:HiHi Jets|KEY TO LIT)(（.+）)$/.exec(s);
+    return m ? m[1] : s;
+  }
   function ytChipHTML(e){
     if (!e || e.stype !== "youtube") return "";
     var seen = {};
-    return (e.wsub || []).filter(function(s){ return s && !seen[s] && (seen[s] = true); })
+    return (e.wsub || []).map(ytChipLabel)
+      .filter(function(s){ return s && !seen[s] && (seen[s] = true); })
       .map(function(s){ return '<span class="yt-chip">'+esc(s)+'</span>'; }).join("");
   }
   function tagHTML(e){
@@ -2327,14 +2338,17 @@ button.ptag:hover{border-color:var(--c-red);}
      グループ内OR、プラットフォーム・内訳・出演者の最終判定はAND。
      Island TV・OTHER には内訳がないので内訳ボタンは出さない。
      ラジオ（stype "radio"）は独立カテゴリ RADIO 側で出すので、
-     WEB 一覧には出さない。Island TV は WEB の中のチップとして出す。 */
+     WEB 一覧には出さない。Island TV は WEB の中のチップとして出す。
+     YouTube の無印（wsub がグループ名のみ）は、カードのチップは
+     「（通常回）」、内訳候補はグループ別に「HiHi Jets（通常回）」／
+     「KEY TO LIT（通常回）」に分ける（2026-12-26 ユーザー指示）。 */
   var WEB_PLATFORMS = {
     youtube: "YouTube", streaming: "ストリーミング", tiktok: "TikTok",
     instagram: "Instagram", islandtv: "Island TV", fc: "FC", other: "OTHER"
   };
   var WEB_AXES = {
-    youtube: ["KEY TO LIT", "KEY TO LIT（MV）", "KEY TO LIT（Perf）", "KEY TO LIT（short）", "KEY TO LIT（提供）",
-      "HiHi Jets", "HiHi Jets（MV）", "HiHi Jets（Perf）", "HiHi Jets（short）", "HiHi Jets（提供）", "HiHi Jets（合同）",
+    youtube: ["HiHi Jets（通常回）", "KEY TO LIT（通常回）", "KEY TO LIT（MV）", "KEY TO LIT（Perf）", "KEY TO LIT（short）", "KEY TO LIT（提供）",
+      "HiHi Jets（MV）", "HiHi Jets（Perf）", "HiHi Jets（short）", "HiHi Jets（提供）", "HiHi Jets（合同）",
       "放課後ゲーミング倶楽部", "よにのちゃんねる", "+81 DANCE STUDIO", "生配信", "ほか"],
     streaming: ["Star Song Special", "Prime Video", "Netflix", "ABEMA", "SPOOX", "TBSチャンネル1"],
     fc: ["KEY TO LIT ファンクラブ", "ジュニア情報局"],
@@ -2344,6 +2358,18 @@ button.ptag:hover{border-color:var(--c-red);}
   var webPlat = "";
   var webSubs = {};
   var webCasts = {};
+  /* YouTube内訳の「（通常回）」：データの wsub がグループ名のみ
+     （"HiHi Jets"／"KEY TO LIT"、（ ）なし）の回を指す仮想候補。
+     内訳候補はグループ別に「HiHi Jets（通常回）」と
+     「KEY TO LIT（通常回）」の2項目に分ける（2026-12-26 ユーザー
+     指示。当初は「（通常回）」1項目に統合したが、同日「わけて」と
+     指示がありグループ別に分離）。カードのチップは従来どおり
+     「（通常回）」のみ。実データには存在しないキーなので、
+     判定（webSubMatch）と件数（webSubCandidates）で特別扱いする */
+  var WEB_SUB_NORMALS = { "HiHi Jets": "HiHi Jets（通常回）", "KEY TO LIT": "KEY TO LIT（通常回）" };
+  function webSubNormalKey(s){
+    return WEB_SUB_NORMALS[s] || null;
+  }
   /* WEB側の固定候補は「美 少年」を含めない（2026-12-22
      ユーザー指示。TV側も同日指示で固定から外した）。美 少年は
      グループ候補として、通常の件数順の位置に出す */
@@ -2368,7 +2394,10 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   function webSubMatch(e){
     if (!webSubActive()) return true;
-    return (e.wsub || []).some(function(s){ return !!webSubs[s]; });
+    return (e.wsub || []).some(function(s){
+      var nk = webSubNormalKey(s);
+      return !!webSubs[s] || (!!nk && !!webSubs[nk]);
+    });
   }
   /* 出演者の判定はTVピックと同じ抽出（tvCastNames／tvCastGroupNames／
      固定候補）を使い、選択状態だけ webCasts で別に持つ */
@@ -2396,6 +2425,12 @@ button.ptag:hover{border-color:var(--c-red);}
       if (!e || e.cat !== "sns" || e.stype === "radio") return;
       if (e.wplat !== webPlat) return;
       (e.wsub || []).forEach(function(s){ if (s in counts) counts[s]++; });
+      /* 「〜（通常回）」は無印の wsub をグループ別に1件として数える */
+      var normalSeen = {};
+      (e.wsub || []).forEach(function(s){
+        var nk = webSubNormalKey(s);
+        if (nk && (nk in counts) && !normalSeen[nk]){ normalSeen[nk] = true; counts[nk]++; }
+      });
     });
     return axes.map(function(n){ return { name: n, count: counts[n] }; });
   }
