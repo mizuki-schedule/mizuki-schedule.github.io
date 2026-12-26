@@ -4580,6 +4580,14 @@ button.ptag:hover{border-color:var(--c-red);}
     if (e.posts && e.posts.length){
       postHtml = '<h3>公式ポスト</h3>' + e.posts.map(postEmbedHTML).join("");
     }
+    /* YouTube／Instagram／TikTok（WEBチップ＝wplat がこの3つの
+       いずれか）の詳細は「当該コンテンツ→公式ポスト」の順にする
+       （2026-12-27 ユーザー指示）：動画・アーカイブのセクションを
+       公式ポストより先に出す。それ以外のエントリは従来どおり
+       公式ポスト→動画→アーカイブの順のまま。 */
+    var mediaHtml = (e.wplat === "youtube" || e.wplat === "instagram" || e.wplat === "tiktok")
+      ? videoHtml + archiveHtml + postHtml
+      : postHtml + videoHtml + archiveHtml;
     /* Island TV の詳細は「日時／出てる人／本文」の3項目のみ
        （場所の行は出さない。本文は出演者リストを含む全文） */
     var isIstvDetail = (e.cat === "sns" && e.stype === "islandtv");
@@ -4615,9 +4623,7 @@ button.ptag:hover{border-color:var(--c-red);}
       + ebookHtml
       + tverHtml
       + radikoHtml
-      + postHtml
-      + videoHtml
-      + archiveHtml
+      + mediaHtml
       + pageHtml
       + '</div>';
     armEmbedTimers(detailCard);
