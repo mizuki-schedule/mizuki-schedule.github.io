@@ -1515,7 +1515,7 @@ button.ptag:hover{border-color:var(--c-red);}
   box-shadow:0 1px 4px rgba(36,26,28,.22);cursor:pointer;
 }
 
-/* ---------- TV番組名・共演者ピック（サブチップ行の下の2ボタン＋共用パネル） ----------
+/* ---------- TV番組名・出演者ピック（サブチップ行の下の2ボタン＋共用パネル） ----------
    新要素の文字はすべて通常の太さ（font-weight:400）。ボタンは白地に細い枠、
    パネル開中または選択ありで赤塗り白文字＋件数バッジ（白丸に赤数字）。
    パネルは破線の区切りの下に開き、チェックした行は薄赤でハイライトする。 */
@@ -1613,9 +1613,9 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-mfeature="cover" aria-pressed="false">表紙✨</button>
         <button type="button" data-mfeature="live" aria-pressed="false">レポのみ</button>
       </div>
-      <div class="mag-sub" id="magPickFilters" role="group" aria-label="雑誌の誌名・共演者で絞り込み" hidden>
+      <div class="mag-sub" id="magPickFilters" role="group" aria-label="雑誌の誌名・出演者で絞り込み" hidden>
         <button type="button" id="magMainBtn" aria-expanded="false">誌名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="magMainBadge" hidden></span></button>
-        <button type="button" id="magCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="magCastBadge" hidden></span></button>
+        <button type="button" id="magCastBtn" aria-expanded="false">出演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="magCastBadge" hidden></span></button>
         <button type="button" id="magAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="tv-pick-panel" id="magPickPanel" hidden>
@@ -1630,9 +1630,9 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-gtype="stage" aria-pressed="false">STAGE</button>
         <button type="button" data-gtype="other" aria-pressed="false">OTHER</button>
       </div>
-      <div class="mag-sub" id="genbaPickFilters" role="group" aria-label="現場の公演名・共演者で絞り込み" hidden>
+      <div class="mag-sub" id="genbaPickFilters" role="group" aria-label="現場の公演名・出演者で絞り込み" hidden>
         <button type="button" id="genbaMainBtn" aria-expanded="false">公演名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="genbaMainBadge" hidden></span></button>
-        <button type="button" id="genbaCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="genbaCastBadge" hidden></span></button>
+        <button type="button" id="genbaCastBtn" aria-expanded="false">出演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="genbaCastBadge" hidden></span></button>
         <button type="button" id="genbaAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="tv-pick-panel" id="genbaPickPanel" hidden>
@@ -1642,9 +1642,9 @@ button.ptag:hover{border-color:var(--c-red);}
         </div>
         <div class="tv-pick-list" id="genbaPickList"></div>
       </div>
-      <div class="mag-sub" id="radioPickFilters" role="group" aria-label="ラジオの番組名・共演者で絞り込み" hidden>
+      <div class="mag-sub" id="radioPickFilters" role="group" aria-label="ラジオの番組名・出演者で絞り込み" hidden>
         <button type="button" id="radioMainBtn" aria-expanded="false">番組名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioMainBadge" hidden></span></button>
-        <button type="button" id="radioCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioCastBadge" hidden></span></button>
+        <button type="button" id="radioCastBtn" aria-expanded="false">出演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="radioCastBadge" hidden></span></button>
         <button type="button" id="radioAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="tv-pick-panel" id="radioPickPanel" hidden>
@@ -1663,9 +1663,9 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-plat="fc" aria-pressed="false">FC</button>
         <button type="button" data-plat="other" aria-pressed="false">OTHER</button>
       </div>
-      <div class="mag-sub" id="webPickFilters" role="group" aria-label="配信の内訳・共演者で絞り込み" hidden>
+      <div class="mag-sub" id="webPickFilters" role="group" aria-label="配信の内訳・出演者で絞り込み" hidden>
         <button type="button" id="webSubBtn" aria-expanded="false"><span id="webSubBtnLabel">内訳</span><span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="webSubBadge" hidden></span></button>
-        <button type="button" id="webCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="webCastBadge" hidden></span></button>
+        <button type="button" id="webCastBtn" aria-expanded="false">出演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="webCastBadge" hidden></span></button>
         <button type="button" id="webAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="tv-pick-panel" id="webPickPanel" hidden>
@@ -1735,9 +1735,9 @@ button.ptag:hover{border-color:var(--c-red);}
         <button type="button" data-tvtype="cm" aria-pressed="false">CM</button>
         <button type="button" data-tvtype="movie" aria-pressed="false">映画</button>
       </div>
-      <div class="mag-sub" id="tvPickFilters" role="group" aria-label="テレビの番組名・共演者で絞り込み" hidden>
+      <div class="mag-sub" id="tvPickFilters" role="group" aria-label="テレビの番組名・出演者で絞り込み" hidden>
         <button type="button" id="tvProgBtn" aria-expanded="false">番組名<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="tvProgBadge" hidden></span></button>
-        <button type="button" id="tvCastBtn" aria-expanded="false">共演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="tvCastBadge" hidden></span></button>
+        <button type="button" id="tvCastBtn" aria-expanded="false">出演者<span class="tv-pick-caret" aria-hidden="true">▼</span><span class="tv-pick-badge" id="tvCastBadge" hidden></span></button>
         <button type="button" id="tvAllPeriodBtn" aria-pressed="false">全ての期間</button>
       </div>
       <div class="tv-pick-panel" id="tvPickPanel" hidden>
@@ -2262,7 +2262,7 @@ button.ptag:hover{border-color:var(--c-red);}
   /* 雑誌サブチップのON/OFF状態（キー："cover"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
      全部OFFのときは雑誌全件表示。"solo" はチップ行からは
-     2026-12-23 の修正で外し（[共演者▼] の「井上瑞稀のみ」で
+     2026-12-23 の修正で外し（[出演者▼] の「井上瑞稀のみ」で
      代替）、詳細カードの #ソロ タグからの絞り込み
      （setFeatureFilter）でのみ使う。 */
   var magFeatures = {};
@@ -2276,8 +2276,8 @@ button.ptag:hover{border-color:var(--c-red);}
     return true;
   }
   /* 雑誌の旧メンバータブ（岩﨑大昇／中村嶺亜／猪狩蒼弥／佐々木大光／
-     グループのチップ行）は 2026-12-23 手順2 で廃止し、[共演者▼]
-     パネルに一本化した。誌名・共演者の選択状態と判定は、後段の
+     グループのチップ行）は 2026-12-23 手順2 で廃止し、[出演者▼]
+     パネルに一本化した。誌名・出演者の選択状態と判定は、後段の
      「絞り込みUIの他カテゴリ展開」ブロック（magNames／magCasts）で
      扱う（パネル内はOR、項目チップ・誌名とはAND）。 */
 
@@ -2295,7 +2295,7 @@ button.ptag:hover{border-color:var(--c-red);}
     return !!genbaTypes[e.gtype];
   }
 
-  /* 配信（WEB）の絞り込み（2026-12-22 WEB再編で、TVの番組名・共演者
+  /* 配信（WEB）の絞り込み（2026-12-22 WEB再編で、TVの番組名・出演者
      ピックと完全に同じ方式に統一）：
      1段目＝プラットフォームのチップ行（単一選択トグル。再押下で解除、
      未選択ならWEB全件）。キー："youtube"／"streaming"／"tiktok"／
@@ -2306,9 +2306,9 @@ button.ptag:hover{border-color:var(--c-red);}
      2段目＝ボタン行。[選択中プラットフォーム名▼] はその内訳（wsub）を
      チェックボックス式パネルで開く。候補は分類で決めた固定リスト
      （WEB_AXES）に実データの件数を付けたもので、0件の候補も出す。
-     [共演者▼] はTVピックと同じ方式で、現在のプラットフォーム範囲の
-     form から候補を集計する（固定候補つき）。内訳・共演者はそれぞれ
-     グループ内OR、プラットフォーム・内訳・共演者の最終判定はAND。
+     [出演者▼] はTVピックと同じ方式で、現在のプラットフォーム範囲の
+     form から候補を集計する（固定候補つき）。内訳・出演者はそれぞれ
+     グループ内OR、プラットフォーム・内訳・出演者の最終判定はAND。
      Island TV・OTHER には内訳がないので内訳ボタンは出さない。
      ラジオ（stype "radio"）は独立カテゴリ RADIO 側で出すので、
      WEB 一覧には出さない。Island TV は WEB の中のチップとして出す。 */
@@ -2332,6 +2332,9 @@ button.ptag:hover{border-color:var(--c-red);}
      ユーザー指示。TV側も同日指示で固定から外した）。美 少年は
      グループ候補として、通常の件数順の位置に出す */
   var WEB_CAST_FIXED = ["井上瑞稀のみ", "KEY TO LIT", "HiHi Jets"];
+  /* トップ固定はTV側と同じ2つだけ（2026-12-26 ユーザー指示）。
+     WEB_CAST_FIXED は判定用の候補として残す */
+  var WEB_CAST_PINNED = ["井上瑞稀のみ", "KEY TO LIT"];
   /* WEB用グループ候補：TVのグループ候補（tvCastGroupNames。美 少年
      を含む）に、念のため「美 少年」を加えたもの。美 少年への一致
      （旧名義・東京B少年を含む）は tvCastFixedMatch の「美 少年」
@@ -2351,7 +2354,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!webSubActive()) return true;
     return (e.wsub || []).some(function(s){ return !!webSubs[s]; });
   }
-  /* 共演者の判定はTVピックと同じ抽出（tvCastNames／tvCastGroupNames／
+  /* 出演者の判定はTVピックと同じ抽出（tvCastNames／tvCastGroupNames／
      固定候補）を使い、選択状態だけ webCasts で別に持つ */
   function webCastMatch(e){
     if (!webCastActive()) return true;
@@ -2380,9 +2383,9 @@ button.ptag:hover{border-color:var(--c-red);}
     });
     return axes.map(function(n){ return { name: n, count: counts[n] }; });
   }
-  /* 共演者候補：TVピックと同じ並べ方（固定候補→グループ候補→個人名、
-     それぞれ件数の多い順）。集計範囲は現在のプラットフォーム
-     （未選択ならWEB全件） */
+  /* 出演者候補：TVピックと同じ並べ方（トップ固定2つ→それ以外は
+     HiHi Jets・グループ候補・個人名をまとめて件数の多い順）。
+     集計範囲は現在のプラットフォーム（未選択ならWEB全件） */
   function webCastTally(namesFn){
     var counts = {};
     Object.keys(ENTRIES).forEach(function(id){
@@ -2403,12 +2406,15 @@ button.ptag:hover{border-color:var(--c-red);}
       if (webPlat && e.wplat !== webPlat) return;
       WEB_CAST_FIXED.forEach(function(n){ if (tvCastFixedMatch(n, e)) fixedCounts[n]++; });
     });
-    var fixed = WEB_CAST_FIXED.filter(function(n){ return fixedCounts[n] > 0; })
+    var pinned = WEB_CAST_PINNED.filter(function(n){ return fixedCounts[n] > 0; })
       .map(function(n){ return { name: n, count: fixedCounts[n] }; });
-    return fixed.concat(webCastTally(webCastGroupNames)).concat(webCastTally(tvCastNames));
+    var pool = webCastTally(webCastGroupNames).concat(webCastTally(tvCastNames));
+    if (fixedCounts["HiHi Jets"] > 0) pool.push({ name: "HiHi Jets", count: fixedCounts["HiHi Jets"] });
+    pool.sort(function(a, b){ return b.count - a.count; });
+    return pinned.concat(pool);
   }
   /* プラットフォームの選択が変わったら、新しい候補集合に存在しない
-     共演者の選択を外す（TVピックの prune と同じ） */
+     出演者の選択を外す（TVピックの prune と同じ） */
   function pruneWebCasts(){
     var castSet = {};
     webCastCandidates().forEach(function(c){ castSet[c.name] = true; });
@@ -2522,18 +2528,18 @@ button.ptag:hover{border-color:var(--c-red);}
     });
   }
 
-  /* テレビサブチップ（大項目）のON/OFF状態と、番組名・共演者ピック。
+  /* テレビサブチップ（大項目）のON/OFF状態と、番組名・出演者ピック。
      大項目（キー："drama"＝ドラマ／"variety"＝バラエティー／
      "music"＝歌番組／"cm"＝CM／"movie"＝映画、分類はエントリの
      tvtype フィールド）は
      各チップ独立トグルで、複数ONのときOR絞り込み、全部OFFなら
      大項目では絞らない。
-     その下の「番組名」「共演者」ボタンは、押すと共用パネルに候補が
+     その下の「番組名」「出演者」ボタンは、押すと共用パネルに候補が
      チェックボックスで開く。候補は現在選択中の大項目に該当する
      TVエントリから集計し（未選択なら全TV）、件数の多い順に並べる。
-     番組名・共演者はそれぞれグループ内OR、両方選択時はAND、
+     番組名・出演者はそれぞれグループ内OR、両方選択時はAND、
      未選択ならその条件では絞らない。最終判定は大項目・番組名・
-     共演者のAND。いずれもフィルター専用で、カード・詳細への
+     出演者のAND。いずれもフィルター専用で、カード・詳細への
      バッジ表示はしない。表示タイトルは常にデータの全文のままで、
      番組名の切り分けは候補化のときだけ行う（データは書き換えない）。 */
   var tvTypes = {};
@@ -2668,12 +2674,12 @@ button.ptag:hover{border-color:var(--c-red);}
     tvProgCache[key] = out;
     return out;
   }
-  /* 共演者の抽出：form から括弧書き（全角・半角）を除き、区切り文字
+  /* 出演者の抽出：form から括弧書き（全角・半角）を除き、区切り文字
      （・、,，／/）で分割する。各断片の接頭辞（「MC：」「ゲスト：」等の
      「：」より前）は取り除く。井上瑞稀と、名前でない断片（完全一致）は
      個人名候補から除外し、「KEY TO LIT」を含む断片も除外する。
      グループ・ユニット名義の括り（TV_CAST_GROUPS）は個人名候補からは
-     外し、別途グループ候補として扱う。残った個人名が共演者候補。 */
+     外し、別途グループ候補として扱う。残った個人名が出演者候補。 */
   var TV_CAST_EXCLUDE = {
     "井上瑞稀": true, "KEY TO LIT": true, "HiHi Jets": true, "HiHi Jet": true,
     "HiHi B少年": true, "美 少年": true, "東京B少年": true, "ちび6": true,
@@ -2682,7 +2688,7 @@ button.ptag:hover{border-color:var(--c-red);}
     "生出演": true, "パフォーマンス": true
   };
   /* グループ・ユニット名義の括り（固定候補の3グループを除く）。
-     個人名候補からは外し、共演者パネルでは固定候補の下に
+     個人名候補からは外し、出演者パネルでは固定候補の下に
      「グループ候補」として件数の多い順に並べる。判定・選択状態・
      OR条件・バッジ・クリア・prune の扱いは個人名候補と同じ */
   var TV_CAST_GROUPS = {
@@ -2761,8 +2767,9 @@ button.ptag:hover{border-color:var(--c-red);}
     tvCastGroupCache[f] = out;
     return out;
   }
-  /* 共演者パネルの固定候補（候補リストの一番上に、この順で固定表示。
-     件数が0の範囲では出さない）。個人名候補と同じ選択状態
+  /* 出演者パネルの固定候補（判定用。このうち候補リストの一番上に
+     固定表示するのは TV_CAST_PINNED の2つだけ。件数が0の範囲では
+     出さない）。個人名候補と同じ選択状態
      （tvCasts）・OR判定・バッジ・クリア・prune の仕組みで扱う。
      「井上瑞稀のみ」：トークンが「井上瑞稀」1つだけのエントリ（ソロ）。
      グループ2つ：トークンにそのグループ名が完全一致で含まれる
@@ -2771,6 +2778,12 @@ button.ptag:hover{border-color:var(--c-red);}
      「美 少年」は 2026-12-22 ユーザー指示で固定候補から外し、
      グループ候補（tvCastGroupNames）として件数順に出す。 */
   var TV_CAST_FIXED = ["井上瑞稀のみ", "KEY TO LIT", "HiHi Jets"];
+  /* トップ固定は「井上瑞稀のみ」「KEY TO LIT」の2つだけ（2026-12-26
+     ユーザー指示）。「HiHi Jets」を含むそれ以外は、グループ・個人の
+     区別なくすべて件数の多い順に並べる。TV_CAST_FIXED は判定
+     （tvCastFixedMatch）用の候補として残し、表示順のトップ固定は
+     TV_CAST_PINNED で出し分ける */
+  var TV_CAST_PINNED = ["井上瑞稀のみ", "KEY TO LIT"];
   function tvCastFixedMatch(name, e){
     var toks = tvCastTokens(e);
     if (name === "井上瑞稀のみ") return toks.length === 1 && toks[0] === "井上瑞稀";
@@ -2781,9 +2794,9 @@ button.ptag:hover{border-color:var(--c-red);}
     if (name === "HiHi Jets") return toks.indexOf("Mr.KING with HiHi B少年") !== -1;
     return false;
   }
-  /* 番組名・共演者の選択状態（候補名→true）。グループ内はOR、
-     番組名と共演者の間はAND。何も選択していなければ通す。
-     共演者が1人もいないエントリは、共演者を1つでも選択したら通さない。 */
+  /* 番組名・出演者の選択状態（候補名→true）。グループ内はOR、
+     番組名と出演者の間はAND。何も選択していなければ通す。
+     出演者が1人もいないエントリは、出演者を1つでも選択したら通さない。 */
   var tvProgs = {};
   var tvCasts = {};
   function tvProgActive(){
@@ -2816,9 +2829,10 @@ button.ptag:hover{border-color:var(--c-red);}
       .sort(function(a, b){ return b.count - a.count; });
   }
   function tvProgCandidates(){ return tvPickTally(tvProgNames); }
-  /* 共演者候補：固定候補（現在の大項目範囲で件数>0のものだけ）を
-     固定順で先頭に置き、その下にグループ候補、その下に個人名を、
-     それぞれ件数の多い順に並べる */
+  /* 出演者候補：トップ固定2つ（井上瑞稀のみ／KEY TO LIT。現在の
+     大項目範囲で件数>0のものだけ）を固定順で先頭に置き、それ以外
+     （HiHi Jets・グループ候補・個人名）はすべてまとめて件数の
+     多い順に並べる（2026-12-26 ユーザー指示） */
   function tvCastCandidates(){
     var fixedCounts = {};
     TV_CAST_FIXED.forEach(function(n){ fixedCounts[n] = 0; });
@@ -2828,9 +2842,12 @@ button.ptag:hover{border-color:var(--c-red);}
       if (!tvTypeMatch(e)) return;
       TV_CAST_FIXED.forEach(function(n){ if (tvCastFixedMatch(n, e)) fixedCounts[n]++; });
     });
-    var fixed = TV_CAST_FIXED.filter(function(n){ return fixedCounts[n] > 0; })
+    var pinned = TV_CAST_PINNED.filter(function(n){ return fixedCounts[n] > 0; })
       .map(function(n){ return { name:n, count:fixedCounts[n] }; });
-    return fixed.concat(tvPickTally(tvCastGroupNames)).concat(tvPickTally(tvCastNames));
+    var pool = tvPickTally(tvCastGroupNames).concat(tvPickTally(tvCastNames));
+    if (fixedCounts["HiHi Jets"] > 0) pool.push({ name: "HiHi Jets", count: fixedCounts["HiHi Jets"] });
+    pool.sort(function(a, b){ return b.count - a.count; });
+    return pinned.concat(pool);
   }
   /* 大項目の選択が変わったら、新しい候補集合に存在しない選択を外す */
   function pruneTvPicks(){
@@ -2844,9 +2861,9 @@ button.ptag:hover{border-color:var(--c-red);}
   /* ===== 絞り込みUIの他カテゴリ展開（2026-12-23 手順2） =====
      ラジオ・雑誌・イベント・グッズにも、TV・WEBと同じ共用パネル方式
      （ボタン＋チェックボックス式パネル）を展開する。候補はカテゴリ
-     全体から集計し、件数の多い順に並べる（共演者は固定候補→
-     グループ候補→個人名の順で、TVピックと同じ並べ方）。同一パネル
-     内はOR、異なるパネル間・チップ群とはAND。共演者の抽出はTV
+     全体から集計し、件数の多い順に並べる（出演者はトップ固定2つ→
+     それ以外は件数順で、TVピックと同じ並べ方）。同一パネル
+     内はOR、異なるパネル間・チップ群とはAND。出演者の抽出はTV
      ピックの tvCastTokens／tvCastNames／tvCastGroupNames／
      tvCastFixedMatch をそのまま流用する。いずれもフィルター専用で、
      データ（data.js）・表示タイトルは書き換えない。 */
@@ -2873,9 +2890,10 @@ button.ptag:hover{border-color:var(--c-red);}
     return Object.keys(counts).map(function(n){ return { name: n, count: counts[n] }; })
       .sort(function(a, b){ return b.count - a.count; });
   }
-  /* 共演者候補：固定候補（範囲内で件数>0のものだけ）を固定順で
-     先頭に置き、その下にグループ候補、その下に個人名を、それぞれ
-     件数の多い順に並べる（TVピックの tvCastCandidates と同じ） */
+  /* 出演者候補：トップ固定2つ（井上瑞稀のみ／KEY TO LIT。範囲内で
+     件数>0のものだけ）を固定順で先頭に置き、それ以外（HiHi Jets・
+     グループ候補・個人名）はすべてまとめて件数の多い順に並べる
+     （TVピックの tvCastCandidates と同じ。2026-12-26 ユーザー指示） */
   function pickCastCandidates(scopeTest){
     var fixedCounts = {};
     TV_CAST_FIXED.forEach(function(n){ fixedCounts[n] = 0; });
@@ -2884,14 +2902,17 @@ button.ptag:hover{border-color:var(--c-red);}
       if (!e || !scopeTest(e)) return;
       TV_CAST_FIXED.forEach(function(n){ if (tvCastFixedMatch(n, e)) fixedCounts[n]++; });
     });
-    var fixed = TV_CAST_FIXED.filter(function(n){ return fixedCounts[n] > 0; })
+    var pinned = TV_CAST_PINNED.filter(function(n){ return fixedCounts[n] > 0; })
       .map(function(n){ return { name: n, count: fixedCounts[n] }; });
-    return fixed.concat(pickTally(scopeTest, tvCastGroupNames)).concat(pickTally(scopeTest, tvCastNames));
+    var pool = pickTally(scopeTest, tvCastGroupNames).concat(pickTally(scopeTest, tvCastNames));
+    if (fixedCounts["HiHi Jets"] > 0) pool.push({ name: "HiHi Jets", count: fixedCounts["HiHi Jets"] });
+    pool.sort(function(a, b){ return b.count - a.count; });
+    return pinned.concat(pool);
   }
   function pickSelActive(sel){
     return Object.keys(sel).some(function(k){ return !!sel[k]; });
   }
-  /* 共演者の判定（TVピックの tvCastMatch と同じ条件。選択状態だけ
+  /* 出演者の判定（TVピックの tvCastMatch と同じ条件。選択状態だけ
      引数で受け取る） */
   function pickCastMatch(sel, e){
     if (!pickSelActive(sel)) return true;
@@ -2916,8 +2937,8 @@ button.ptag:hover{border-color:var(--c-red);}
   };
 
   /* ラジオ：[番組名▼] はタイトルの『』抽出（『』が無ければタイトル
-     全文。TVの番組名抽出と同じフォールバック）、[共演者▼] は
-     TVピックと同じ共演者抽出。範囲は RADIO カテゴリ全体。
+     全文。TVの番組名抽出と同じフォールバック）、[出演者▼] は
+     TVピックと同じ出演者抽出。範囲は RADIO カテゴリ全体。
      「オールナイトニッポン」は独立チップではなく [番組名▼] の
      候補として扱い、該当タイトルは RADIO_PROG_ALIAS で候補名
      「オールナイトニッポン」に寄せる（候補化のときだけ。
@@ -2939,8 +2960,8 @@ button.ptag:hover{border-color:var(--c-red);}
   function radioProgCandidates(){ return pickTally(radioScope, radioProgNames); }
   function radioCastCandidates(){ return pickCastCandidates(radioScope); }
 
-  /* 雑誌：[誌名▼] は magName（タイトル冒頭の『…』）、[共演者▼] は
-     TVピックと同じ共演者抽出。旧メンバータブは廃止し、共演者
+  /* 雑誌：[誌名▼] は magName（タイトル冒頭の『…』）、[出演者▼] は
+     TVピックと同じ出演者抽出。旧メンバータブは廃止し、出演者
      パネルに一本化した（パネル内はOR。項目チップ・誌名とはAND） */
   var magNames = {};
   var magCasts = {};
@@ -2960,7 +2981,7 @@ button.ptag:hover{border-color:var(--c-red);}
      （「Musical『GYPSY』東京公演」のような途中『』もTV方式で取る）。
      『』が無い3件（デビューシングル発売記念 スペシャルイベント＆
      ハイタッチ会）は固定ラベル「スペシャルイベント＆ハイタッチ会」
-     で候補化する。[共演者▼] はTVピックと同じ共演者抽出。
+     で候補化する。[出演者▼] はTVピックと同じ出演者抽出。
      抽出した公演名は GENBA_SHOW_ALIAS（完全一致）で候補の表示名に
      寄せる（TVの TV_PROG_ALIAS と同じ表示側の仕組み。エントリの
      title 自体は変更しない。2026-12-24 ユーザー指示で3グループ
@@ -2992,7 +3013,7 @@ button.ptag:hover{border-color:var(--c-red);}
     return pickCastCandidates(function(e){ return e.cat === "genba"; });
   }
 
-  /* グッズ：[公演・作品▼] のみ（共演者パネルなし）。タイトルの
+  /* グッズ：[公演・作品▼] のみ（出演者パネルなし）。タイトルの
      『』から抽出し、入れ子は一番内側を使う（『KEY TO LIT calendar
      2027.4→2028.3『KEY2YOU』』→「KEY2YOU」）。『』が無い5件は
      タイトル全文を候補にする（TVの番組名抽出と同じフォールバック
@@ -3182,6 +3203,8 @@ button.ptag:hover{border-color:var(--c-red);}
      ラジオ＝TV と同じ並び（放送局　出演者）。meta が「ラジオ」だけの
      回は付けず、実のある meta は後ろに足す。
      グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
+     YouTube（stype youtube）は place ／ 出演者（form）。内容（meta）は
+     一覧には出さず、詳細ページでのみ表示する（2026-12-26 ユーザー指示）。
      その他のカテゴリは従来どおり place ／ meta。 */
   function listMetaLine(e){
     var f = e.form || "", m = e.meta || "";
@@ -3232,6 +3255,14 @@ button.ptag:hover{border-color:var(--c-red);}
       var rhead = [e.place, rperf].filter(function(s){ return s; }).join("　");
       if (rextra) return rhead ? rhead + "\n" + rextra : rextra;
       return rhead;
+    }
+    /* YouTube（stype youtube）は「YouTube（チャンネル名）／ 出演者
+       （form）」の並び。内容（meta＝公式ポスト本文）は一覧カードには
+       出さない（詳細ページでは「内容」＋「出演者」で両方出す）。
+       出演者が place と同じ回は place のみにする */
+    if (e.stype === "youtube"){
+      if (f && f !== e.place) return [e.place, f].filter(function(s){ return s; }).join(" ／ ");
+      return e.place || f;
     }
     return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
   }
@@ -3425,22 +3456,22 @@ button.ptag:hover{border-color:var(--c-red);}
       /* タスクは「すべて」にも出す */
       if (filter === "all") return true;
       /* RADIO はデータ上 cat:"sns"・stype:"radio" の独立カテゴリ。
-         番組名・共演者ピックで絞り込み中は、
+         番組名・出演者ピックで絞り込み中は、
          そのANDに該当するラジオだけ出す */
       if (filter === "radio"){
         if (!(e.cat === "sns" && e.stype === "radio")) return false;
         return radioProgMatch(e) && radioCastMatch(e);
       }
       if (e.cat !== filter) return false;
-      /* 雑誌の項目（表紙✨／ソロ／レポのみ）・誌名・共演者で絞り込み
+      /* 雑誌の項目（表紙✨／ソロ／レポのみ）・誌名・出演者で絞り込み
          中は、ONになっている条件をすべて満たす雑誌だけ出す
-         （AND絞り込み。誌名・共演者のパネル内はそれぞれOR） */
+         （AND絞り込み。誌名・出演者のパネル内はそれぞれOR） */
       if (filter === "mag" && (magFeatureActive() || pickSelActive(magNames) || pickSelActive(magCasts))) return magFeatureMatch(e) && magNameMatch(e) && magCastMatch(e);
-      /* 現場の種別（ライブ／舞台／ほか）・公演名・共演者で絞り込み
-         中は、種別（OR）・公演名（パネル内OR）・共演者（パネル内
+      /* 現場の種別（ライブ／舞台／ほか）・公演名・出演者で絞り込み
+         中は、種別（OR）・公演名（パネル内OR）・出演者（パネル内
          OR）のANDに該当する現場だけ出す */
       if (filter === "genba" && (genbaTypeActive() || pickSelActive(genbaShows) || pickSelActive(genbaCasts))) return genbaTypeMatch(e) && genbaShowMatch(e) && genbaCastMatch(e);
-      /* 配信（WEB）の絞り込み：プラットフォーム・内訳・共演者の
+      /* 配信（WEB）の絞り込み：プラットフォーム・内訳・出演者の
          AND判定（webMatch）。ラジオはここでは出さない */
       if (filter === "sns") return webMatch(e);
       /* ブログの [タイトル▼] パネル（タイトル群／コラム群）と
@@ -3455,7 +3486,7 @@ button.ptag:hover{border-color:var(--c-red);}
       /* タスクの2段サブチップ（大項目 ttype／小項目 tphase）で
          絞り込み中は、大項目と小項目のANDで該当するタスクだけ出す */
       if (filter === "task" && (taskTypeActive() || taskShowActive() || taskPhaseActive())) return taskTypeMatch(e) && taskShowMatch(e) && taskPhaseMatch(e);
-      /* テレビのサブチップ（大項目 tvtype）と番組名・共演者ピックで
+      /* テレビのサブチップ（大項目 tvtype）と番組名・出演者ピックで
          絞り込み中は、3条件のANDで該当するTVだけ出す */
       if (filter === "tv" && (tvTypeActive() || tvProgActive() || tvCastActive())) return tvTypeMatch(e) && tvProgMatch(e) && tvCastMatch(e);
       return true;
@@ -3505,7 +3536,7 @@ button.ptag:hover{border-color:var(--c-red);}
   var webPickTitle = document.getElementById("webPickTitle");
   var webPickList = document.getElementById("webPickList");
   var webPickClear = document.getElementById("webPickClear");
-  /* WEBピックで開いているパネルの種類："sub"＝内訳／"cast"＝共演者／
+  /* WEBピックで開いているパネルの種類："sub"＝内訳／"cast"＝出演者／
      null＝閉。TVピックと同じく、webPickDirty が立っているときだけ
      パネルの中身を再構築する */
   var webPickOpen = null;
@@ -3530,7 +3561,7 @@ button.ptag:hover{border-color:var(--c-red);}
   var tvPickTitle = document.getElementById("tvPickTitle");
   var tvPickList = document.getElementById("tvPickList");
   var tvPickClear = document.getElementById("tvPickClear");
-  /* 開いているパネルの種類："prog"＝番組名／"cast"＝共演者／null＝閉。
+  /* 開いているパネルの種類："prog"＝番組名／"cast"＝出演者／null＝閉。
      tvPickDirty が立っているときだけパネルの中身を再構築する
      （チェック操作のたびに作り直すとスクロール位置が飛ぶため） */
   var tvPickOpen = null;
@@ -3544,7 +3575,7 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "mag" && !programFilter && !magFilter && !coverFilter && !cmFilter);
     magSub.hidden = !show;
     magSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", magFeatures[x.getAttribute("data-mfeature")] ? "true" : "false"); });
-    /* 誌名・共演者ピック行とパネル（旧メンバータブは廃止） */
+    /* 誌名・出演者ピック行とパネル（旧メンバータブは廃止） */
     syncPick("mag", show && !calSelDate);
   }
   /* 現場サブチップ（ライブ／舞台／ほか）は、現場フィルタ選択中で
@@ -3556,7 +3587,7 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "genba" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
     genbaSub.hidden = !show;
     genbaSubBtns.forEach(function(x){ x.setAttribute("aria-pressed", genbaTypes[x.getAttribute("data-gtype")] ? "true" : "false"); });
-    /* 公演名・共演者ピック行とパネル */
+    /* 公演名・出演者ピック行とパネル */
     syncPick("genba", show);
   }
   /* 「全ての期間」ボタン（全8カテゴリ共通の単一トグル）：全期間
@@ -3576,7 +3607,7 @@ button.ptag:hover{border-color:var(--c-red);}
      中の候補数、「選択をクリア」は開いている側のみ解除）で、
      カテゴリごとの設定（PICK_CFG）で駆動する汎用実装にする。
      a＝主軸（番組名／誌名／公演名／公演・作品／タイトル）、
-     b＝共演者（グッズ・ブログは無し） */
+     b＝出演者（グッズ・ブログは無し） */
   var PICK_CFG = {
     radio: { aLabel: "番組名", hasCast: true,
       candA: radioProgCandidates, candB: radioCastCandidates,
@@ -3660,7 +3691,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!els.panel || !els.list) return;
     if (!st.open){ els.panel.hidden = true; return; }
     var isA = st.open === "a";
-    if (els.title) els.title.textContent = isA ? cfg.aLabel : "共演者";
+    if (els.title) els.title.textContent = isA ? cfg.aLabel : "出演者";
     if (st.dirty){
       var sel = isA ? cfg.getA() : cfg.getB();
       var cands = isA ? cfg.candA() : cfg.candB();
@@ -3706,7 +3737,7 @@ button.ptag:hover{border-color:var(--c-red);}
     var show = (filter === "radio" && !programFilter && !magFilter && !coverFilter && !cmFilter && !calSelDate);
     syncPick("radio", show);
   }
-  /* 配信（WEB）のプラットフォームチップ行と内訳・共演者ピック行：
+  /* 配信（WEB）のプラットフォームチップ行と内訳・出演者ピック行：
      配信フィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
      ないときだけ出す。チップは単一選択で、aria-pressed は選択中の
      プラットフォームだけ true にする。ピック行のボタンはTVピックと
@@ -3739,7 +3770,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!webPickPanel || !webPickList) return;
     if (!webPickOpen){ webPickPanel.hidden = true; return; }
     var isSub = webPickOpen === "sub";
-    if (webPickTitle) webPickTitle.textContent = isSub ? (WEB_PLATFORMS[webPlat] || "内訳") : "共演者";
+    if (webPickTitle) webPickTitle.textContent = isSub ? (WEB_PLATFORMS[webPlat] || "内訳") : "出演者";
     if (webPickDirty){
       var sel = isSub ? webSubs : webCasts;
       var cands = isSub ? webSubCandidates() : webCastCandidates();
@@ -3824,7 +3855,7 @@ button.ptag:hover{border-color:var(--c-red);}
     /* 「全ての期間」ボタンだけの行（現行3段構成はそのまま） */
     if (taskPickRow) taskPickRow.hidden = !show;
   }
-  /* テレビサブチップ（大項目）と番組名・共演者ピック行：
+  /* テレビサブチップ（大項目）と番組名・出演者ピック行：
      テレビフィルタ選択中でタグ絞り込み表示・カレンダー日選択表示で
      ないときに出す。大項目は他のサブチップと同じ独立トグルで、
      aria-pressed は現在のON/OFF状態をそのまま反映する。
@@ -3854,7 +3885,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!tvPickPanel || !tvPickList) return;
     if (!tvPickOpen){ tvPickPanel.hidden = true; return; }
     var isProg = tvPickOpen === "prog";
-    if (tvPickTitle) tvPickTitle.textContent = isProg ? "番組名" : "共演者";
+    if (tvPickTitle) tvPickTitle.textContent = isProg ? "番組名" : "出演者";
     if (tvPickDirty){
       var sel = isProg ? tvProgs : tvCasts;
       var cands = isProg ? tvProgCandidates() : tvCastCandidates();
@@ -4502,13 +4533,13 @@ button.ptag:hover{border-color:var(--c-red);}
        （場所の行は出さない。本文は出演者リストを含む全文） */
     var isIstvDetail = (e.cat === "sns" && e.stype === "islandtv");
     /* YouTube の詳細は「内容」に meta（公式ポスト本文）を出し、
-       その下に「共演者」行を新設して form を出す（2026-12-26）。
+       その下に「出演者」行を新設して form を出す（2026-12-26）。
        meta が空の回は Island TV と同じく「―」で示す */
     var isYtDetail = (e.stype === "youtube");
     var formRowHtml = isIstvDetail
       ? '<dt>出てる人</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>' + '<dt>本文</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>'
       : isYtDetail
-      ? '<dt>内容</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>' + '<dt>共演者</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>'
+      ? '<dt>内容</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>' + '<dt>出演者</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>'
       : '<dt>内容</dt><dd>'+escBi(e.form)+'</dd>';
     detailCard.innerHTML =
       '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+'">'
@@ -5284,7 +5315,7 @@ button.ptag:hover{border-color:var(--c-red);}
   });
   /* 配信プラットフォームチップ：単一選択トグル。選んだチップの
      再押下で解除し、未選択ならWEB全件表示に戻る。プラットフォームが
-     変わったら内訳の選択はリセットし、共演者の選択は新しい候補集合に
+     変わったら内訳の選択はリセットし、出演者の選択は新しい候補集合に
      存在しないものを外す（TVピックの prune と同じ） */
   webPlatBtns.forEach(function(b){
     b.addEventListener("click", function(){
@@ -5297,7 +5328,7 @@ button.ptag:hover{border-color:var(--c-red);}
       renderList();
     });
   });
-  /* WEBの内訳・共演者ボタン：押すと共用パネルがその場に開く（見出しと
+  /* WEBの内訳・出演者ボタン：押すと共用パネルがその場に開く（見出しと
      候補が切り替わる）。開いているボタンの再押下で閉じる */
   function toggleWebPick(kind){
     webPickOpen = (webPickOpen === kind) ? null : kind;
@@ -5306,8 +5337,8 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   if (webSubBtn) webSubBtn.addEventListener("click", function(){ toggleWebPick("sub"); });
   if (webCastBtn) webCastBtn.addEventListener("click", function(){ toggleWebPick("cast"); });
-  /* WEBパネル内のチェック：複数選択可。内訳内・共演者内はOR、
-     プラットフォーム・内訳・共演者はANDで効く（renderList→
+  /* WEBパネル内のチェック：複数選択可。内訳内・出演者内はOR、
+     プラットフォーム・内訳・出演者はANDで効く（renderList→
      matchingIds 側で判定）。行のハイライトとボタンのバッジだけ
      その場で更新し、パネル自体は作り直さない */
   if (webPickList) webPickList.addEventListener("change", function(ev){
@@ -5387,7 +5418,7 @@ button.ptag:hover{border-color:var(--c-red);}
   });
   /* テレビ大項目チップ：各チップ独立トグル（複数ON可）。ONの大項目は
      ORで絞り込み、全部OFFならTV全件表示に戻る。
-     大項目の選択が変わったら番組名・共演者の候補を再集計し、
+     大項目の選択が変わったら番組名・出演者の候補を再集計し、
      新しい候補集合に存在しない選択は外す（prune） */
   tvTypeSubBtns.forEach(function(b){
     b.addEventListener("click", function(){
@@ -5398,7 +5429,7 @@ button.ptag:hover{border-color:var(--c-red);}
       renderList();
     });
   });
-  /* 番組名・共演者ボタン：押すと共用パネルがその場に開く（見出しと
+  /* 番組名・出演者ボタン：押すと共用パネルがその場に開く（見出しと
      候補が切り替わる）。開いているボタンの再押下で閉じる */
   function toggleTvPick(kind){
     tvPickOpen = (tvPickOpen === kind) ? null : kind;
@@ -5454,7 +5485,7 @@ button.ptag:hover{border-color:var(--c-red);}
     });
   });
   /* 汎用ピック（ラジオ・雑誌・イベント・グッズ）のボタン・パネル：
-     主軸／共演者ボタンの再押下で開閉し、パネル内のチェックは
+     主軸／出演者ボタンの再押下で開閉し、パネル内のチェックは
      グループ内OR・パネル間ANDで効く（matchingIds 側で判定）。
      行のハイライトとボタンのバッジだけその場で更新し、パネル
      自体は作り直さない（TV・WEBピックと同じ作法） */
@@ -5503,7 +5534,7 @@ button.ptag:hover{border-color:var(--c-red);}
       renderList();
     });
   });
-  /* パネル内のチェック：複数選択可。グループ内OR・番組名と共演者は
+  /* パネル内のチェック：複数選択可。グループ内OR・番組名と出演者は
      ANDで効く（renderList→matchingIds 側で判定）。行のハイライトと
      ボタンのバッジだけその場で更新し、パネル自体は作り直さない */
   if (tvPickList) tvPickList.addEventListener("change", function(ev){
