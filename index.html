@@ -1401,7 +1401,12 @@ button.cal-ym .cal-ym-caret{color:var(--c-red);}
 .detail-hero h2{font-size:18px;color:var(--c-ink);margin:6px 0 4px;}
 .detail-hero .place{font-size:10.5px;color:rgba(36,26,28,.7);}
 .detail-body{padding:6px var(--card-inset) 16px;}
-.detail-body h3{font-size:13px;color:var(--c-ink);border-left:none;padding-left:0;margin:16px 0 6px;}
+/* 詳細の見出し（動画／アーカイブ／公式ポスト）は書体・色・太さを統一する
+   （2026-12-27：「動画」だけ色・フォントが違って見える件への対処）。
+   h3 の既定太字（700）のままだと Kiwi Maru の実ウェイト上限（500）を
+   超え、疑似ボールドなし（font-synthesis-weight:none）のため文字に
+   よって別フォントへ落ちて見える。実在する 500 を明示して揃える。 */
+.detail-body h3{font-family:var(--font-main);font-weight:500;font-size:13px;color:var(--c-ink);border-left:none;padding-left:0;margin:16px 0 6px;}
 .detail-body p,.detail-body li{font-size:12px;line-height:1.8;color:var(--c-ink);}
 .kv{font-size:12px;}
 .kv dt{color:rgba(36,26,28,.62);}
@@ -2128,11 +2133,25 @@ button.ptag:hover{border-color:var(--c-red);}
   var CAT_ICONS = { tv:"📺", mag:"📕", genba:"📍", sns:"📱", blog:"📝", goods:"🛍️", task:"✅" };
   /* カード・詳細のカテゴリチップは英語表記（データの catLabel は不変）。
      ラジオ（cat:"sns"・stype:"radio"）は独立カテゴリ RADIO として出す。
-     Island TV（cat:"sns"・stype:"islandtv"）はカード・詳細のチップを
-     「🏝️ Island TV」にする（カテゴリとしては WEB の中のチップ）。 */
+     WEB（cat:"sns"・ラジオ以外）は「📱 WEB」チップを出さず、代わりに
+     プラットフォーム名のチップにする（2026-12-27 ユーザー指示。
+     Island TV で既にそうしていた方式を WEB 全体へ広げたもの）：
+     wplat から WEB_PLAT_LABELS の表記（YouTube／ストリーミング／
+     TikTok／Instagram／Island TV／FC／OTHER）を出し、絵文字は
+     Island TV の「🏝️」だけを残して他プラットフォームには付けない。
+     wplat が無い WEB エントリだけ従来どおり「📱 WEB」にする。
+     カテゴリ欄の「📱 WEB」ボタンと月カレンダーのカテゴリ印は
+     カテゴリ表示なので変更しない。 */
   var CAT_LABELS_EN = { tv:"TV", mag:"MAGAZINE", genba:"EVENT", sns:"WEB", blog:"BLOG", goods:"GOODS", task:"TASK" };
+  /* WEBのプラットフォームチップ表記（プラットフォーム絞り込みチップと
+     同じ文言。WEB_PLATFORMS と同内容だが、tagHTML が定義位置に
+     依存せず使えるよう、チップ専用にここにも置く） */
+  var WEB_PLAT_LABELS = {
+    youtube: "YouTube", streaming: "ストリーミング", tiktok: "TikTok",
+    instagram: "Instagram", islandtv: "Island TV", fc: "FC", other: "OTHER"
+  };
   /* YouTube（stype:"youtube"）の区分チップ（2026-12-26 ユーザー指示）：
-     📱WEBタグの横に、データの区分ラベル（wsub）から作ったチップを出す。
+     プラットフォームチップ（YouTube）の横に、データの区分ラベル（wsub）から作ったチップを出す。
      HiHi Jets・KEY TO LIT の区分はグループ名部分が不要で、（ ）の中身
      だけを出す（（提供）・（MV）・（Perf）・（short）・（合同）・
      （生配信））。（ ）のない無印は「（通常回）」チップを出す
@@ -2162,9 +2181,13 @@ button.ptag:hover{border-color:var(--c-red);}
     if (e.cat){
       var isRadio = (e.cat === "sns" && e.stype === "radio");
       var isIstv = (e.cat === "sns" && e.stype === "islandtv");
-      var ic = isRadio ? "📻" : (isIstv ? "🏝️" : (CAT_ICONS[e.cat] || "✨"));
-      var lb = isRadio ? "RADIO" : (isIstv ? "Island TV" : (CAT_LABELS_EN[e.cat] || e.catLabel));
-      s = '<span class="tag '+e.cat+'">'+ic+' '+esc(lb)+'</span>';
+      /* WEB（ラジオ以外）はプラットフォーム名チップに差し替える。
+         Island TV は従来どおり「🏝️ Island TV」。それ以外の
+         プラットフォームは絵文字なしの名前だけにする */
+      var platLb = (!isRadio && e.cat === "sns" && e.wplat) ? (WEB_PLAT_LABELS[e.wplat] || null) : null;
+      var ic = isRadio ? "📻" : (isIstv ? "🏝️" : (platLb ? "" : (CAT_ICONS[e.cat] || "✨")));
+      var lb = isRadio ? "RADIO" : (isIstv ? "Island TV" : (platLb || CAT_LABELS_EN[e.cat] || e.catLabel));
+      s = '<span class="tag '+e.cat+'">'+(ic ? ic+' ' : '')+esc(lb)+'</span>';
     }
     s += ytChipHTML(e);
     if (e.live) s += '<span class="live-label">生放送✨</span>';
@@ -2347,7 +2370,7 @@ button.ptag:hover{border-color:var(--c-red);}
     instagram: "Instagram", islandtv: "Island TV", fc: "FC", other: "OTHER"
   };
   var WEB_AXES = {
-    youtube: ["HiHi Jets（通常回）", "KEY TO LIT（通常回）", "KEY TO LIT（MV）", "KEY TO LIT（Perf）", "KEY TO LIT（short）", "KEY TO LIT（提供）",
+    youtube: ["KEY TO LIT（通常回）", "KEY TO LIT（MV）", "KEY TO LIT（Perf）", "KEY TO LIT（short）", "KEY TO LIT（提供）", "HiHi Jets（通常回）",
       "HiHi Jets（MV）", "HiHi Jets（Perf）", "HiHi Jets（short）", "HiHi Jets（提供）", "HiHi Jets（合同）",
       "放課後ゲーミング倶楽部", "よにのちゃんねる", "+81 DANCE STUDIO", "生配信", "ほか"],
     streaming: ["Star Song Special", "Prime Video", "Netflix", "ABEMA", "SPOOX", "TBSチャンネル1"],
