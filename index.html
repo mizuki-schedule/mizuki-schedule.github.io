@@ -3227,9 +3227,9 @@ button.ptag:hover{border-color:var(--c-red);}
      ソロ／レポのみの項目チップも一覧に出す。 */
 
   /* 雑誌カードの表記（1行構成）：
-     出演者（form）と概要（meta）を「{出演者}　／　{概要}」と
-     1行にまとめて表示する（区切りは全角スペース＋／＋全角スペース）。
-     表紙の号（isCover）は「表紙：{form}　／　{meta}」。
+     出演者（form）と概要（meta）を「{出演者} ／ {概要}」と
+     1行にまとめて表示する（区切りは他カテゴリと共通の「 ／ 」）。
+     表紙の号（isCover）は「表紙：{form} ／ {meta}」。
        form 自体に「表紙：」等の接頭辞が付いている既存データは
        接頭辞を取り除いてから付け直し、二重表記にしない。
      meta が空の号は出演者のみ（「／」も付けない）。
@@ -3286,7 +3286,7 @@ button.ptag:hover{border-color:var(--c-red);}
       if (l1) parts.push(escBi(l1));
       var s = magSummary(e);
       if (s) parts.push(escBi(s));
-      return parts.join("　／　");
+      return parts.join(" ／ ");
     }
     if (e.cat === "blog"){
       var bparts = [];
@@ -3301,18 +3301,19 @@ button.ptag:hover{border-color:var(--c-red);}
     return t ? escBi(t) : "";
   }
 
-  /* 一覧の補足行（雑誌以外）：
-     TV＝放送局　出演者（form）の順に並べる。meta は form と重複しない
-     追加情報のときだけ後ろに足す。
-     ラジオ＝TV と同じ並び（放送局　出演者）。meta が「ラジオ」だけの
-     回は付けず、実のある meta は後ろに足す。
-     グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
-     YouTube（stype youtube／shorts）は place ／ 出演者（form）。内容（meta）は
+  /* 一覧の補足行（雑誌以外）：並び統一（2026-12-27 ユーザー指示・案A＋
+     「／」つなぎ）。全カテゴリ共通で「場所 ／ 出演者（form）／ 内容
+     （meta）」の順に「 ／ 」でつなぎ、空の要素は省く（改行つなぎは
+     廃止し「／」に統一）。内容は出演者や場所と重複するものは出さない。
+     ラジオは meta が汎用ラベル「ラジオ」だけの回は付けない。
+     グッズ・タスクは place のみ（内容は一覧に出さず、詳細ページでのみ表示）。
+     YouTube（stype youtube／shorts）は place ／ 出演者。内容（meta）は
      一覧には出さず、詳細ページでのみ表示する（2026-12-26 ユーザー指示）。
-     TikTok（stype tiktok）は place の後ろに改行して出演者（form＝人の
-     羅列）を出す。内容（meta）はタイトルと重複する回が大半なので
-     一覧には出さず、詳細ページでのみ表示する（2026-12-27 ユーザー指示）。
-     その他のカテゴリは従来どおり place ／ meta。 */
+     TikTok（stype tiktok）も place ／ 出演者（form＝人の羅列）。内容
+     （meta）はタイトルと重複する回が大半なので一覧には出さず、詳細
+     ページでのみ表示する。出演者が無い回は place ／ meta にする。
+     EVENT（genba）とその他のWEBは、従来 place ／ meta だけだったものに
+     出演者を足して「場所 ／ 出演者 ／ 内容」にする。 */
   function listMetaLine(e){
     var f = e.form || "", m = e.meta || "";
     if (e.cat === "tv"){
@@ -3321,7 +3322,7 @@ button.ptag:hover{border-color:var(--c-red);}
         if (extra === perf) extra = "";
         else if (extra.indexOf(perf) === 0){ perf = extra; extra = ""; }
       }
-      var head = [e.place, perf].filter(function(s){ return s; }).join("　");
+      var head = [e.place, perf].filter(function(s){ return s; }).join(" ／ ");
       if (extra) return head ? head + " ／ " + extra : extra;
       return head;
     }
@@ -3336,10 +3337,11 @@ button.ptag:hover{border-color:var(--c-red);}
     if (e.cat === "task" || e.cat === "goods"){
       return e.place || "";
     }
-    /* Island TV（stype islandtv）は「出てる人（form）／ 本文」の並び。
-       本文中の「出演: …」（出演者リスト）は出てる人と重複するため
+    /* Island TV（stype islandtv）は「出演者（form）／ 内容」の並び
+       （場所はプラットフォームチップと重複するためカードでは出さない）。
+       本文中の「出演: …」（出演者リスト）は出演者と重複するため
        カードでは出さない（詳細では全文を出す）。本文が無い回は
-       出てる人だけ、両方無い回は補足行なし。 */
+       出演者だけ、両方無い回は補足行なし。 */
     if (e.cat === "sns" && e.stype === "islandtv"){
       var im = m;
       var ci = im.indexOf("出演:");
@@ -3347,42 +3349,43 @@ button.ptag:hover{border-color:var(--c-red);}
       return [f, im].filter(function(s){ return s; }).join(" ／ ");
     }
     /* ラジオ（stype radio）は TV と同じ並びで
-       「放送局　出演者（form）」を出し、meta が汎用ラベル
-       「ラジオ」だけの回は付けない。実のある meta は「 ／ 」で
-       1文に繋げず、局名＋出演者の行の後ろに改行で足し、項目ごとに
-       行を分ける（meta 内部も項目ごとに改行で区切る。
-       『らじらー！サタデー』『HiHi Jetsのラジオだじぇっつ！』共通）。
+       「場所 ／ 出演者（form）／ 内容（meta）」を出し、meta が汎用
+       ラベル「ラジオ」だけの回は付けない。改行つなぎは廃止し、
+       他カテゴリと同じ「 ／ 」つなぎに統一する（2026-12-27）。
        対象は全ラジオ回で、『らじらー！サタデー』（NHKラジオ第1）と
        『HiHi Jetsのラジオだじぇっつ！』（エフエム山陰・JFN系列）も
-       カード上で「局名　その回の出演者」が分かるようにする
-       （例：NHKラジオ第1　井上瑞稀・作間龍斗・髙橋優斗）。 */
+       カード上で「局名 ／ その回の出演者」が分かるようにする
+       （例：NHKラジオ第1 ／ 井上瑞稀・作間龍斗・髙橋優斗）。 */
     if (e.stype === "radio"){
       var rperf = f, rextra = (m === "ラジオ") ? "" : m;
       if (rperf && rextra && rextra === rperf) rextra = "";
-      var rhead = [e.place, rperf].filter(function(s){ return s; }).join("　");
-      if (rextra) return rhead ? rhead + "\n" + rextra : rextra;
+      var rhead = [e.place, rperf].filter(function(s){ return s; }).join(" ／ ");
+      if (rextra) return rhead ? rhead + " ／ " + rextra : rextra;
       return rhead;
     }
-    /* YouTube（stype youtube／shorts）は「YouTube（チャンネル名）／ 出演者
-       （form）」の並び。内容（meta＝公式ポスト本文）は一覧カードには
-       出さない（詳細ページでは「内容」＋「出演者」で両方出す）。
+    /* YouTube（stype youtube／shorts）は「場所 ／ 出演者（form）」の
+       並び。内容（meta＝公式ポスト本文）は一覧カードには出さない
+       （詳細ページでは「出演者」→「内容」で両方出す）。
        出演者が place と同じ回は place のみにする */
     if (isYtEntry(e)){
       if (f && f !== e.place) return [e.place, f].filter(function(s){ return s; }).join(" ／ ");
       return e.place || f;
     }
-    /* TikTok（stype tiktok）は「TikTok（アカウント名）」の行の後ろに
-       改行して出演者（form＝人の羅列）を出す（2026-12-27 ユーザー
-       指示：改行して出演者を書きたい、人の羅列でいい）。内容（meta）は
-       タイトルと重複する回が大半なので一覧カードには出さない
-       （詳細ページでは「内容」＋「出演者」で両方出す）。
-       出演者が無い回は従来どおり place ／ meta にする。
-       改行は .e-meta の white-space:pre-line で効く（ラジオと同じ方式） */
+    /* TikTok（stype tiktok）は「場所 ／ 出演者（form＝人の羅列）」の
+       並び（2026-12-27 の改行つなぎは、同日の並び統一で「／」つなぎに
+       変更）。内容（meta）はタイトルと重複する回が大半なので一覧
+       カードには出さない（詳細ページでは「出演者」→「内容」で両方出す）。
+       出演者が無い回は従来どおり place ／ meta にする。 */
     if (e.stype === "tiktok"){
-      if (f && f !== e.place) return e.place ? e.place + "\n" + f : f;
+      if (f && f !== e.place) return [e.place, f].filter(function(s){ return s; }).join(" ／ ");
       return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
     }
-    return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
+    /* その他（EVENT・ストリーミング・Instagram・FC・OTHER 等）は
+       「場所 ／ 出演者 ／ 内容」。内容が出演者・場所と同文のものは
+       重複になるので出さない。空の要素は省く。 */
+    var gextra = m;
+    if (gextra && (gextra === f || gextra === e.place)) gextra = "";
+    return [e.place, f, gextra].filter(function(s){ return s; }).join(" ／ ");
   }
 
   /* FCコンテンツの配信終了（締め切り）カード：
@@ -4642,10 +4645,12 @@ button.ptag:hover{border-color:var(--c-red);}
         + '<a href="'+e.radikoUrl+'" target="_blank" rel="noopener">radikoで聴く</a>'
         + '<span class="tver-end">'+esc(radikoEndLabel(e))+'</span></p>';
     }
-    /* グッズ・タスクの補足（meta）は一覧に出さず、詳細ページでのみ表示する。
-       ブログは meta がコラム名（タイトルは『猛読法蓮草』／『超猛読法蓮草』）なので、
-       「コラム」行として色付きピルで表示し、タイトルと合わせて読めるようにする */
-    var metaHtml = ((e.cat === "task" || e.cat === "goods") && e.meta) ? '<dt>補足</dt><dd class="meta-pre">'+escBi(e.meta)+'</dd>' : "";
+    /* 付随情報：ブログは meta がコラム名（タイトルは『猛読法蓮草』／
+       『超猛読法蓮草』）なので、「コラム」行として色付きピルで表示し、
+       タイトルと合わせて読めるようにする（統一ルールでも付随情報として
+       今のまま残す）。グッズ・タスクの meta（旧「補足」）は下の
+       「内容」行に統合したので、ここでは出さない */
+    var metaHtml = "";
     if (e.cat === "blog" && (e.meta || e.img || e.selfie)){
       var dparts = [];
       var dcol = blogColHTML(e);
@@ -4669,24 +4674,46 @@ button.ptag:hover{border-color:var(--c-red);}
        コンテンツ（動画／アーカイブ）を持たないエントリでは
        従来どおり公式ポストのみが表示される。 */
     var mediaHtml = videoHtml + archiveHtml + postHtml;
-    /* Island TV の詳細は「日時／出てる人／本文」の3項目のみ
-       （場所の行は出さない。本文は出演者リストを含む全文） */
+    /* Island TV の詳細は場所の行を出さない（本文は出演者リストを含む
+       全文を「内容」に出す） */
     var isIstvDetail = (e.cat === "sns" && e.stype === "islandtv");
-    /* YouTube の詳細は「内容」に meta（公式ポスト本文）を出し、
-       その下に「出演者」行を新設して form を出す（2026-12-26）。
-       ショート動画（stype:"shorts"）も YouTube と同じ扱いにする
-       （2026-12-27。チップ判定の isYtEntry と揃える）。
-       TikTok も同じルールにする（2026-12-27 ユーザー指示：
-       内容欄に人が入っているが人は出演者）。それ以外のエントリは
-       従来どおり form を「内容」として出す。
-       meta が空の回は Island TV と同じく「―」で示す */
-    var isYtDetail = isYtEntry(e);
-    var isTtDetail = (e.stype === "tiktok");
-    var formRowHtml = isIstvDetail
-      ? '<dt>出てる人</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>' + '<dt>本文</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>'
-      : (isYtDetail || isTtDetail)
-      ? '<dt>内容</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>' + '<dt>出演者</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>'
-      : '<dt>内容</dt><dd>'+escBi(e.form)+'</dd>';
+    /* 詳細の並び統一（2026-12-27 ユーザー指示・案A）：全カテゴリ共通で
+       「日時 → 出演者 → 内容 → 付随情報」の順にし、ラベルも揃える
+       （旧「出てる人」は「出演者」、旧「本文」「補足」は「内容」）。
+       出演者は form、内容は meta。空欄の行は「―」で埋めず行ごと省く。
+       これまで詳細に概要が出ていなかった TV／RADIO／MAGAZINE／EVENT／
+       その他のWEBにも「内容」行を出す。内容が空になるものは出さない：
+       meta が出演者（form）や場所（place）と同文のもの、ラジオの
+       汎用ラベル「ラジオ」だけのもの、雑誌で magSummary が落とすもの
+       （出演・表紙情報そのもの）。
+       例外：ブログの form は「公式ブログ」で出演者ではないため出演者行は
+       出さず、meta はコラム名なので内容行も出さない（コラム行＝付随情報
+       として出す）。タスクの form は申込方法などの案内文で出演者では
+       ないため「内容」として出し、meta も内容に続ける。グッズは
+       form＝出演者、meta＝内容で通常どおり。 */
+    var performerText = "";
+    var contentText = "";
+    if (e.cat === "blog"){
+      /* 出演者行・内容行とも出さない（上記コメント参照） */
+    } else if (e.cat === "task"){
+      var tparts = [];
+      if (e.form) tparts.push(e.form);
+      if (e.meta && e.meta !== e.form) tparts.push(e.meta);
+      contentText = tparts.join("\n");
+    } else {
+      performerText = e.form || "";
+      if (e.cat === "mag"){
+        contentText = magSummary(e);
+      } else {
+        var dm = e.meta || "";
+        if (dm === "ラジオ") dm = "";
+        if (dm && (dm === e.form || dm === e.place)) dm = "";
+        contentText = dm;
+      }
+    }
+    var formRowHtml = "";
+    if (performerText) formRowHtml += '<dt>出演者</dt><dd>'+escBi(performerText)+'</dd>';
+    if (contentText) formRowHtml += '<dt>内容</dt><dd class="meta-pre">'+escBi(contentText)+'</dd>';
     detailCard.innerHTML =
       '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+'">'
       + '<div class="e-top"><span class="e-time">'+esc(dtLabel)+'</span>'
