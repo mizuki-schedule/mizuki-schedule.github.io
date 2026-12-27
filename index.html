@@ -453,6 +453,10 @@
      スマホ幅でも見切れないようにする。 */
   .video-frame{display:block;width:100%;max-width:550px;height:auto;aspect-ratio:16/9;margin:0 auto;border:0;}
   .video-frame-shorts{max-width:340px;aspect-ratio:9/16;}
+  /* 詳細ページ「動画」セクションの TikTok 埋め込みプレーヤー。
+     公式ポスト埋め込み（.post-frame-tt）と同じ寸法（最大幅400px・
+     高さ680px）で、縦長動画がスマホ幅でも見切れないようにする。 */
+  .video-frame-tt{max-width:400px;height:680px;aspect-ratio:auto;}
   .video-open{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:4px 0 14px;}
   .post-card{border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;padding:16px;}
   .post-card .post-label{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.05em;}
@@ -4527,15 +4531,23 @@ button.ptag:hover{border-color:var(--c-red);}
     var fd = fmtDay(e.date);
     /* 期間エントリは開始日＋時刻ではなく期間そのものを日時表示にする */
     var dtLabel = e.dateEnd ? periodLabel(e) : fd.m+'月'+fd.d+'日（'+e.dow+'） '+e.time;
-    /* 「動画」セクション：video フィールドの YouTube URL から動画IDを
+    /* 「動画」セクション：video フィールドの URL から動画IDを
        取り出せれば埋め込みプレーヤーで表示する（公式ポストとは排他に
-       せず両方出す）。youtu.be / watch?v= / shorts/ / live/ /
-       m.youtube.com のどの形式でも対応し、IDが取れない場合（チャンネル
-       URL・タイトル未定枠など）だけ従来のリンク表示にフォールバック。 */
+       せず両方出す）。YouTube は youtu.be / watch?v= / shorts/ / live/ /
+       m.youtube.com のどの形式でも対応し、TikTok は /video/{id} 形式を
+       公式埋め込み（embed/v2）の iframe で表示する（2026-12-27
+       ユーザー指示：TikTok はリンクではなく全て埋め込み式にする）。
+       IDが取れない場合（チャンネルURL・タイトル未定枠など）だけ
+       従来のリンク表示にフォールバック。 */
     var videoHtml = "";
     if (e.video){
       var vym = /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(e.video);
-      if (vym){
+      var tvm = e.video.indexOf("tiktok.com/") !== -1 ? /video\/(\d+)/.exec(e.video) : null;
+      if (tvm){
+        videoHtml = '<h3>動画</h3>'
+          + '<iframe class="video-frame video-frame-tt" data-tt="1" src="https://www.tiktok.com/embed/v2/'+tvm[1]+'" title="TikTok動画" loading="lazy" allowfullscreen></iframe>'
+          + '<p class="video-open"><a href="'+e.video+'" target="_blank" rel="noopener">TikTokで開く</a></p>';
+      } else if (vym){
         var isShorts = e.video.indexOf("/shorts/") !== -1;
         videoHtml = '<h3>動画</h3>'
           + '<iframe class="video-frame'+(isShorts ? ' video-frame-shorts' : '')+'" src="https://www.youtube.com/embed/'+vym[1]+'" title="YouTube動画" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
@@ -4547,12 +4559,18 @@ button.ptag:hover{border-color:var(--c-red);}
     }
     /* 「アーカイブ」セクション：archive フィールドがある場合だけ出す。
        YouTube のURLなら video と同じ形式でプレーヤーを埋め込み
-       「YouTubeで開く」リンクを付け、それ以外のURLなら
+       「YouTubeで開く」リンクを付け、TikTok のURLなら公式埋め込み
+       （embed/v2）で表示し、それ以外のURLなら
        「アーカイブを見る」リンクを表示する。 */
     var archiveHtml = "";
     if (e.archive){
       var aym = /(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/.exec(e.archive);
-      if (aym){
+      var atm = e.archive.indexOf("tiktok.com/") !== -1 ? /video\/(\d+)/.exec(e.archive) : null;
+      if (atm){
+        archiveHtml = '<h3>アーカイブ</h3>'
+          + '<iframe class="video-frame video-frame-tt" data-tt="1" src="https://www.tiktok.com/embed/v2/'+atm[1]+'" title="アーカイブ動画" loading="lazy" allowfullscreen></iframe>'
+          + '<p class="video-open"><a href="'+e.archive+'" target="_blank" rel="noopener">TikTokで開く</a></p>';
+      } else if (aym){
         var aIsShorts = e.archive.indexOf("/shorts/") !== -1;
         archiveHtml = '<h3>アーカイブ</h3>'
           + '<iframe class="video-frame'+(aIsShorts ? ' video-frame-shorts' : '')+'" src="https://www.youtube.com/embed/'+aym[1]+'" title="アーカイブ動画" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
@@ -4616,11 +4634,15 @@ button.ptag:hover{border-color:var(--c-red);}
     var isIstvDetail = (e.cat === "sns" && e.stype === "islandtv");
     /* YouTube の詳細は「内容」に meta（公式ポスト本文）を出し、
        その下に「出演者」行を新設して form を出す（2026-12-26）。
+       TikTok も同じルールにする（2026-12-27 ユーザー指示：
+       内容欄に人が入っているが人は出演者）。それ以外のエントリは
+       従来どおり form を「内容」として出す。
        meta が空の回は Island TV と同じく「―」で示す */
     var isYtDetail = (e.stype === "youtube");
+    var isTtDetail = (e.stype === "tiktok");
     var formRowHtml = isIstvDetail
       ? '<dt>出てる人</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>' + '<dt>本文</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>'
-      : isYtDetail
+      : (isYtDetail || isTtDetail)
       ? '<dt>内容</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>' + '<dt>出演者</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>'
       : '<dt>内容</dt><dd>'+escBi(e.form)+'</dd>';
     detailCard.innerHTML =
