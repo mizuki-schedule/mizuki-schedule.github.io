@@ -3390,7 +3390,19 @@ button.ptag:hover{border-color:var(--c-red);}
       if (f && f !== e.place) return [e.place, f].filter(function(s){ return s; }).join(" ／ ");
       return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
     }
-    /* その他（EVENT・ストリーミング・Instagram・FC・OTHER 等）は
+    /* Instagram（stype instagram／wplat instagram のインライ含む）は
+       「場所 ／ 出演者 ／ 内容」。内容（meta）は投稿キャプションそのもの
+       で、タイトルと完全一致する回が大半（meta のある回は実データ上
+       すべてタイトルと同文）なので、タイトルと同文の内容は重複として
+       出さない（2026-12-27 ユーザー指示）。タイトルと異なる内容
+       （インライの補足など）は従来どおり出す。 */
+    if (e.stype === "instagram" || e.wplat === "instagram"){
+      var iextra = m;
+      if (iextra && iextra.trim() === (e.title || "").trim()) iextra = "";
+      if (iextra && (iextra === f || iextra === e.place)) iextra = "";
+      return [e.place, f, iextra].filter(function(s){ return s; }).join(" ／ ");
+    }
+    /* その他（EVENT・ストリーミング・FC・OTHER 等）は
        「場所 ／ 出演者 ／ 内容」。内容が出演者・場所と同文のものは
        重複になるので出さない。空の要素は省く。 */
     var gextra = m;
@@ -4676,7 +4688,12 @@ button.ptag:hover{border-color:var(--c-red);}
     var ebookHtml = e.ebook ? '<p class="ebook-note">'+esc(e.ebook)+'</p>' : "";
     var postHtml = "";
     if (e.posts && e.posts.length){
-      postHtml = '<h3>公式ポスト</h3>' + e.posts.map(postEmbedHTML).join("");
+      /* Instagram のものは「ポスト」ではなく「投稿」と呼ぶ
+         （2026-12-27 ユーザー指摘：詳細ページ内もポストではない）。
+         埋め込みが全て Instagram のときだけ見出しを「公式投稿」にし、
+         X 等を含む場合は従来どおり「公式ポスト」にする。 */
+      var allIg = e.posts.every(function(p){ return (p.url || "").indexOf("instagram.com/") !== -1; });
+      postHtml = '<h3>' + (allIg ? '公式投稿' : '公式ポスト') + '</h3>' + e.posts.map(postEmbedHTML).join("");
     }
     /* 詳細は全エントリ共通で「当該コンテンツ→公式ポスト」の順にする
        （2026-12-27 ユーザー指示でルール化。当初は YouTube／Instagram／
@@ -4720,6 +4737,10 @@ button.ptag:hover{border-color:var(--c-red);}
         var dm = e.meta || "";
         if (dm === "ラジオ") dm = "";
         if (dm && (dm === e.form || dm === e.place)) dm = "";
+        /* Instagram は内容（meta）がタイトルと同文の回が大半なので、
+           タイトルと同文なら「内容」行ごと省く（一覧と同じ重複対策、
+           2026-12-27 ユーザー指示）。タイトルと異なる内容は出す。 */
+        if (dm && (e.stype === "instagram" || e.wplat === "instagram") && dm.trim() === (e.title || "").trim()) dm = "";
         contentText = dm;
       }
     }
