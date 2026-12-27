@@ -2142,7 +2142,8 @@ button.ptag:hover{border-color:var(--c-red);}
      Island TV で既にそうしていた方式を WEB 全体へ広げたもの）：
      wplat から WEB_PLAT_LABELS の表記（YouTube／ストリーミング／
      TikTok／Instagram／Island TV／FC／OTHER）を出し、絵文字は
-     Island TV の「🏝️」だけを残して他プラットフォームには付けない。
+     WEB_PLAT_ICONS の対応表で全プラットフォームに付ける
+     （2026-12-27 ユーザー指示。当初は Island TV の「🏝️」だけだった）。
      wplat が無い WEB エントリだけ従来どおり「📱 WEB」にする。
      カテゴリ欄の「📱 WEB」ボタンと月カレンダーのカテゴリ印は
      カテゴリ表示なので変更しない。 */
@@ -2154,29 +2155,39 @@ button.ptag:hover{border-color:var(--c-red);}
     youtube: "YouTube", streaming: "ストリーミング", tiktok: "TikTok",
     instagram: "Instagram", islandtv: "Island TV", fc: "FC", other: "OTHER"
   };
-  /* YouTube（stype:"youtube"）の区分チップ（2026-12-26 ユーザー指示）：
-     プラットフォームチップ（YouTube）の横に、データの区分ラベル（wsub）から作ったチップを出す。
-     HiHi Jets・KEY TO LIT の区分はグループ名部分が不要で、（ ）の中身
-     だけを出す（（提供）・（MV）・（Perf）・（short）・（合同）・
-     （生配信））。（ ）のない無印は「（通常回）」チップを出す
+  /* プラットフォームチップの絵文字（2026-12-27 ユーザー指示：
+     Island TV の「🏝️」に合わせて他のプラットフォームにも付ける）。
+     カード・詳細のプラットフォームチップ（tagHTML）だけが対象で、
+     カテゴリ欄のプラットフォーム絞り込みチップには付けない。 */
+  var WEB_PLAT_ICONS = {
+    youtube: "▶️", streaming: "📺", tiktok: "🎵",
+    instagram: "📸", islandtv: "🏝️", fc: "💌", other: "🔗"
+  };
+  /* YouTube（stype:"youtube"）と TikTok（stype:"tiktok"）の区分チップ
+     （2026-12-26 ユーザー指示、2026-12-27 括弧なしの文字だけに変更）：
+     プラットフォームチップ（YouTube／TikTok）の横に、データの区分ラベル（wsub）から作ったチップを出す。
+     HiHi Jets・KEY TO LIT の区分はグループ名部分と（ ）が不要で、中身
+     だけを出す（提供・MV・Perf・short・合同・生配信）。
+     （ ）のない無印は「通常回」チップを出す
      （プルダウンの内訳候補は「HiHi Jets（通常回）」と
      「KEY TO LIT（通常回）」の2項目に分ける。
      WEB_AXES／webSubMatch 側の注記参照）。
      他チャンネルの動画は wsub 自体がチャンネル名
      （+81 DANCE STUDIO／放課後ゲーミング倶楽部／よにのちゃんねる等）
      なので、そのままチャンネル名チップになる。wsub が複数ある回は
-     変換後の表記で重複を除いて並べる。YouTube 以外のエントリには
-     出さない。一覧カード・詳細のどちらも tagHTML 経由で同じ位置に
-     出る。
+     変換後の表記で重複を除いて並べる。YouTube と TikTok 以外の
+     エントリには出さない（TikTok の wsub は KEY TO LIT→通常回、
+     ジュニアはチャンネル名扱いでそのまま表示）。一覧カード・詳細の
+     どちらも tagHTML 経由で同じ位置に出る。
      ショート動画のエントリは stype:"shorts" で登録されているものが
      あり（wplat は youtube、wsub は「KEY TO LIT（short）」）、
      これも YouTube の区分チップ対象にする（2026-12-27 ユーザー指摘：
-     追加した YouTube ショートに（short）チップが付いていなかった）。
+     追加した YouTube ショートに short チップが付いていなかった）。
      内訳フィルタ・件数は wsub ベースなので元々対象に入っており、
      チップ等の表示判定だけが stype:"youtube" に限られていた。 */
   function ytChipLabel(s){
-    if (s === "HiHi Jets" || s === "KEY TO LIT") return "（通常回）";
-    var m = /^(?:HiHi Jets|KEY TO LIT)(（.+）)$/.exec(s);
+    if (s === "HiHi Jets" || s === "KEY TO LIT") return "通常回";
+    var m = /^(?:HiHi Jets|KEY TO LIT)（(.+)）$/.exec(s);
     return m ? m[1] : s;
   }
   /* YouTube 本体とショート動画（stype:"shorts"）のどちらも YouTube 扱いにする判定 */
@@ -2184,9 +2195,14 @@ button.ptag:hover{border-color:var(--c-red);}
     return !!e && (e.stype === "youtube" || e.stype === "shorts");
   }
   function ytChipHTML(e){
-    if (!isYtEntry(e)) return "";
+    /* 対象は YouTube（ショート含む）と TikTok（2026-12-27 ユーザー指示
+       「文字だけのチップに変えて」：区分チップは括弧なしの文字だけで出す。
+       ytChipLabel が（ ）を外した表記を返すので、ここでは除外しない。
+       内訳プルダウンの絞り込み・件数は wsub ベースのまま変更しない。 */
+    if (!isYtEntry(e) && !(e && e.stype === "tiktok")) return "";
     var seen = {};
     return (e.wsub || []).map(ytChipLabel)
+      .filter(function(s){ return !!s; })
       .filter(function(s){ return s && !seen[s] && (seen[s] = true); })
       .map(function(s){ return '<span class="yt-chip">'+esc(s)+'</span>'; }).join("");
   }
@@ -2196,10 +2212,10 @@ button.ptag:hover{border-color:var(--c-red);}
       var isRadio = (e.cat === "sns" && e.stype === "radio");
       var isIstv = (e.cat === "sns" && e.stype === "islandtv");
       /* WEB（ラジオ以外）はプラットフォーム名チップに差し替える。
-         Island TV は従来どおり「🏝️ Island TV」。それ以外の
-         プラットフォームは絵文字なしの名前だけにする */
+         絵文字は WEB_PLAT_ICONS の対応表で付ける（Island TV は
+         従来どおり「🏝️ Island TV」） */
       var platLb = (!isRadio && e.cat === "sns" && e.wplat) ? (WEB_PLAT_LABELS[e.wplat] || null) : null;
-      var ic = isRadio ? "📻" : (isIstv ? "🏝️" : (platLb ? "" : (CAT_ICONS[e.cat] || "✨")));
+      var ic = isRadio ? "📻" : (isIstv ? "🏝️" : (platLb ? (WEB_PLAT_ICONS[e.wplat] || "") : (CAT_ICONS[e.cat] || "✨")));
       var lb = isRadio ? "RADIO" : (isIstv ? "Island TV" : (platLb || CAT_LABELS_EN[e.cat] || e.catLabel));
       s = '<span class="tag '+e.cat+'">'+(ic ? ic+' ' : '')+esc(lb)+'</span>';
     }
