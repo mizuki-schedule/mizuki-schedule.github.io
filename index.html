@@ -2175,9 +2175,10 @@ button.ptag:hover{border-color:var(--c-red);}
      他チャンネルの動画は wsub 自体がチャンネル名
      （+81 DANCE STUDIO／放課後ゲーミング倶楽部／よにのちゃんねる等）
      なので、そのままチャンネル名チップになる。wsub が複数ある回は
-     変換後の表記で重複を除いて並べる。YouTube と TikTok 以外の
-     エントリには出さない（TikTok の wsub は KEY TO LIT→通常回、
-     ジュニアはチャンネル名扱いでそのまま表示）。一覧カード・詳細の
+     変換後の表記で重複を除いて並べる。YouTube 以外の
+     エントリには出さない。TikTok は区分チップを出さず、生配信の
+     ときだけ「生配信」チップを出す（ytChipHTML 側で分岐。
+     2026-12-27 ユーザー指示）。一覧カード・詳細の
      どちらも tagHTML 経由で同じ位置に出る。
      ショート動画のエントリは stype:"shorts" で登録されているものが
      あり（wplat は youtube、wsub は「KEY TO LIT（short）」）、
@@ -2199,7 +2200,16 @@ button.ptag:hover{border-color:var(--c-red);}
        「文字だけのチップに変えて」：区分チップは括弧なしの文字だけで出す。
        ytChipLabel が（ ）を外した表記を返すので、ここでは除外しない。
        内訳プルダウンの絞り込み・件数は wsub ベースのまま変更しない。 */
-    if (!isYtEntry(e) && !(e && e.stype === "tiktok")) return "";
+    if (e && e.stype === "tiktok"){
+      /* TikTok は区分チップを出さない（プラットフォームチップ
+         「🎵 TikTok」だけにする。2026-12-27 ユーザー指示）。
+         例外は生配信のみ：wsub に「生配信」を含むエントリ
+         （例：「KEY TO LIT（生配信）」）には「生配信」チップを出す。
+         YouTube（ショート含む）のチップは一切変更しない。 */
+      var ttLive = (e.wsub || []).some(function(s){ return String(s).indexOf("生配信") !== -1; });
+      return ttLive ? '<span class="yt-chip">生配信</span>' : "";
+    }
+    if (!isYtEntry(e)) return "";
     var seen = {};
     return (e.wsub || []).map(ytChipLabel)
       .filter(function(s){ return !!s; })
