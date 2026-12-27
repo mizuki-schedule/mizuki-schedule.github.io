@@ -2167,14 +2167,24 @@ button.ptag:hover{border-color:var(--c-red);}
      なので、そのままチャンネル名チップになる。wsub が複数ある回は
      変換後の表記で重複を除いて並べる。YouTube 以外のエントリには
      出さない。一覧カード・詳細のどちらも tagHTML 経由で同じ位置に
-     出る。 */
+     出る。
+     ショート動画のエントリは stype:"shorts" で登録されているものが
+     あり（wplat は youtube、wsub は「KEY TO LIT（short）」）、
+     これも YouTube の区分チップ対象にする（2026-12-27 ユーザー指摘：
+     追加した YouTube ショートに（short）チップが付いていなかった）。
+     内訳フィルタ・件数は wsub ベースなので元々対象に入っており、
+     チップ等の表示判定だけが stype:"youtube" に限られていた。 */
   function ytChipLabel(s){
     if (s === "HiHi Jets" || s === "KEY TO LIT") return "（通常回）";
     var m = /^(?:HiHi Jets|KEY TO LIT)(（.+）)$/.exec(s);
     return m ? m[1] : s;
   }
+  /* YouTube 本体とショート動画（stype:"shorts"）のどちらも YouTube 扱いにする判定 */
+  function isYtEntry(e){
+    return !!e && (e.stype === "youtube" || e.stype === "shorts");
+  }
   function ytChipHTML(e){
-    if (!e || e.stype !== "youtube") return "";
+    if (!isYtEntry(e)) return "";
     var seen = {};
     return (e.wsub || []).map(ytChipLabel)
       .filter(function(s){ return s && !seen[s] && (seen[s] = true); })
@@ -3281,8 +3291,11 @@ button.ptag:hover{border-color:var(--c-red);}
      ラジオ＝TV と同じ並び（放送局　出演者）。meta が「ラジオ」だけの
      回は付けず、実のある meta は後ろに足す。
      グッズ・タスクは place のみ（補足 meta は一覧に出さず、詳細ページでのみ表示）。
-     YouTube（stype youtube）は place ／ 出演者（form）。内容（meta）は
+     YouTube（stype youtube／shorts）は place ／ 出演者（form）。内容（meta）は
      一覧には出さず、詳細ページでのみ表示する（2026-12-26 ユーザー指示）。
+     TikTok（stype tiktok）は place の後ろに改行して出演者（form＝人の
+     羅列）を出す。内容（meta）はタイトルと重複する回が大半なので
+     一覧には出さず、詳細ページでのみ表示する（2026-12-27 ユーザー指示）。
      その他のカテゴリは従来どおり place ／ meta。 */
   function listMetaLine(e){
     var f = e.form || "", m = e.meta || "";
@@ -3334,13 +3347,24 @@ button.ptag:hover{border-color:var(--c-red);}
       if (rextra) return rhead ? rhead + "\n" + rextra : rextra;
       return rhead;
     }
-    /* YouTube（stype youtube）は「YouTube（チャンネル名）／ 出演者
+    /* YouTube（stype youtube／shorts）は「YouTube（チャンネル名）／ 出演者
        （form）」の並び。内容（meta＝公式ポスト本文）は一覧カードには
        出さない（詳細ページでは「内容」＋「出演者」で両方出す）。
        出演者が place と同じ回は place のみにする */
-    if (e.stype === "youtube"){
+    if (isYtEntry(e)){
       if (f && f !== e.place) return [e.place, f].filter(function(s){ return s; }).join(" ／ ");
       return e.place || f;
+    }
+    /* TikTok（stype tiktok）は「TikTok（アカウント名）」の行の後ろに
+       改行して出演者（form＝人の羅列）を出す（2026-12-27 ユーザー
+       指示：改行して出演者を書きたい、人の羅列でいい）。内容（meta）は
+       タイトルと重複する回が大半なので一覧カードには出さない
+       （詳細ページでは「内容」＋「出演者」で両方出す）。
+       出演者が無い回は従来どおり place ／ meta にする。
+       改行は .e-meta の white-space:pre-line で効く（ラジオと同じ方式） */
+    if (e.stype === "tiktok"){
+      if (f && f !== e.place) return e.place ? e.place + "\n" + f : f;
+      return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
     }
     return [e.place, e.meta].filter(function(s){ return s; }).join(" ／ ");
   }
@@ -4634,11 +4658,13 @@ button.ptag:hover{border-color:var(--c-red);}
     var isIstvDetail = (e.cat === "sns" && e.stype === "islandtv");
     /* YouTube の詳細は「内容」に meta（公式ポスト本文）を出し、
        その下に「出演者」行を新設して form を出す（2026-12-26）。
+       ショート動画（stype:"shorts"）も YouTube と同じ扱いにする
+       （2026-12-27。チップ判定の isYtEntry と揃える）。
        TikTok も同じルールにする（2026-12-27 ユーザー指示：
        内容欄に人が入っているが人は出演者）。それ以外のエントリは
        従来どおり form を「内容」として出す。
        meta が空の回は Island TV と同じく「―」で示す */
-    var isYtDetail = (e.stype === "youtube");
+    var isYtDetail = isYtEntry(e);
     var isTtDetail = (e.stype === "tiktok");
     var formRowHtml = isIstvDetail
       ? '<dt>出てる人</dt><dd>'+(e.form ? escBi(e.form) : "―")+'</dd>' + '<dt>本文</dt><dd class="meta-pre">'+(e.meta ? escBi(e.meta) : "―")+'</dd>'
