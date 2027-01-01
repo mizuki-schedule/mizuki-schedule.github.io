@@ -1591,6 +1591,36 @@ button.ptag:hover{border-color:var(--c-red);}
 #radioPickFilters button.has-sel,#magPickFilters button.has-sel,#genbaPickFilters button.has-sel,#goodsPickFilters button.has-sel,#blogPickFilters button.has-sel{background:var(--c-red);color:var(--c-white);border-color:var(--c-red);}
 #radioPickFilters button.is-open .tv-pick-caret,#magPickFilters button.is-open .tv-pick-caret,#genbaPickFilters button.is-open .tv-pick-caret,#goodsPickFilters button.is-open .tv-pick-caret,#blogPickFilters button.is-open .tv-pick-caret,
 #radioPickFilters button.has-sel .tv-pick-caret,#magPickFilters button.has-sel .tv-pick-caret,#genbaPickFilters button.has-sel .tv-pick-caret,#goodsPickFilters button.has-sel .tv-pick-caret,#blogPickFilters button.has-sel .tv-pick-caret{color:var(--c-white);}
+</style><style id="cancelled-strike">
+/* 公演中止の表示：notes に「公演中止」を含むエントリだけ、
+   一覧カードと詳細でタイトル・日時に取り消し線を引き、
+   あわせて赤文字の「公演中止」チップを出す。
+   取り消し線は文字色と同じ色で細く（1px）引く（2027-01-01
+   ユーザー指示）。判定は表示側の isCancelled() で行い、
+   データ（data.js）は変更しない。 */
+.entry.is-cancelled .e-time,
+.entry.is-cancelled .e-title,
+.detail-hero.is-cancelled .e-time,
+.detail-hero.is-cancelled h2,
+.detail-card .cancelled-dt{
+  text-decoration-line:line-through;
+  text-decoration-thickness:1px;
+  text-decoration-color:currentColor;
+}
+/* ホバー時も取り消し線を残し、下線と併記する */
+.entry.is-cancelled:hover .e-title{
+  text-decoration-line:underline line-through;
+  text-decoration-color:currentColor;
+}
+/* 「公演中止」チップ：形・大きさは既存チップ（アーカイブあり等）の
+   実効スタイル（白地・細枠・9.5px）に合わせ、文字だけ赤にする */
+.cancelled-label{
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;line-height:1.5;
+  color:var(--c-red,#a20806);
+  background:var(--c-white,#fff);
+  border:1px solid rgba(36,26,28,.28);
+  border-radius:999px;padding:2px 7px;white-space:nowrap;
+}
 </style></head>
 <body>
 
@@ -2349,6 +2379,13 @@ button.ptag:hover{border-color:var(--c-red);}
     if (!e || !e.archive) return "";
     return '<span class="archive-label">アーカイブあり</span>';
   }
+  /* 公演中止チップ：notes に「公演中止」を含むエントリ（isCancelled）
+     だけ、一覧カードと詳細のチップ並びに赤文字の「公演中止」を出す。
+     取り消し線と対で出す表示側だけの処理で、データは変更しない */
+  function cancelledLabelHTML(e){
+    if (!isCancelled(e)) return "";
+    return '<span class="cancelled-label">公演中止</span>';
+  }
   /* 雑誌サブチップのON/OFF状態（キー："cover"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
      全部OFFのときは雑誌全件表示。"solo" はチップ行からは
@@ -2416,7 +2453,7 @@ button.ptag:hover{border-color:var(--c-red);}
     streaming: ["Star Song Special", "Prime Video", "Netflix", "ABEMA", "SPOOX", "TBSチャンネル1"],
     fc: ["KEY TO LIT ファンクラブ", "ジュニア情報局"],
     tiktok: ["ジュニア", "KEY TO LIT", "ほか"],
-    instagram: ["ジュニア", "KEY TO LIT", "Instagram（生配信）", "雑誌", "テレビ", "おとななじみ", "映画", "君が死ぬまであと100日", "荒ぶる季節の乙女どもよ", "ほか"]
+    instagram: ["ジュニア", "KEY TO LIT", "Instagram（生配信）", "ほか"]
   };
   var webPlat = "";
   var webSubs = {};
@@ -3120,8 +3157,32 @@ button.ptag:hover{border-color:var(--c-red);}
   }
   function genbaShowMatch(e){ return pickNameMatch(genbaShows, e, genbaShowNames); }
   function genbaCastMatch(e){ return pickCastMatch(genbaCasts, e); }
+  /* 公演名候補の並びは件数順ではなく、その公演の初日（最も古い
+     公演日）が古い順＝時系列の昇順にする（2027-01-01 ユーザー指示。
+     イベントカテゴリの公演プルダウンのみ。他カテゴリの候補は
+     pickTally の件数順のまま）。初日が同日の場合は件数の多い順を
+     補助キーにする。件数（count）はパネル表示用に付けたまま返す。
+     あわせて公演数（shows）も集計する：一覧上部の「○公演／○件」と
+     同じ定義（showsOf）の合計で、パネルでは公演数>0の候補を
+     「○公演」表示にし、0の候補は従来どおり「○件」表示にする */
   function genbaShowCandidates(){
-    return pickTally(function(e){ return e.cat === "genba"; }, genbaShowNames);
+    var stats = {};
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || e.cat !== "genba") return;
+      genbaShowNames(e).forEach(function(n){
+        if (!n) return;
+        if (!stats[n]) stats[n] = { name: n, count: 0, shows: 0, first: e.date || "" };
+        stats[n].count++;
+        stats[n].shows += showsOf(e);
+        if (e.date && (!stats[n].first || e.date < stats[n].first)) stats[n].first = e.date;
+      });
+    });
+    return Object.keys(stats).map(function(n){ return stats[n]; })
+      .sort(function(a, b){
+        if (a.first !== b.first) return a.first < b.first ? -1 : 1;
+        return b.count - a.count;
+      });
   }
   function genbaCastCandidates(){
     return pickCastCandidates(function(e){ return e.cat === "genba"; });
@@ -3452,6 +3513,19 @@ button.ptag:hover{border-color:var(--c-red);}
     return sortDayIds(out);
   }
 
+  /* 公演中止の判定：notes に「公演中止」を含むエントリを中止扱いに
+     する（表示側のみの判定で、データは変更しない）。
+     「公演中止（台風7号の影響）」のような補足付き表記も拾えるよう
+     部分一致で判定する。対象エントリはタイトル・日時に取り消し線を
+     引き、チップ並びに「公演中止」チップを出す
+     （.is-cancelled 用 CSS・cancelledLabelHTML 参照）。 */
+  function isCancelled(e){
+    if (!e || !e.notes) return false;
+    if (typeof e.notes === "string") return e.notes.indexOf("公演中止") !== -1;
+    if (!Array.isArray(e.notes)) return false;
+    return e.notes.some(function(n){ return typeof n === "string" && n.indexOf("公演中止") !== -1; });
+  }
+
   function entryHTML(item){
     var id = itemId(item);
     var e = ENTRIES[id]; if(!e) return "";
@@ -3464,8 +3538,9 @@ button.ptag:hover{border-color:var(--c-red);}
     var sp = e.sp ? ' <span class="sp">'+esc(e.sp)+'</span>' : "";
     var metaLine = listMetaHTML(e);
     var debut = id === DEBUT_ID;
-    var aria = esc(e.title) + (fcEndTime ? '（配信終了 '+esc(fcEndTime)+'まで）' : '') + ' の詳細を開く';
-    return '<button type="button" class="entry'+(debut ? ' debut' : '')+(fcEndTime ? ' fc-end' : '')+'" data-open-detail="'+id+'" aria-label="'+aria+'">'
+    var cancelled = isCancelled(e);
+    var aria = esc(e.title) + (fcEndTime ? '（配信終了 '+esc(fcEndTime)+'まで）' : '') + (cancelled ? '（公演中止）' : '') + ' の詳細を開く';
+    return '<button type="button" class="entry'+(debut ? ' debut' : '')+(fcEndTime ? ' fc-end' : '')+(cancelled ? ' is-cancelled' : '')+'" data-open-detail="'+id+'" aria-label="'+aria+'">'
       + '<span class="sash" aria-hidden="true"></span>'
       + '<span class="e-main">'
       +   '<span class="e-top"><span class="e-time">'+esc(timeText)+'</span>'
@@ -3473,6 +3548,7 @@ button.ptag:hover{border-color:var(--c-red);}
       +   fcLabel
       +   featureLabelsHTML(e)
       +   archiveLabelHTML(e)
+      +   cancelledLabelHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+escBi(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+metaLine+'</span>' : '')
@@ -3841,10 +3917,15 @@ button.ptag:hover{border-color:var(--c-red);}
       var stp = els.list.scrollTop;
       els.list.innerHTML = cands.length ? cands.map(function(c){
         var on = !!sel[c.key || c.name];
+        /* イベントの公演名候補だけ、件数ではなく公演数（showsOf の
+           合計）で「○公演」と出す。公演数が0の候補（gtype:"other"
+           のみ等）は「0公演」と出さず従来どおり「○件」にする。
+           出演者側（isA でない側）と他カテゴリは「○件」のまま */
+        var countLabel = (key === "genba" && isA && c.shows > 0) ? c.shows + "公演" : c.count + "件";
         return '<label class="tv-pick-item'+(on ? ' is-on' : '')+'">'
           + '<input type="checkbox" data-pick="'+esc(key)+'" data-pick-name="'+esc(c.key || c.name)+'"'+(on ? ' checked' : '')+'>'
           + '<span class="tv-pick-name">'+(isA ? esc(c.name) : escBi(c.name))+'</span>'
-          + '<span class="tv-pick-count">'+c.count+'件</span></label>';
+          + '<span class="tv-pick-count">'+countLabel+'</span></label>';
       }).join("") : '<p class="tv-pick-empty">候補がありません</p>';
       els.list.scrollTop = stp;
       st.dirty = false;
@@ -4596,6 +4677,7 @@ button.ptag:hover{border-color:var(--c-red);}
     var fd = fmtDay(e.date);
     /* 期間エントリは開始日＋時刻ではなく期間そのものを日時表示にする */
     var dtLabel = e.dateEnd ? periodLabel(e) : fd.m+'月'+fd.d+'日（'+e.dow+'） '+e.time;
+    var cancelled = isCancelled(e);
     /* 「動画」セクション：video フィールドの URL から動画IDを
        取り出せれば埋め込みプレーヤーで表示する（公式ポストとは排他に
        せず両方出す）。YouTube は youtu.be / watch?v= / shorts/ / live/ /
@@ -4748,7 +4830,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (performerText) formRowHtml += '<dt>出演者</dt><dd>'+escBi(performerText)+'</dd>';
     if (contentText) formRowHtml += '<dt>内容</dt><dd class="meta-pre">'+escBi(contentText)+'</dd>';
     detailCard.innerHTML =
-      '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+'">'
+      '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+(cancelled ? ' is-cancelled' : '')+'">'
       + '<div class="e-top"><span class="e-time">'+esc(dtLabel)+'</span>'
       + tagHTML(e)
       + programTagHTML(e)
@@ -4757,13 +4839,14 @@ button.ptag:hover{border-color:var(--c-red);}
       + coverTagHTML(e)
       + cmTagHTML(e)
       + archiveLabelHTML(e)
+      + cancelledLabelHTML(e)
       + '</div>'
       + '<h2>'+(id === DEBUT_ID ? '<span aria-hidden="true">🎉 </span>' : '')+escBi(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (!isIstvDetail && e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
       + '</div>'
       + '<div class="detail-body">'
       + '<dl class="kv">'
-      + '<dt>日時</dt><dd>'+esc(dtLabel)+'</dd>'
+      + '<dt>日時</dt><dd'+(cancelled ? ' class="cancelled-dt"' : '')+'>'+esc(dtLabel)+'</dd>'
       + formRowHtml
       + metaHtml
       + '</dl>'
