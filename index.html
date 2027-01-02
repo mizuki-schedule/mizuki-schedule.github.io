@@ -3203,7 +3203,81 @@ button.ptag:hover{border-color:var(--c-red);}
     return [(e.title || "")];
   }
   function genbaShowMatch(e){ return pickNameMatch(genbaShows, e, genbaShowNames); }
-  function genbaCastMatch(e){ return pickCastMatch(genbaCasts, e); }
+  /* イベント限定：meta の「バック：」セグメントの名前も出演者候補・
+     判定に加える（他カテゴリには影響させない）。セグメントは
+     「バック：」から次の「／」まで（無ければ文末まで）。セグメント
+     以外の文（「ツアー初日」など）は候補化しない。切り分けは form と
+     同じ区切り（・、,，／/）に加え、括弧は form と違い中身を消さず、
+     括弧自体を区切りとして扱い中の名前も拾う（例：
+     「少年忍者（稲葉通陽・鈴木悠仁・…）」→グループ候補「少年忍者」
+     ＋個人名候補4名）。個人名／グループの振り分け・除外・寄せは
+     form と同じ規則（TV_CAST_EXCLUDE／TV_CAST_GROUPS／
+     TV_CAST_GROUP_ALIAS）をそのまま使う。固定候補（井上瑞稀のみ／
+     KEY TO LIT／HiHi Jets）の判定は form 由来のまま変えない */
+  function genbaBackSegment(e){
+    var m = e.meta || "";
+    var idx = m.indexOf("バック：");
+    if (idx === -1) return "";
+    var rest = m.slice(idx + "バック：".length);
+    var slash = rest.indexOf("／");
+    if (slash !== -1) rest = rest.slice(0, slash);
+    return rest;
+  }
+  var genbaBackTokenCache = {};
+  function genbaBackTokens(e){
+    var seg = genbaBackSegment(e);
+    if (!seg) return [];
+    if (genbaBackTokenCache[seg]) return genbaBackTokenCache[seg];
+    var splitSrc = String(seg).replace(/[（）()]/g, "・");
+    var out = [];
+    splitSrc.split(/[・、,，／\/]/).forEach(function(part){
+      var s = part || "";
+      var colon = Math.max(s.lastIndexOf("："), s.lastIndexOf(":"));
+      if (colon !== -1) s = s.slice(colon + 1);
+      s = s.replace(/^[\s　]+|[\s　]+$/g, "");
+      if (!s) return;
+      if (out.indexOf(s) === -1) out.push(s);
+    });
+    genbaBackTokenCache[seg] = out;
+    return out;
+  }
+  function genbaBackNames(e){
+    return genbaBackTokens(e).filter(function(s){
+      if (TV_CAST_EXCLUDE[s]) return false;
+      if (TV_CAST_GROUPS[s]) return false;
+      if (s.indexOf("KEY TO LIT") !== -1) return false;
+      return true;
+    });
+  }
+  function genbaBackGroupNames(e){
+    var out = [];
+    genbaBackTokens(e).forEach(function(s){
+      if (!TV_CAST_GROUPS[s]) return;
+      var n = TV_CAST_GROUP_ALIAS[s] || s;
+      if (n === "HiHi Jets" || n === "KEY TO LIT") return;
+      if (out.indexOf(n) === -1) out.push(n);
+    });
+    return out;
+  }
+  /* form 由来＋バック由来を合わせた出演者名（重複なし） */
+  function genbaAllCastNames(e){
+    var out = tvCastNames(e).slice();
+    genbaBackNames(e).forEach(function(n){ if (out.indexOf(n) === -1) out.push(n); });
+    return out;
+  }
+  function genbaAllCastGroupNames(e){
+    var out = tvCastGroupNames(e).slice();
+    genbaBackGroupNames(e).forEach(function(n){ if (out.indexOf(n) === -1) out.push(n); });
+    return out;
+  }
+  /* 判定：form 由来の pickCastMatch と同じ条件を、バック込みの
+     名前集合で判定する。固定候補の判定は form のまま */
+  function genbaCastMatch(e){
+    if (!pickSelActive(genbaCasts)) return true;
+    if (genbaAllCastNames(e).some(function(n){ return !!genbaCasts[n]; })) return true;
+    if (genbaAllCastGroupNames(e).some(function(n){ return !!genbaCasts[n]; })) return true;
+    return TV_CAST_FIXED.some(function(n){ return !!genbaCasts[n] && tvCastFixedMatch(n, e); });
+  }
   /* 公演名候補の並びは件数順ではなく、その公演の初日（最も古い
      公演日）が古い順＝時系列の昇順にする（2027-01-01 ユーザー指示。
      イベントカテゴリの公演プルダウンのみ。他カテゴリの候補は
@@ -3231,8 +3305,24 @@ button.ptag:hover{border-color:var(--c-red);}
         return b.count - a.count;
       });
   }
+  /* 出演者候補：並びは pickCastCandidates と同じ（トップ固定2つ→
+     それ以外は件数順）。集計だけ form＋バック込みの名前集合で行い、
+     固定候補の件数は form 由来（tvCastFixedMatch）のまま数える */
   function genbaCastCandidates(){
-    return pickCastCandidates(function(e){ return e.cat === "genba"; });
+    var scope = function(e){ return e.cat === "genba"; };
+    var fixedCounts = {};
+    TV_CAST_FIXED.forEach(function(n){ fixedCounts[n] = 0; });
+    Object.keys(ENTRIES).forEach(function(id){
+      var e = ENTRIES[id];
+      if (!e || !scope(e)) return;
+      TV_CAST_FIXED.forEach(function(n){ if (tvCastFixedMatch(n, e)) fixedCounts[n]++; });
+    });
+    var pinned = TV_CAST_PINNED.filter(function(n){ return fixedCounts[n] > 0; })
+      .map(function(n){ return { name: n, count: fixedCounts[n] }; });
+    var pool = pickTally(scope, genbaAllCastGroupNames).concat(pickTally(scope, genbaAllCastNames));
+    if (fixedCounts["HiHi Jets"] > 0) pool.push({ name: "HiHi Jets", count: fixedCounts["HiHi Jets"] });
+    pool.sort(function(a, b){ return b.count - a.count; });
+    return pinned.concat(pool);
   }
 
   /* グッズ：[公演・作品▼] のみ（出演者パネルなし）。タイトルの
