@@ -1597,26 +1597,50 @@ button.ptag:hover{border-color:var(--c-red);}
    あわせて赤文字の「公演中止」チップを出す。
    取り消し線は文字色と同じ色で細く（1px）引く（2027-01-01
    ユーザー指示）。判定は表示側の isCancelled() で行い、
-   データ（data.js）は変更しない。 */
+   データ（data.js）は変更しない。
+   「休演」の表示（2027-01-02 追加）：専用フィールド absent が
+   true のエントリだけを対象に、公演中止と完全に同じ形（取り消し
+   線＋赤文字チップ）で出す。判定は表示側の isAbsent() で行い、
+   notes/meta の文字列では判定しない。 */
 .entry.is-cancelled .e-time,
 .entry.is-cancelled .e-title,
 .detail-hero.is-cancelled .e-time,
 .detail-hero.is-cancelled h2,
-.detail-card .cancelled-dt{
+.detail-card .cancelled-dt,
+.entry.is-absent .e-time,
+.entry.is-absent .e-title,
+.detail-hero.is-absent .e-time,
+.detail-hero.is-absent h2,
+.detail-card .absent-dt{
   text-decoration-line:line-through;
   text-decoration-thickness:1px;
   text-decoration-color:currentColor;
 }
 /* ホバー時も取り消し線を残し、下線と併記する */
-.entry.is-cancelled:hover .e-title{
+.entry.is-cancelled:hover .e-title,
+.entry.is-absent:hover .e-title{
   text-decoration-line:underline line-through;
   text-decoration-color:currentColor;
 }
-/* 「公演中止」チップ：形・大きさは既存チップ（アーカイブあり等）の
+/* 「公演中止」「休演」チップ：形・大きさは既存チップ（アーカイブあり等）の
    実効スタイル（白地・細枠・9.5px）に合わせ、文字だけ赤にする */
-.cancelled-label{
+.cancelled-label,
+.absent-label{
   font-size:9.5px;font-weight:800;letter-spacing:.03em;line-height:1.5;
   color:var(--c-red,#a20806);
+  background:var(--c-white,#fff);
+  border:1px solid rgba(36,26,28,.28);
+  border-radius:999px;padding:2px 7px;white-space:nowrap;
+}
+/* 「配信日」「収録日」チップ（現場のみ）：形・大きさ・地色・枠は
+   既存チップ（アーカイブあり・公演中止等）と同一にし、文字色だけ
+   補助テキストの薄い墨色（ミュート色 rgba(36,26,28,.7)、
+   .e-meta 等と同色）にする（赤にはしない）。出す位置は新規の
+   行ではなく、EVENTチップと同じチップ並びの中（tagHTML の
+   直後、一覧・詳細とも同じ扱い） */
+.genba-flag-label{
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;line-height:1.5;
+  color:rgba(36,26,28,.7);
   background:var(--c-white,#fff);
   border:1px solid rgba(36,26,28,.28);
   border-radius:999px;padding:2px 7px;white-space:nowrap;
@@ -2246,6 +2270,20 @@ button.ptag:hover{border-color:var(--c-red);}
       .filter(function(s){ return s && !seen[s] && (seen[s] = true); })
       .map(function(s){ return '<span class="yt-chip">'+esc(s)+'</span>'; }).join("");
   }
+  /* 現場（EVENT）の「配信日」「収録日」チップ：専用フィールドだけで
+     判定する（stream === true で「配信日」、rec === true で「収録日」。
+     notes や meta の文字列では判定しない）。両方 true なら
+     「配信日」「収録日」の順で2個並べる。出す場所は新しい行ではなく、
+     EVENTチップと同じチップ並びの中・その横（tagHTML の末尾に
+     連ねることで、一覧カードと詳細の両方で同じ位置に出る）。
+     現場カテゴリ以外には出さない。 */
+  function genbaFlagLabelsHTML(e){
+    if (!e || e.cat !== "genba") return "";
+    var html = "";
+    if (e.stream === true) html += '<span class="genba-flag-label">配信日</span>';
+    if (e.rec === true) html += '<span class="genba-flag-label">収録日</span>';
+    return html;
+  }
   function tagHTML(e){
     var s = "";
     if (e.cat){
@@ -2263,6 +2301,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (e.live) s += '<span class="live-label">生放送✨</span>';
     s += tverTagHTML(e);
     s += radikoTagHTML(e);
+    s += genbaFlagLabelsHTML(e);
     return s;
   }
 
@@ -2385,6 +2424,14 @@ button.ptag:hover{border-color:var(--c-red);}
   function cancelledLabelHTML(e){
     if (!isCancelled(e)) return "";
     return '<span class="cancelled-label">公演中止</span>';
+  }
+  /* 休演チップ：専用フィールド absent が true のエントリ（isAbsent）
+     だけ、一覧カードと詳細のチップ並びに赤文字の「休演」を出す。
+     形は「公演中止」チップと同一（.absent-label）。取り消し線と対で
+     出す表示側だけの処理で、判定は absent フィールドのみ */
+  function absentLabelHTML(e){
+    if (!isAbsent(e)) return "";
+    return '<span class="absent-label">休演</span>';
   }
   /* 雑誌サブチップのON/OFF状態（キー："cover"／"live"）。
      各チップは独立トグルで、複数ONのときはAND絞り込み、
@@ -3526,6 +3573,15 @@ button.ptag:hover{border-color:var(--c-red);}
     return e.notes.some(function(n){ return typeof n === "string" && n.indexOf("公演中止") !== -1; });
   }
 
+  /* 休演の判定：専用フィールド absent が true のエントリだけを
+     休演扱いにする（notes/meta の文字列では判定しない）。
+     表示は公演中止と完全に同じ形：タイトル・日時に取り消し線を
+     引き、チップ並びに「休演」チップを出す
+     （.is-absent 用 CSS・absentLabelHTML 参照）。 */
+  function isAbsent(e){
+    return !!e && e.absent === true;
+  }
+
   function entryHTML(item){
     var id = itemId(item);
     var e = ENTRIES[id]; if(!e) return "";
@@ -3539,8 +3595,9 @@ button.ptag:hover{border-color:var(--c-red);}
     var metaLine = listMetaHTML(e);
     var debut = id === DEBUT_ID;
     var cancelled = isCancelled(e);
-    var aria = esc(e.title) + (fcEndTime ? '（配信終了 '+esc(fcEndTime)+'まで）' : '') + (cancelled ? '（公演中止）' : '') + ' の詳細を開く';
-    return '<button type="button" class="entry'+(debut ? ' debut' : '')+(fcEndTime ? ' fc-end' : '')+(cancelled ? ' is-cancelled' : '')+'" data-open-detail="'+id+'" aria-label="'+aria+'">'
+    var absent = isAbsent(e);
+    var aria = esc(e.title) + (fcEndTime ? '（配信終了 '+esc(fcEndTime)+'まで）' : '') + (cancelled ? '（公演中止）' : '') + (absent ? '（休演）' : '') + ' の詳細を開く';
+    return '<button type="button" class="entry'+(debut ? ' debut' : '')+(fcEndTime ? ' fc-end' : '')+(cancelled ? ' is-cancelled' : '')+(absent ? ' is-absent' : '')+'" data-open-detail="'+id+'" aria-label="'+aria+'">'
       + '<span class="sash" aria-hidden="true"></span>'
       + '<span class="e-main">'
       +   '<span class="e-top"><span class="e-time">'+esc(timeText)+'</span>'
@@ -3549,6 +3606,7 @@ button.ptag:hover{border-color:var(--c-red);}
       +   featureLabelsHTML(e)
       +   archiveLabelHTML(e)
       +   cancelledLabelHTML(e)
+      +   absentLabelHTML(e)
       +   '</span>'
       +   '<span class="e-title" style="display:block;">'+(debut ? '<span class="debut-mark" aria-hidden="true">🎉</span> ' : '')+escBi(e.title)+sp+'</span>'
       +   (metaLine ? '<span class="e-meta" style="display:block;">'+metaLine+'</span>' : '')
@@ -4678,6 +4736,9 @@ button.ptag:hover{border-color:var(--c-red);}
     /* 期間エントリは開始日＋時刻ではなく期間そのものを日時表示にする */
     var dtLabel = e.dateEnd ? periodLabel(e) : fd.m+'月'+fd.d+'日（'+e.dow+'） '+e.time;
     var cancelled = isCancelled(e);
+    var absent = isAbsent(e);
+    /* 日時行の取り消し線用クラス（中止・休演の両方が付く場合は両方） */
+    var dtCls = (cancelled ? 'cancelled-dt' : '') + (absent ? (cancelled ? ' absent-dt' : 'absent-dt') : '');
     /* 「動画」セクション：video フィールドの URL から動画IDを
        取り出せれば埋め込みプレーヤーで表示する（公式ポストとは排他に
        せず両方出す）。YouTube は youtu.be / watch?v= / shorts/ / live/ /
@@ -4830,7 +4891,7 @@ button.ptag:hover{border-color:var(--c-red);}
     if (performerText) formRowHtml += '<dt>出演者</dt><dd>'+escBi(performerText)+'</dd>';
     if (contentText) formRowHtml += '<dt>内容</dt><dd class="meta-pre">'+escBi(contentText)+'</dd>';
     detailCard.innerHTML =
-      '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+(cancelled ? ' is-cancelled' : '')+'">'
+      '<div class="detail-hero'+(id === DEBUT_ID ? ' debut-hero' : '')+(cancelled ? ' is-cancelled' : '')+(absent ? ' is-absent' : '')+'">'
       + '<div class="e-top"><span class="e-time">'+esc(dtLabel)+'</span>'
       + tagHTML(e)
       + programTagHTML(e)
@@ -4840,13 +4901,14 @@ button.ptag:hover{border-color:var(--c-red);}
       + cmTagHTML(e)
       + archiveLabelHTML(e)
       + cancelledLabelHTML(e)
+      + absentLabelHTML(e)
       + '</div>'
       + '<h2>'+(id === DEBUT_ID ? '<span aria-hidden="true">🎉 </span>' : '')+escBi(e.title)+(e.sp ? ' <span style="color:var(--red-bright);font-size:.72em;">'+esc(e.sp)+'</span>' : '')+'</h2>'
       + (!isIstvDetail && e.place ? '<div class="place">'+esc(e.place)+'</div>' : '')
       + '</div>'
       + '<div class="detail-body">'
       + '<dl class="kv">'
-      + '<dt>日時</dt><dd'+(cancelled ? ' class="cancelled-dt"' : '')+'>'+esc(dtLabel)+'</dd>'
+      + '<dt>日時</dt><dd'+(dtCls ? ' class="'+dtCls+'"' : '')+'>'+esc(dtLabel)+'</dd>'
       + formRowHtml
       + metaHtml
       + '</dl>'
